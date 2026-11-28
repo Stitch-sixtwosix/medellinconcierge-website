@@ -71,6 +71,9 @@ def rating_text(lang):
     if lang == 'es':
         return f'{str(r).replace(".", ",")} de 5 en Google con {n} reseñas ({d.replace("Nov", "nov.")})'
     return f'rated {r} out of 5 on Google from {n} reviews ({d})'
+def rating_link(lang):
+    # Linked rating sentence for landing copy: '{RATING}' in a block or FAQ answer becomes this.
+    return f'<a href="{BUSINESS["map"]}" target="_blank" rel="noopener">{rating_text(lang)}</a>'
 def rating_line(lang):
     r, n = BUSINESS['google_rating'], BUSINESS['google_reviews']
     num = str(r).replace('.', ',') if lang == 'es' else str(r)
@@ -580,6 +583,8 @@ for pg in PAGES:
         continue
     for lang in LANGS:
         c = pg[lang]; ui = L[lang]
+        rt = lambda t: t.replace('{RATING}', rating_link(lang)) if t else t
+        c = dict(c, blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
         incomplete = False
         intro = f'<div class="lead">{c["intro"]}</div>' if c['intro'] else placeholder(lang, pg['key'], 'intro', dark=True)
         blocks = ''.join(f'\n      <h2>{h}</h2>\n      ' + (b if b else placeholder(lang, pg['key'], f'blocks[{i}]'))
