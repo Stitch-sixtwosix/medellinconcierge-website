@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-23",
+ "as_of": "2026-11-28",
  "total": 86,
  "properties": [
   {
@@ -18,7 +18,7 @@
     "from": false
    },
    "cleaning_fee": 110000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "ac",
     "washer"
@@ -39,8 +39,8 @@
     "per": "night",
     "from": true
    },
-   "cleaning_fee": 170000,
-   "available_from": "2026-11-23",
+   "cleaning_fee": 150000,
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "washer"
@@ -62,7 +62,7 @@
     "from": true
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-29",
    "amenities": [
     "washer"
    ]
@@ -119,12 +119,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 15000000,
+    "amount": 12450000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -147,8 +147,9 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
+    "elevator",
     "washer"
    ]
   },
@@ -168,7 +169,7 @@
     "from": false
    },
    "cleaning_fee": 150000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "washer"
    ]
@@ -189,7 +190,7 @@
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "ac",
     "washer"
@@ -211,7 +212,7 @@
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "ac",
     "washer"
@@ -233,7 +234,7 @@
     "from": true
    },
    "cleaning_fee": 100000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "ac",
     "washer"
@@ -277,8 +278,8 @@
     "per": "night",
     "from": true
    },
-   "cleaning_fee": 230000,
-   "available_from": "2026-11-23",
+   "cleaning_fee": 270000,
+   "available_from": "2026-12-01",
    "amenities": [
     "elevator",
     "ac"
@@ -300,7 +301,7 @@
     "from": true
    },
    "cleaning_fee": 150000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac"
@@ -322,7 +323,7 @@
     "from": true
    },
    "cleaning_fee": 220000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac"
@@ -344,7 +345,7 @@
     "from": true
    },
    "cleaning_fee": 80000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "washer"
    ]
@@ -365,7 +366,7 @@
     "from": true
    },
    "cleaning_fee": 160000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "parking"
    ]
@@ -386,7 +387,7 @@
     "from": true
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "washer"
@@ -403,12 +404,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 15000000,
+    "amount": 14040000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -426,7 +427,7 @@
    "max_guests": 4,
    "stay_type": "short_term",
    "price": {
-    "amount": 218000,
+    "amount": 203000,
     "per": "night",
     "from": true
    },
@@ -476,7 +477,7 @@
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -494,12 +495,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 12840000,
+    "amount": 8250000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-30",
+   "available_from": "2027-01-03",
    "amenities": [
     "elevator",
     "ac",
@@ -517,12 +518,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 15000000,
+    "amount": 10830000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 160000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -540,12 +541,12 @@
    "max_guests": 6,
    "stay_type": "long_term",
    "price": {
-    "amount": 20700000,
+    "amount": 19830000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 170000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -563,12 +564,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 10950000,
+    "amount": 10290000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator"
    ]
@@ -589,7 +590,7 @@
     "from": true
    },
    "cleaning_fee": 160000,
-   "available_from": "2026-11-25",
+   "available_from": "2026-12-07",
    "amenities": [
     "elevator",
     "ac",
@@ -608,12 +609,12 @@
    "max_guests": 3,
    "stay_type": "long_term",
    "price": {
-    "amount": 10290000,
+    "amount": 7410000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 100000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
@@ -631,12 +632,12 @@
    "max_guests": 4,
    "stay_type": "long_term",
    "price": {
-    "amount": 9240000,
+    "amount": 8910000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "bbq",
     "playground",
@@ -660,7 +661,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "gym",
     "elevator",
@@ -680,12 +681,12 @@
    "max_guests": 6,
    "stay_type": "long_term",
    "price": {
-    "amount": 8400000,
+    "amount": 8250000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "parking",
@@ -704,15 +705,37 @@
    "max_guests": 3,
    "stay_type": "long_term",
    "price": {
-    "amount": 7800000,
+    "amount": 10500000,
     "per": "month",
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-23",
+   "available_from": "2026-11-28",
    "amenities": [
     "elevator",
     "ac",
+    "parking"
+   ]
+  },
+  {
+   "ref": "#0124",
+   "title_en": "1-bedroom apartment in El Poblado",
+   "title_es": "Apartamento de 1 habitación en El Poblado",
+   "area": "El Poblado",
+   "property_type": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "max_guests": 2,
+   "stay_type": "long_term",
+   "price": {
+    "amount": 6000000,
+    "per": "month",
+    "from": false
+   },
+   "cleaning_fee": 110000,
+   "available_from": "2026-11-28",
+   "amenities": [
+    "elevator",
     "parking"
    ]
   }

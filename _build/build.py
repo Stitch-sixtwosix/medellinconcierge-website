@@ -211,9 +211,11 @@ en = read('index.html')
 _gr, _gn = BUSINESS['google_rating'], BUSINESS['google_reviews']
 en, _n1 = re.subn(r'<strong>[\d.]+</strong> on Google · \d+ reviews</a>', f'<strong>{_gr}</strong> on Google · {_gn} reviews</a>', en)
 en, _n2 = re.subn(r'</svg>\d+ Google reviews</p>', f'</svg>{_gn} Google reviews</p>', en)
-assert _n1 == 1 and _n2 == 1, 'index.html: hero rating line or reviews-block count not found; keep "<strong>4.7</strong> on Google · N reviews</a>" and "N Google reviews</p>"'
-assert f'<span class="score-num">{_gr}</span>' in en and f'aria-label="{_gr} out of 5 stars"' in en, \
-    'index.html reviews block rating does not match google_rating in site_config.py: update score-num and aria-label'
+assert _n1 == 1 and _n2 == 1, 'index.html: hero rating line or reviews-block count not found; keep "<strong>R</strong> on Google · N reviews</a>" and "N Google reviews</p>"'
+en, _n3 = re.subn(r'<span class="score-num">[\d.]+</span>', f'<span class="score-num">{_gr}</span>', en)
+en, _n4 = re.subn(r'aria-label="[\d.]+ out of 5 stars"><span style="width:[\d.]+%">',
+                  f'aria-label="{_gr} out of 5 stars"><span style="width:{round(_gr / 5 * 100)}%">', en)
+assert _n3 == 1 and _n4 == 1, 'index.html reviews block: score-num or stars aria-label not found'
 en = set_landing_links(en)
 en, _n = re.subn(r'<div class="newsletter" data-newsletter data-endpoint="[^"]*"(?: hidden)?>',
                 lambda m: f'<div class="newsletter" data-newsletter data-endpoint="{html.escape(NEWSLETTER_ENDPOINT, quote=True)}"' + ('' if NEWSLETTER_ENDPOINT else ' hidden') + '>', en)

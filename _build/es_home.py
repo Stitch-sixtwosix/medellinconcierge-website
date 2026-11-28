@@ -165,8 +165,8 @@ HOME_ES = [
 
  # ---- reviews + office ----
  ('What clients say about us', 'Lo que dicen nuestros clientes'),
- ('<span class="score-num">4.7</span>', '<span class="score-num">4,7</span>'),
- ('aria-label="4.7 out of 5 stars"', 'aria-label="4,7 de 5 estrellas"'),
+ (f'<span class="score-num">{_GR}</span>', f'<span class="score-num">{_GR_ES}</span>'),
+ (f'aria-label="{_GR} out of 5 stars"', f'aria-label="{_GR_ES} de 5 estrellas"'),
  (f'</svg>{_GN} Google reviews</p>', f'</svg>{_GN} reseñas en Google</p>'),
  ('Read our Google reviews', 'Leer nuestras reseñas en Google'),
  ('See our Airbnb host profile', 'Ver nuestro perfil de anfitrión en Airbnb'),
