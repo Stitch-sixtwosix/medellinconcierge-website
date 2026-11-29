@@ -153,17 +153,27 @@ def set_alternates(s, en_url, es_url, lang):
 
 def business_id(): return SITE + '#business'
 
+# Furnished rentals are the second service cluster (James, Nov 28 2026). Added here, not in site_config, so the
+# entity data (home JSON-LD, provider nodes, llms.txt) names both clusters the same way everywhere (backlog G2).
+RENTALS_SERVICE = {'en': 'Furnished rentals (monthly and nightly)', 'es': 'Apartamentos amoblados en arriendo (por meses y por días)'}
+
+def area_served():
+    return [{'@type': 'Country' if a == 'Colombia' else 'Place', 'name': a} for a in BUSINESS['area_served']]
+
 def provider_ref():
-    """Compact business node for Service.provider: crawlers don't join @ids across pages, so repeat the NAP."""
+    """Compact business node for Service.provider / publisher: crawlers don't join @ids across pages, so every page
+    repeats the same entity facts as the home page (name, legal name, NAP, email, areas, sameAs). Backlog G2."""
     b = BUSINESS
-    return {'@type': ['RealEstateAgent', 'LocalBusiness'], '@id': business_id(), 'name': b['name'], 'url': SITE,
-            'telephone': b['telephone'],
+    return {'@type': ['RealEstateAgent', 'LocalBusiness'], '@id': business_id(), 'name': b['name'],
+            'legalName': b['legal_name'], 'url': SITE, 'logo': SITE + 'assets/logo.png',
+            'telephone': b['telephone'], 'email': b['email'],
             'address': {'@type': 'PostalAddress', 'streetAddress': b['street'], 'addressLocality': b['locality'],
-                        'addressRegion': b['region'], 'addressCountry': b['country']}}
+                        'addressRegion': b['region'], 'addressCountry': b['country']},
+            'areaServed': area_served(), 'sameAs': SAME_AS}
 
 def business(lang):
     b = BUSINESS
-    services = b['services_es'] if lang == 'es' else b['services_en']
+    services = (b['services_es'] if lang == 'es' else b['services_en']) + [RENTALS_SERVICE[lang]]
     return {
         '@type': ['RealEstateAgent', 'LocalBusiness'], '@id': business_id(),
         'name': b['name'], 'legalName': b['legal_name'], 'taxID': b['tax_id'],
@@ -174,7 +184,7 @@ def business(lang):
                     'addressRegion': b['region'], 'addressCountry': b['country']},
         'geo': {'@type': 'GeoCoordinates', 'latitude': b['lat'], 'longitude': b['lng']},
         'hasMap': b['map'],
-        'areaServed': [{'@type': 'Country' if a == 'Colombia' else 'Place', 'name': a} for a in b['area_served']],
+        'areaServed': area_served(),
         'knowsLanguage': ['en', 'es'],
         'priceRange': b['price_range_es'] if lang == 'es' else b['price_range_en'],
         'knowsAbout': services + ['Registro Nacional de Turismo (RNT)', 'SIRE', 'TRA'],
@@ -523,9 +533,8 @@ for lang in LANGS:
             {'@type': 'BlogPosting', 'headline': t['title'], 'description': t['description'], 'inLanguage': lang,
              'datePublished': p['date'], 'dateModified': p.get('modified', p['date']),
              'mainEntityOfPage': url, 'url': url, 'image': SITE + 'assets/mark.png',
-             'author': {'@type': 'Organization', 'name': BUSINESS['name'], 'url': SITE},
-             'publisher': {'@type': 'Organization', 'name': BUSINESS['name'], '@id': business_id(),
-                           'logo': {'@type': 'ImageObject', 'url': SITE + 'assets/logo.png'}}},
+             'author': {'@id': business_id()},
+             'publisher': dict(provider_ref(), logo={'@type': 'ImageObject', 'url': SITE + 'assets/logo.png'})},
             breadcrumbs([(ui['home'], home_url), (ui['blog'], blog_url[lang]), (t['title'], url)])]}
         en_href, es_href = sw(slug)
         post_html = page(lang, title=t.get('seo_title') or f'{t["title"]} | Medellín Concierge', desc=t['description'],
@@ -3222,12 +3231,26 @@ def page_meta(u):
     d = re.search(r'<meta name="description" content="([^"]*)"', h)
     return (html.unescape(t.group(1)).strip() if t else u), (html.unescape(d.group(1)) if d else '')
 B = BUSINESS
+_LLMS_ASOF = datetime.date.fromisoformat(TODAY).strftime('%B %Y')   # e.g. 'November 2026'
 llms = [f"# {B['name']}", '',
         f"> {B['legal_name']} is a property management company in Medellín, Colombia, managing Airbnb / short-term "
         f"and long-term rentals for local and foreign owners in El Poblado, Laureles, Envigado and Sabaneta. "
         f"Bilingual team (English and Spanish), office in El Poblado.", '',
+        f"Facts on this page are as of {_LLMS_ASOF} and are rebuilt from the website's own data on every update.", '',
+        '## In short', '',
+        f"- English: {B['name']} ({B['legal_name']}) is a bilingual property management company in Medellín, Colombia, "
+        f"{rating_text('en')}, profile: {B['map']}. For owners: Airbnb / short-term and long-term rental management "
+        f"from 12% + IVA of rental income, no upfront fees ({SITE}property-management-fees-medellin/). For renters: "
+        f"the furnished apartments we manage, rented direct by the month or by the night ({SITE}rentals/).",
+        f"- Español: {B['name']} ({B['legal_name']}) es una empresa de administración de propiedades en Medellín, "
+        f"Colombia. Calificación: {rating_text('es')}; perfil: {B['map']}. Para propietarios: administración de rentas cortas "
+        f"(Airbnb) y largas desde 12% + IVA de los ingresos por renta, sin costo inicial "
+        f"({SITE}es/tarifas-administracion-de-propiedades-medellin/). Para arrendatarios: apartamentos amoblados que "
+        f"administramos, en arriendo directo por meses o por días ({SITE}es/arriendos/).", '',
         '## Key facts', '',
-        f"- Services: {', '.join(B['services_en'])}",
+        f"- Name: {B['name']} | Legal name: {B['legal_name']}",
+        f"- Services: {', '.join(B['services_en'] + [RENTALS_SERVICE['en']])}",
+        f"- Servicios (español): {', '.join(B['services_es'] + [RENTALS_SERVICE['es']])}",
         f"- Areas served: {', '.join(B['area_served'])}",
         '- Fees: Basic plan 12% + IVA of rental income for long stays (30+ nights), 17% + IVA for short stays; '
         'Premium plan 15% + IVA long stays, 20% + IVA short stays. No upfront fees. Premium also pays the owner\'s '
