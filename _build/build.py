@@ -241,6 +241,10 @@ en, _n3 = re.subn(r'<span class="score-num">[\d.]+</span>', f'<span class="score
 en, _n4 = re.subn(r'aria-label="[\d.]+ out of 5 stars"><span style="width:[\d.]+%">',
                   f'aria-label="{_gr} out of 5 stars"><span style="width:{round(_gr / 5 * 100)}%">', en)
 assert _n3 == 1 and _n4 == 1, 'index.html reviews block: score-num or stars aria-label not found'
+# Linked rating text inside the home FAQ ('Who is the best…'): <a data-rating …>text</a>, synced from site_config (ES below).
+RATING_A = r'(<a data-rating href=")[^"]*(" target="_blank" rel="noopener">)[^<]*(</a>)'
+en, _n5 = re.subn(RATING_A, lambda m: m.group(1) + BUSINESS['map'] + m.group(2) + rating_text('en') + m.group(3), en)
+assert _n5 == 1, 'index.html FAQ: <a data-rating …> rating link not found'
 en = set_landing_links(en)
 en, _n = re.subn(r'<div class="newsletter" data-newsletter data-endpoint="[^"]*"(?: hidden)?>',
                 lambda m: f'<div class="newsletter" data-newsletter data-endpoint="{html.escape(NEWSLETTER_ENDPOINT, quote=True)}"' + ('' if NEWSLETTER_ENDPOINT else ' hidden') + '>', en)
@@ -262,6 +266,7 @@ es = es.replace('href="airbnb-revenue-calculator/"', f'href="{CALC["es"]["slug"]
 es = es.replace('href="short-term-rentals-medellin/"', 'href="apartamentos-por-dias-medellin/"').replace('href="monthly-rentals-medellin/"', 'href="arriendos-por-meses-medellin/"').replace('href="rentals/"', 'href="arriendos/"').replace('href="team/"', 'href="equipo/"').replace('href="faq/"', 'href="preguntas-frecuentes/"').replace('href="commercial/"', 'href="comercial/"')
 for pg in PAGES:   # landing page links point to the Spanish versions
     es = es.replace(f'href="{pg["en"]["slug"]}/"', f'href="{pg["es"]["slug"]}/"')
+es = re.sub(RATING_A, lambda m: m.group(1) + BUSINESS['map'] + m.group(2) + rating_text('es') + m.group(3), es)
 es = set_home_jsonld(es, 'es')
 es = re.sub(r"<script>document\.documentElement\.classList\.add\('js'\);.*?</script>",
             "<script>document.documentElement.classList.add('js')</script>", es, count=1, flags=re.S)

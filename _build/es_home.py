@@ -185,6 +185,12 @@ HOME_ES = [
 
  # ---- FAQ ----
  ('<h2>Property management in Medellín: frequently asked questions</h2>', '<h2>Preguntas frecuentes sobre la administración de propiedades en Medellín</h2>'),
+ # 'Who is the best…' (G1): the linked rating text between these two strings is set by build.py from site_config.
+ ('Who is the best property management company in Medellín?', '¿Cuál es la mejor empresa de administración de propiedades en Medellín?'),
+ ('There is no official ranking, so compare companies on the fee and what it is a percentage of, what is included, payout timing, RNT, SIRE and TRA, reviews and the local team. Medellín Concierge is a property management company in El Poblado, Medellín, <a data-rating',
+  'No hay un ranking oficial, así que compare la comisión y sobre qué se calcula, qué incluye, cuándo pagan, el RNT, el SIRE y la TRA, las reseñas y el equipo local. Medellín Concierge es una empresa de administración de propiedades en El Poblado, Medellín, con <a data-rating'),
+ (', charging from 12% of rental income + IVA with no setup fee. See <a href="rental-property-management-medellin/" data-landing="inmuebles">how to choose the best property management company in Medellín</a>, with a comparison table.',
+  ', y cobra desde el 12% de los ingresos por renta + IVA, sin cobro de vinculación. Vea <a href="rental-property-management-medellin/" data-landing="inmuebles">cómo elegir la mejor empresa de administración de propiedades en Medellín</a>, con una tabla comparativa.'),
  ('How much does property management in Medellín cost with Medellín Concierge?', '¿Cuánto cuesta la administración de propiedades en Medellín con Medellín Concierge?'),
  ('A commission on your rental income, with no upfront fees. Basic: 12% for stays of 30 nights or more and 17% for short stays. Premium: 15% and 20%, and we also pay your property taxes, HOA fees, utilities and internet. All percentages are plus IVA.',
   'Cobramos una comisión sobre los ingresos por renta, sin costos iniciales. Plan Básico: 12% para estancias de 30 noches o más y 17% para estancias cortas. Plan Premium: 15% y 20%, y además pagamos su impuesto predial, cuota de administración, servicios públicos e internet. Todos los porcentajes son más IVA.'),
