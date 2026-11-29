@@ -21,6 +21,11 @@ BUSINESS = {
     # Nov 19, 2026 (office report mc-2026-11-22-build); 93 (4.8) on Google Maps Nov 28, 2026. Shown as text linked to the profile; never as
     # AggregateRating/Review schema (self-serving for a business's own site).
     'google_rating': 4.8, 'google_reviews': 93, 'rating_checked': 'Nov 2026',
+    # Live rating in the browser (optional). When BOTH are set, every page loads the current rating and review
+    # count from the Google Places API (New) on page load (cached 12 h per visitor) and replaces the numbers
+    # above. Key: a browser key from James's Google Cloud project, restricted to HTTP referrers
+    # *.medellinconcierge.net/* and to "Places API (New)" only; such keys are public by design. Empty = off.
+    'places_api_key': '', 'place_id': '',
     'area_served': ['Medellín', 'El Poblado', 'Laureles', 'Envigado', 'Sabaneta', 'Colombia'],
     # Same fees as the home page plans (commission on rental income, IVA added to the commission).
     'price_range_en': '12%–20% of rental income + IVA',

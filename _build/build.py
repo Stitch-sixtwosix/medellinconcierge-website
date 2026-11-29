@@ -45,8 +45,30 @@ ASSET_V = {f: hashlib.sha1(open(os.path.join(ROOT, 'assets', f), 'rb').read()).h
 def stamp(s):
     return re.sub(r'assets/(site\.css|nav\.js)(?:\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ASSET_V[m.group(1)]}"', s)
 
+# Live Google rating (off unless site_config BUSINESS has places_api_key and place_id): a small script that asks the
+# Places API (New) for rating + userRatingCount and swaps the built numbers inside the rating elements.
+def live_rating_js():
+    k, pid = BUSINESS.get('places_api_key', ''), BUSINESS.get('place_id', '')
+    if not (k and pid): return ''
+    r, n = BUSINESS['google_rating'], BUSINESS['google_reviews']
+    return ('<script>(function(){var K=' + json.dumps(k) + ',P=' + json.dumps(pid) + ',R0=' + json.dumps(str(r)) + ',N0=' + json.dumps(str(n)) + ',C="mcGoogleRating";'
+            'function sw(el,r,n){var rs=String(r),es=rs.replace(".",","),re1=new RegExp("\\\\b"+N0+"\\\\b","g");'
+            'var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){t.nodeValue=t.nodeValue.split(R0).join(rs).split(R0.replace(".",",")).join(es).replace(re1,n)}'
+            'var a=el.getAttribute&&el.getAttribute("aria-label");if(a)el.setAttribute("aria-label",a.split(R0).join(rs).split(R0.replace(".",",")).join(es).replace(re1,n))}'
+            'function ap(r,n){if(!(r>=1&&r<=5&&n>0&&n%1===0))return;if(String(r)===R0&&String(n)===N0)return;'
+            'document.querySelectorAll(\'a[href*="Z1Edu7BPoXGiPpqh8"],.score-num,.score-meta,.stars[role=img]\').forEach(function(e){sw(e,r,n)});'
+            'document.querySelectorAll(".stars[role=img] > span").forEach(function(s){s.style.width=Math.round(r/5*100)+"%"})}'
+            'try{var c=JSON.parse(localStorage.getItem(C)||"null");if(c&&Date.now()-c.t<432e5){ap(c.r,c.n);return}}catch(e){}'
+            'fetch("https://places.googleapis.com/v1/places/"+P,{headers:{"X-Goog-Api-Key":K,"X-Goog-FieldMask":"rating,userRatingCount"}})'
+            '.then(function(x){return x.ok?x.json():null}).then(function(d){if(!d)return;ap(d.rating,d.userRatingCount);'
+            'try{localStorage.setItem(C,JSON.stringify({r:d.rating,n:d.userRatingCount,t:Date.now()}))}catch(e){}}).catch(function(){})})();</script>')
+
 def write(p, s):
     if p.endswith('.html'): s = stamp(s)
+    if p.endswith('.html'):
+        s = re.sub(r'<script>\(function\(\)\{var K=.*?</script>', '', s, flags=re.S)
+        js = live_rating_js()
+        if js and 'Z1Edu7BPoXGiPpqh8' in s and '</body>' in s: s = s.replace('</body>', js + '\n</body>', 1)
     full = os.path.join(ROOT, p); os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
     old = open(full, encoding='utf-8').read() if os.path.exists(full) else None
     if old != s:
