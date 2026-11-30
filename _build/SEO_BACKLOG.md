@@ -37,7 +37,7 @@ G3. ~~Answer-first rentals lead~~: shipped Nov 30 (see Done). 'Which kind of com
 | Query | Page |
 |---|---|
 | administración de propiedades en Medellín | `/es/administracion-de-propiedades-medellin/` (Spanish only, `_build/es_medellin.py`) |
-| the brand | `/es/` |
+| the brand, plus 'administración de propiedades Medellín' for now: keep the current `/es/` title, H1 and H2s until Search Console shows which page Google picks (review Dec 14, 2026) | `/es/` |
 | administración de inmuebles en Medellín; comparing companies | `/es/administracion-de-inmuebles-medellin/` |
 | administración de Airbnb en Medellín | `/es/administracion-de-airbnb-medellin/` |
 | administración de arriendos en Medellín | `/es/administracion-de-rentas-largas-medellin/` |
@@ -45,6 +45,8 @@ G3. ~~Answer-first rentals lead~~: shipped Nov 30 (see Done). 'Which kind of com
 | administrar desde el exterior | `/es/administracion-de-propiedades-colombia/` |
 | administración de propiedades en [zona] | the four area pages |
 | apartamentos amoblados en arriendo / por meses / por días | `/es/arriendos/`, `/es/arriendos-por-meses-medellin/`, `/es/apartamentos-por-dias-medellin/` |
+
+Measured Nov 30, 2026: non-personalized Google (hl=es, gl=co, pws=0) does not list us in the top 9 for this query and we are not in the map pack; signed in as the business, /es/ shows #2 (personalized, do not report that as our rank). Search Console, Colombia, 28 days: /es/ 13 impressions, /es/administracion-de-airbnb-medellin/ 75. Always rank-check with pws=0.
 
 Work these in order:
 ES1. **Submit and measure.** Request indexing of the new page in Search Console (James), then record impressions, position and which URL Google picks for the query (Performance, filter Country = Colombia) weekly for 6 weeks. If Google keeps picking `/es/` or the inmuebles page, do not add pages: adjust links first, and consider merging the inmuebles page only with James's OK.
