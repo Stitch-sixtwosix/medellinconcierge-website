@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-11-30",
  "total": 86,
  "properties": [
   {
@@ -18,7 +18,7 @@
     "from": false
    },
    "cleaning_fee": 110000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "ac",
     "washer"
@@ -40,7 +40,7 @@
     "from": true
    },
    "cleaning_fee": 150000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "washer"
@@ -62,7 +62,7 @@
     "from": true
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-29",
+   "available_from": "2026-11-30",
    "amenities": [
     "washer"
    ]
@@ -124,7 +124,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -147,7 +147,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "washer"
@@ -169,7 +169,7 @@
     "from": false
    },
    "cleaning_fee": 150000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "washer"
    ]
@@ -190,7 +190,7 @@
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "ac",
     "washer"
@@ -212,7 +212,7 @@
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "ac",
     "washer"
@@ -234,7 +234,7 @@
     "from": true
    },
    "cleaning_fee": 100000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "ac",
     "washer"
@@ -301,7 +301,7 @@
     "from": true
    },
    "cleaning_fee": 150000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac"
@@ -323,7 +323,7 @@
     "from": true
    },
    "cleaning_fee": 220000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac"
@@ -345,7 +345,7 @@
     "from": true
    },
    "cleaning_fee": 80000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "washer"
    ]
@@ -366,7 +366,7 @@
     "from": true
    },
    "cleaning_fee": 160000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "parking"
    ]
@@ -387,7 +387,7 @@
     "from": true
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "washer"
@@ -409,7 +409,7 @@
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -472,12 +472,12 @@
    "max_guests": 6,
    "stay_type": "short_term",
    "price": {
-    "amount": 250000,
+    "amount": 264000,
     "per": "night",
     "from": true
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-12-06",
    "amenities": [
     "elevator",
     "ac",
@@ -500,7 +500,7 @@
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2027-01-03",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -523,7 +523,7 @@
     "from": false
    },
    "cleaning_fee": 160000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -546,7 +546,7 @@
     "from": false
    },
    "cleaning_fee": 170000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -569,7 +569,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator"
    ]
@@ -585,7 +585,7 @@
    "max_guests": 4,
    "stay_type": "short_term",
    "price": {
-    "amount": 567000,
+    "amount": 572000,
     "per": "night",
     "from": true
    },
@@ -614,7 +614,7 @@
     "from": false
    },
    "cleaning_fee": 100000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -637,7 +637,7 @@
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "bbq",
     "playground",
@@ -661,7 +661,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "gym",
     "elevator",
@@ -686,7 +686,7 @@
     "from": false
    },
    "cleaning_fee": 130000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "parking",
@@ -710,7 +710,7 @@
     "from": false
    },
    "cleaning_fee": 120000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "ac",
@@ -733,7 +733,7 @@
     "from": false
    },
    "cleaning_fee": 110000,
-   "available_from": "2026-11-28",
+   "available_from": "2026-11-30",
    "amenities": [
     "elevator",
     "parking"
