@@ -38,6 +38,8 @@ if status != 200 or f'Sitemap: {SITE}sitemap.xml' not in robots or re.search(r'^
     problems.append('robots.txt is missing, blocks the site or does not list the sitemap')
 
 status, sitemap = get(SITE + 'sitemap.xml')
+# Spanish-only pages (es_medellin.py) have no English twin, so no hreflang either in the sitemap or on the page.
+PAIRED = {b for b in re.findall(r'<loc>([^<]+)</loc>(?:(?!</url>).)*?hreflang="en"', sitemap, re.S)}
 entries = re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', sitemap)
 if status != 200 or not entries:
     sys.exit('sitemap.xml could not be read on the live site')
@@ -52,7 +54,7 @@ for url, _ in entries:
     if not canon or canon.group(1) != url:
         problems.append(f'{url}: canonical is {canon.group(1) if canon else "missing"}')
     for lang in ('en', 'es', 'x-default'):
-        if f'hreflang="{lang}"' not in h:
+        if url in PAIRED and not re.search(rf'<link rel="alternate" hreflang="{lang}"', h):
             problems.append(f'{url}: hreflang {lang} missing')
 
 print(f'Checked robots.txt and {len(entries)} pages in the live sitemap.')

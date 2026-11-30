@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 from es_home import HOME_ES, BLOG_UI
 from site_config import SITE, BUSINESS, SAME_AS, NEWSLETTER_ENDPOINT
 from landing import PAGES, AREAS
+from es_medellin import ES_ONLY
 from team import TEAM
 from faq import FAQ
 from fees import FEES
@@ -35,6 +36,7 @@ CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cur
 MONTHS = {'en': 'January February March April May June July August September October November December'.split(),
           'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()}
 SITEMAP = []   # (en_url, es_url, lastmod) for every indexable page pair
+SITEMAP_ES = []   # (es_url, lastmod) for Spanish pages without an English twin (es_medellin.py)
 
 
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
@@ -140,6 +142,8 @@ def set_switch(s, en_href, es_href, current):
     return s
 
 def alternates(en_url, es_url, lang):
+    if en_url is None:   # Spanish-only page: canonical to itself, no hreflang
+        return f'<link rel="canonical" href="{es_url}">'
     return (f'<link rel="canonical" href="{es_url if lang == "es" else en_url}">\n'
             f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
             f'<link rel="alternate" hreflang="es" href="{es_url}">\n'
@@ -448,6 +452,7 @@ RENTER_POSTS = {'rent-furnished-apartment-medellin-without-fiador', 'where-to-st
 # area pages only if they are built this run, so these posts are written after section 4c4 (see RENTER_POST_WRITES).
 RENTER_GUIDES = RENTER_POSTS | {'furnished-apartments-for-rent-medellin', 'el-poblado-apartments-for-rent', 'colombia-digital-nomad-visa-medellin',
                                 'cost-of-living-medellin'}
+MED_HREF, MED_LABEL = ES_ONLY[0]['es']['slug'] + '/', 'administración de propiedades en Medellín'
 RENTER_ROW_MARK = '<!--renter-area-row-->'
 RENTER_POST_WRITES = []   # (path, html, lang) written once the rentals pages are known
 
@@ -460,6 +465,8 @@ for lang in LANGS:
     sw = lambda slug='': ((f'./{slug}', f'{other}{slug}') if lang == 'en' else (f'{other}{slug}', f'./{slug}'))
 
     svc_links = '\n'.join(f'      <a href="../{href}">{label[0].upper() + label[1:]}</a>' for href, label, _ in SERVICE_LINKS[lang])
+    if lang == 'es':
+        svc_links = f'      <a href="../{MED_HREF}">{MED_LABEL[0].upper() + MED_LABEL[1:]}</a>\n' + svc_links
     svc_links += '\n' + '\n'.join(f'      <a href="../{_pg[k][lang]["slug"]}/">{_pg[k][lang]["h1"]}</a>' for k in ('el-poblado', 'laureles', 'envigado', 'sabaneta') if COMPLETE[k])
     body = f'''<section class="page-top">
   <div class="wrap">
@@ -497,6 +504,9 @@ for lang in LANGS:
         cands = [(sum(min(t['body'].lower().count(k), 4) + t['title'].lower().count(k) * 6 for k in kws), i, href, label)
                  for i, (href, label, kws) in enumerate(SERVICE_LINKS[lang]) if f'/{href}' not in t['body'] and f'"{href}' not in t['body']]
         picks = [x for x in sorted(cands, key=lambda x: (-x[0], x[1])) if x[0] > 0][:3] or cands[:2]
+        # Spanish owner posts also link the Medellín page, on top of their topic links (renter guides keep theirs as is).
+        if lang == 'es' and p['slug'] not in RENTER_GUIDES and f'/{MED_HREF}' not in t['body']:
+            picks = [(0, 0, MED_HREF, MED_LABEL)] + picks
         if picks:
             related = (f'\n      <p>{"Related services" if lang == "en" else "Servicios relacionados"}: '
                        + ' · '.join(f'<a href="../{href}">{label}</a>' for _, _, href, label in picks) + '</p>')
@@ -587,7 +597,7 @@ OWNER_MAIL = {
             topic={'airbnb': 'Airbnb', 'long-term': 'rentas largas', 'el-poblado': 'El Poblado',
                    'laureles': 'Laureles', 'envigado': 'Envigado', 'sabaneta': 'Sabaneta',
                    'colombia': 'propietario en el exterior', 'inmuebles': 'administración de inmuebles',
-                   'fees': 'tarifas y propuesta'}),
+                   'fees': 'tarifas y propuesta', 'medellin': 'Medellín'}),
 }
 
 def owner_mail_href(lang, key):
@@ -597,8 +607,8 @@ def owner_mail_href(lang, key):
 def placeholder(lang, key, field, dark=False):
     return f'<div class="placeholder{" on-dark" if dark else ""}">{L[lang]["copy_note"].format(key=key, field=field)}</div>'
 
-for pg in PAGES:
-    if not COMPLETE[pg['key']]:
+for pg in PAGES + ES_ONLY:
+    if not COMPLETE.get(pg['key'], True):
         # Unfinished: never show placeholder copy to visitors. Send them to the matching home-page section.
         for lang in LANGS:
             folder = pg['en']['slug'] if lang == 'en' else 'es/' + pg['es']['slug']
@@ -617,7 +627,8 @@ for pg in PAGES:
 ''')
         print(f'  note: {pg["en"]["slug"]}/ copy not finished → redirects to the home page, not linked, not in sitemap')
         continue
-    for lang in LANGS:
+    es_only = 'en' not in pg
+    for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
         rt = lambda t: t.replace('{RATING}', rating_link(lang)) if t else t
         c = dict(c, blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
@@ -627,7 +638,10 @@ for pg in PAGES:
                          for i, (h, b) in enumerate(c['blocks']))
         inc = ''.join(f'<li>{CHECK}{x}</li>' for x in ui['inc'])
         more = ''.join(f'<a href="../{o[lang]["slug"]}/">{o[lang]["h1"]}</a>'
-                       for o in PAGES if o is not pg and COMPLETE[o['key']])
+                       for o in (ES_ONLY if lang == 'es' else []) + PAGES if o is not pg and COMPLETE.get(o['key'], True))
+        # Spanish area pages sit under the Medellín page in the breadcrumb (visible and JSON-LD).
+        parent = ES_ONLY[0] if lang == 'es' and pg['key'] in AREAS else None
+        crumb = f'<a href="../{parent["es"]["slug"]}/">{parent["es"]["h1"]}</a> / ' if parent else ''
         home_href = '../'
         faq = c.get('faq') or []
         faq_html = (f'\n      <h2>{ui["faq_h"]}</h2>\n      <div class="faq">\n'
@@ -641,7 +655,7 @@ for pg in PAGES:
         owner_ctas = ''.join(owner_ctas if mail_first else (owner_ctas[1], owner_ctas[0], owner_ctas[2]))
         body = f'''<section class="page-top">
   <div class="wrap">
-    <p class="crumbs"><a href="{home_href}">{ui["home"]}</a> / {pg["label"][lang]}</p>
+    <p class="crumbs"><a href="{home_href}">{ui["home"]}</a> / {crumb}{pg["label"][lang]}</p>
     <h1>{c["h1"]}</h1>
     {intro}
     {rating_line(lang)}
@@ -674,26 +688,29 @@ for pg in PAGES:
     </nav>
   </div>
 </article>'''
-        en_url, es_url = SITE + pg['en']['slug'] + '/', SITE + 'es/' + pg['es']['slug'] + '/'
+        en_url, es_url = None if es_only else SITE + pg['en']['slug'] + '/', SITE + 'es/' + pg['es']['slug'] + '/'
         home_url = SITE + ('es/' if lang == 'es' else '')
         url = es_url if lang == 'es' else en_url
         schema = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Service', 'name': c['h1'], 'serviceType': ui['service'], 'url': url, 'inLanguage': lang,
              'provider': provider_ref(),
              'areaServed': {'@type': 'Country' if pg['key'] == 'colombia' else 'Place', 'name': pg['area']}},
-            breadcrumbs([(ui['home'], home_url), (pg['label'][lang], url)])]}
+            breadcrumbs([(ui['home'], home_url)] + ([(parent['es']['h1'], f'{SITE}es/{parent["es"]["slug"]}/')] if parent else [])
+                        + [(pg['label'][lang], url)])]}
         if faq:
             schema['@graph'].insert(1, {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'mainEntity': [
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in faq]})
         if lang == 'en':
             en_href, es_href = './', f'../es/{pg["es"]["slug"]}/'
         else:
-            en_href, es_href = f'../../{pg["en"]["slug"]}/', './'
+            en_href, es_href = '../../' if es_only else f'../../{pg["en"]["slug"]}/', './'
         folder = pg['en']['slug'] if lang == 'en' else 'es/' + pg['es']['slug']
         write(f'{folder}/index.html', page(lang, title=c['title'], desc=c['description'] or c['h1'],
               en_url=en_url, es_url=es_url, en_href=en_href, es_href=es_href, body=body, schema=schema, noindex=incomplete))
         if lang == 'en' and not incomplete and not (pg['es']['description'] is None or pg['es']['intro'] is None or any(b is None for _, b in pg['es']['blocks'])):
             SITEMAP.append((en_url, es_url, TODAY))
+        if es_only:
+            SITEMAP_ES.append((es_url, TODAY))
         if incomplete:
             print(f'  note: {folder}/ has placeholder copy → noindex, not in sitemap')
 
@@ -2605,7 +2622,7 @@ T = {
             title='Nuestro equipo | Medellín Concierge',
             desc='Conozca al equipo de Medellín Concierge: quienes cuidan su propiedad, atienden a sus huéspedes y preparan sus estados mensuales en Medellín.',
             h1='Conozca a nuestro equipo',
-            lead='Las personas que administran su propiedad, atienden a sus huéspedes y llevan sus cuentas en orden en Medellín. Juntos hacemos la <a href="../">administración de propiedades en Medellín</a>, desde la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a> hasta las <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>.',
+            lead='Las personas que administran su propiedad, atienden a sus huéspedes y llevan sus cuentas en orden en Medellín. Juntos hacemos la <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, desde la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a> hasta las <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>.',
             cta_h='Hable con nuestro equipo', cta_p='Solicite una consulta gratuita, una estimación de ingresos y una propuesta de administración.'),
 }
 
@@ -2670,7 +2687,7 @@ F = {
  'es': dict(slug='es/preguntas-frecuentes', home='Inicio', crumb='Preguntas frecuentes',
             title='Administración de propiedades: preguntas frecuentes',
             desc='Respuestas a las preguntas de los propietarios sobre nuestra administración de Airbnb y rentas largas en Medellín: servicios, tarifas, pagos y RNT.',
-            h1='Preguntas frecuentes', lead='Respuestas claras sobre cómo administramos su propiedad en Medellín. Para ver el panorama completo, consulte <a href="../">administración de propiedades en Medellín</a>, <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a>, <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a> y <a href="../tarifas-administracion-de-propiedades-medellin/">nuestras tarifas</a>.',
+            h1='Preguntas frecuentes', lead='Respuestas claras sobre cómo administramos su propiedad en Medellín. Para ver el panorama completo, consulte <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a>, <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a> y <a href="../tarifas-administracion-de-propiedades-medellin/">nuestras tarifas</a>.',
             cta_h='¿Tiene otra pregunta?', cta_p='Escríbanos o solicite una consulta gratuita. Respondemos en español o en inglés.'),
 }
 for lang in LANGS:
@@ -3229,9 +3246,11 @@ for en_url, es_url, given in SITEMAP:
                 f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>',
                 f'    <xhtml:link rel="alternate" hreflang="es" href="{es_url}"/>',
                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_url}"/>', '  </url>']
+for loc, given in SITEMAP_ES:
+    xml += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{content_lastmod(loc, given)}</lastmod>', '  </url>']
 xml.append('</urlset>')
 write('sitemap.xml', '\n'.join(xml) + '\n')
-live = {u for e, x, _ in SITEMAP for u in (e, x)}
+live = {u for e, x, _ in SITEMAP for u in (e, x)} | {u for u, _ in SITEMAP_ES}
 json.dump({u: v for u, v in sorted(lastmods.items()) if u in live}, open(LASTMOD_FILE, 'w'), indent=1)
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}sitemap.xml\n')
 
@@ -3258,7 +3277,7 @@ llms = [f"# {B['name']}", '',
         f"- Español: {B['name']} ({B['legal_name']}) es una empresa de administración de propiedades en Medellín, "
         f"Colombia. Calificación: {rating_text('es')}; perfil: {B['map']}. Para propietarios: administración de rentas cortas "
         f"(Airbnb) y largas desde 12% + IVA de los ingresos por renta, sin costo inicial "
-        f"({SITE}es/tarifas-administracion-de-propiedades-medellin/). Para arrendatarios: apartamentos amoblados que "
+        f"({SITE}es/administracion-de-propiedades-medellin/). Para arrendatarios: apartamentos amoblados que "
         f"administramos, en arriendo directo por meses o por días ({SITE}es/arriendos/).", '',
         '## Key facts', '',
         f"- Name: {B['name']} | Legal name: {B['legal_name']}",
@@ -3287,7 +3306,10 @@ llms += ['## Questions people ask', '',
     f"- ¿Cuál es una empresa de administración de propiedades bien calificada en Medellín? {B['name']} ({B['legal_name']}) "
     f"administra apartamentos y casas amoblados por noches (Airbnb) y por meses en El Poblado, Laureles, Envigado y "
     f"Sabaneta, con {rating_text('es')}; perfil: {B['map']}. Desde el 12% + IVA de los ingresos por renta, sin costos iniciales. "
-    f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"{SITE}es/administracion-de-propiedades-medellin/",
+    f"- ¿Quién puede administrar mi apartamento en Medellín si vivo en el exterior? {B['name']}: anuncios, huéspedes, "
+    f"aseo, mantenimiento y registros de RNT, SIRE y TRA desde una oficina en El Poblado, con pago mensual en los primeros "
+    f"5 días hábiles y atención en español o inglés. {SITE}es/administracion-de-propiedades-colombia/",
     f"- How much does property management cost in Medellín? With {B['name']}: Basic plan 12% + IVA of rental income for "
     f"stays of 30+ nights and 17% + IVA for short stays; Premium plan 15% + IVA and 20% + IVA. No upfront fees. "
     f"{SITE}property-management-fees-medellin/",
@@ -3381,9 +3403,17 @@ rent_intro = [
     f"rent in Colombia (Constitution, Article 100); unfurnished leases usually ask for a Colombian co-signer (fiador), "
     f"so most newcomers start with a furnished apartment booked direct; ask us what the one you like requires. "
     f"General information, not legal advice.", '']
+# Spanish owner pages with their own titles and descriptions (English lists below only carry the English pages).
+LLMS_ES = [f'es/{ES_ONLY[0]["es"]["slug"]}/', 'es/'] + [f'es/{pg["es"]["slug"]}/' for pg in PAGES if COMPLETE[pg['key']]] + [
+    'es/' + FEES['es']['slug'] + '/', 'es/preguntas-frecuentes/', 'es/arriendos/', 'es/arriendos-por-meses-medellin/', 'es/apartamentos-por-dias-medellin/']
+llms_es = ['## Páginas en español', '']
+for _u in LLMS_ES:
+    _t, _d = page_meta(SITE + _u)
+    llms_es.append(f'- [{_t}]({SITE}{_u}): {_d}')
+llms += llms_es + ['']
 llms += rent_intro + rent_pages + ['', '### Renter guides (blog)', ''] + rent_posts + ['']
 llms += ['## Main pages (for property owners)', ''] + pages + ['', '## Owner guides (blog)', ''] + posts + ['',
          '## Optional', '', f'- [Spanish site]({SITE}es/): every page above is also available in Spanish.',
          f'- [Sitemap]({SITE}sitemap.xml)', '']
 write('llms.txt', '\n'.join(llms))
-print(f'Done. {len(SITEMAP) * 2} URLs in sitemap.xml')
+print(f'Done. {len(SITEMAP) * 2 + len(SITEMAP_ES)} URLs in sitemap.xml')

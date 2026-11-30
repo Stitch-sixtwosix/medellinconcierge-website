@@ -15,6 +15,7 @@ change is pushed to the `main` branch on GitHub.** Standing approvals from James
 | Spanish home page text | `_build/es_home.py` | — |
 | A blog post (add or edit) | `_build/posts/YYYY-MM-DD-slug.json` | — |
 | Area / foreign-owner landing pages | `_build/landing.py` | — |
+| Spanish-only Medellín page (`/es/administracion-de-propiedades-medellin/`) | `_build/es_medellin.py` (no English twin, no hreflang) | — |
 | Business facts in structured data | `_build/site_config.py` | — |
 | Rental listings (`/rentals/`, `/es/arriendos/`) | nothing: live Hostflow embed | — |
 | Meet the team (`/team/`, `/es/equipo/`) | `_build/team.py` (names, roles) | new photo: put it in `team-photos/`, run `python3 _build/team_photos.py` |
