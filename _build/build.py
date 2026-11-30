@@ -254,7 +254,7 @@ assert _n3 == 1 and _n4 == 1, 'index.html reviews block: score-num or stars aria
 # Linked rating text inside the home FAQ ('Who is the best…'): <a data-rating …>text</a>, synced from site_config (ES below).
 RATING_A = r'(<a data-rating href=")[^"]*(" target="_blank" rel="noopener">)[^<]*(</a>)'
 en, _n5 = re.subn(RATING_A, lambda m: m.group(1) + BUSINESS['map'] + m.group(2) + rating_text('en') + m.group(3), en)
-assert _n5 == 1, 'index.html FAQ: <a data-rating …> rating link not found'
+assert _n5 == 2, 'index.html: expected 2 <a data-rating …> rating links (FAQ + which-company section)'
 en = set_landing_links(en)
 en, _n = re.subn(r'<div class="newsletter" data-newsletter data-endpoint="[^"]*"(?: hidden)?>',
                 lambda m: f'<div class="newsletter" data-newsletter data-endpoint="{html.escape(NEWSLETTER_ENDPOINT, quote=True)}"' + ('' if NEWSLETTER_ENDPOINT else ' hidden') + '>', en)
