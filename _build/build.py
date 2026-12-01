@@ -90,10 +90,16 @@ def strip_tags(h):
 
 # Google rating line (top of landing and fees pages). Numbers live in site_config.BUSINESS; shown as plain text
 # linked to the Google profile, never as AggregateRating schema.
+_ES_MON = {'Jan': 'ene.', 'Feb': 'feb.', 'Mar': 'mar.', 'Apr': 'abr.', 'May': 'may.', 'Jun': 'jun.',
+           'Jul': 'jul.', 'Aug': 'ago.', 'Sep': 'sep.', 'Oct': 'oct.', 'Nov': 'nov.', 'Dec': 'dic.'}
+def es_month(d):
+    # 'Dec 2026' -> 'dic. 2026' for Spanish pages
+    m, _, y = d.partition(' ')
+    return f'{_ES_MON.get(m, m)} {y}'.strip()
 def rating_text(lang):
     r, n, d = BUSINESS['google_rating'], BUSINESS['google_reviews'], BUSINESS['rating_checked']
     if lang == 'es':
-        return f'{str(r).replace(".", ",")} de 5 en Google con {n} reseñas ({d.replace("Nov", "nov.")})'
+        return f'{str(r).replace(".", ",")} de 5 en Google con {n} reseñas ({es_month(d)})'
     return f'rated {r} out of 5 on Google from {n} reviews ({d})'
 def rating_link(lang):
     # Linked rating sentence for landing copy: '{RATING}' in a block or FAQ answer becomes this.
