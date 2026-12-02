@@ -2760,6 +2760,9 @@ for lang in LANGS:
     en_url, es_url = SITE + FEES['en']['slug'] + '/', SITE + 'es/' + FEES['es']['slug'] + '/'
     url = es_url if lang == 'es' else en_url
     home_url = SITE + ('es/' if lang == 'es' else '')
+    # Dec 2 2026: '{RATING}' in the lead, sections and FAQ answers becomes the live Google rating from site_config.
+    rt = lambda t: t.replace('{RATING}', rating_link(lang))
+    ui = dict(ui, lead=rt(ui['lead']), sections=[(h, rt(b)) for h, b in ui['sections']], faq=[(q, rt(a)) for q, a in ui['faq']])
     secs = ''.join(f'\n      <h2>{h}</h2>\n      {b}' for h, b in ui['sections'])
     items = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in ui['faq'])
     more = ''.join(f'<a href="{h}">{t}</a>' for h, t in ui['more'])
