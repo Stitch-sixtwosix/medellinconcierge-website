@@ -637,7 +637,7 @@ for pg in PAGES + ES_ONLY:
     for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
         rt = lambda t: t.replace('{RATING}', rating_link(lang)) if t else t
-        c = dict(c, blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
+        c = dict(c, intro=rt(c['intro']), blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
         incomplete = False
         intro = f'<div class="lead">{c["intro"]}</div>' if c['intro'] else placeholder(lang, pg['key'], 'intro', dark=True)
         blocks = ''.join(f'\n      <h2>{h}</h2>\n      ' + (b if b else placeholder(lang, pg['key'], f'blocks[{i}]'))

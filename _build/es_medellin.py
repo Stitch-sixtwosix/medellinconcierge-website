@@ -12,7 +12,7 @@ ES_ONLY = [
    title='Administración de propiedades en Medellín | Desde 12% + IVA',
    description='Administración de propiedades en Medellín para apartamentos y casas amoblados: huéspedes, aseo, reparaciones, RNT y pago mensual. Desde 12% + IVA.',
    h1='Administración de propiedades en Medellín',
-   intro='<p><strong>Medellín Concierge presta el servicio de administración de propiedades en Medellín: arrendamos y operamos su apartamento o casa amoblados, por noches o por meses, y le pagamos una vez al mes. Cobramos desde el 12% de los ingresos por renta + IVA en estancias de 30 noches o más y desde el 17% + IVA en renta corta, sin costos iniciales.</strong> Desde nuestra oficina en El Poblado nos ocupamos del anuncio, los precios, los huéspedes, el aseo, las reparaciones y los registros de RNT, SIRE y TRA, para dueños que viven en la ciudad o fuera del país.</p>',
+   intro='<p><strong>Medellín Concierge presta el servicio de administración de propiedades en Medellín: arrendamos y operamos su apartamento o casa amoblados, por noches o por meses, y le pagamos una vez al mes. Cobramos desde el 12% de los ingresos por renta + IVA en estancias de 30 noches o más y desde el 17% + IVA en renta corta, sin costos iniciales.</strong> Desde nuestra oficina en El Poblado nos ocupamos del anuncio, los precios, los huéspedes, el aseo, las reparaciones y los registros de RNT, SIRE y TRA, para dueños que viven en la ciudad o fuera del país. Los propietarios y huéspedes que nos conocen nos califican con {RATING}.</p>',
    blocks=[
     ('¿Qué servicio de administración necesita su propiedad?',
      '<p>En Medellín la palabra «administración» se usa para cosas muy distintas. Antes de pedir cotizaciones, ubique su caso:</p>'
@@ -25,8 +25,8 @@ ES_ONLY = [
      '<tr><th>Necesito administrador para la copropiedad</th><td>Administración de propiedad horizontal</td><td>No la prestamos: las zonas comunes son otro servicio</td></tr>'
      '<tr><th>Quiero arrendar sin amoblar, con contrato tradicional</th><td>Una inmobiliaria</td><td>Nuestro servicio es para inmuebles amoblados</td></tr>'
      '</tbody></table></div>'),
-    ('Qué hace una empresa de administración de propiedades, mes a mes',
-     '<p>La administración de apartamentos y casas en renta no se acaba cuando entra la reserva. Este es el trabajo que se repite todos los meses y que queda en nuestras manos:</p>'
+    ('¿Qué hace una empresa de administración de propiedades en Medellín?',
+     '<p><strong>Una empresa de administración de propiedades arrienda y opera su apartamento o casa por usted: publica y vende el calendario, atiende a los huéspedes, coordina el aseo y las reparaciones, lleva los registros y le paga cada mes con un informe.</strong> No es lo mismo que el administrador del edificio, que maneja las zonas comunes. Este es el trabajo que se repite todos los meses y que queda en nuestras manos:</p>'
      '<ul><li><strong>Vender el calendario.</strong> Mantenemos los anuncios en Airbnb, Booking.com, Expedia y VRBO, con un solo calendario para que no haya dobles reservas, y movemos las tarifas según la temporada, los eventos y la demanda.</li>'
      '<li><strong>Escoger y atender a quien llega.</strong> Revisamos a los huéspedes con la verificación de Airbnb y con criterios propios, pedimos depósito de seguridad cuando hace falta y contestamos a cualquier hora, los siete días.</li>'
      '<li><strong>Entregar y recibir el apartamento.</strong> Llaves o cerradura inteligente, portería, instrucciones de llegada y, a la salida, una inspección. Si encontramos un daño, lo documentamos y gestionamos la reclamación con la plataforma o con el depósito.</li>'
@@ -34,7 +34,7 @@ ES_ONLY = [
      '<li><strong>Mantenerlo en buen estado.</strong> Tenemos proveedores de confianza para lo rutinario y para las urgencias. Lo que pase del límite que pactemos no se hace sin su aprobación.</li>'
      '<li><strong>Rendirle cuentas.</strong> En los primeros 5 días hábiles le pagamos lo del mes anterior, menos la comisión y los gastos, y en su portal de propietario queda el estado financiero bajo GAAP.</li></ul>'
      '<p>Usted no pierde el uso de su inmueble: nos avisa las fechas que quiere y las bloqueamos. Tampoco tiene que tomar el paquete completo: si prefiere encargarse del aseo y el mantenimiento, pregunte por la gestión de canales, en la que solo llevamos los anuncios y la atención al huésped.</p>'),
-    ('¿Renta corta o renta larga? Cómo decidir',
+    ('¿Me conviene más la renta corta o la renta larga en Medellín?',
      '<p><strong>Empiece por el reglamento de propiedad horizontal: si su edificio no permite la renta corta, la decisión ya está tomada y lo indicado son las estancias de 30 noches o más.</strong> Si la permite, la pregunta es cuánto movimiento quiere tener.</p>'
      '<div class="table-scroll"><table class="price-table"><thead><tr><th></th><th>Renta corta (por noches)</th><th>Renta larga (30 noches o más)</th></tr></thead><tbody>'
      '<tr><th>Para quién</th><td>Edificios que la permiten y dueños que aceptan ingresos variables</td><td>Edificios con restricciones y dueños que prefieren un ingreso más parejo</td></tr>'
@@ -42,26 +42,26 @@ ES_ONLY = [
      '<tr><th>Ingreso</th><td>Suele ser mayor en temporada alta y cambia de un mes a otro</td><td>Más estable mes a mes</td></tr>'
      '<tr><th>Comisión Básico / Premium</th><td>17% / 20% + IVA</td><td>12% / 15% + IVA</td></tr></tbody></table></div>'
      '<p>Para hacer números, la <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos de Airbnb en Medellín</a> le da una cifra aproximada por sector, y en la consulta gratuita le preparamos una proyección con propiedades similares de su zona.</p>'),
-    ('Cuánto vale la administración de propiedades en Medellín',
-     '<p><strong>Con nosotros es un porcentaje de lo que produce la renta: si un mes no hay ingresos, no hay comisión.</strong> No cobramos vinculación. Un ejemplo con el plan Básico: si su apartamento genera $10.000.000 en el mes por renta corta, la comisión es de $1.700.000; si esos mismos $10.000.000 vienen de una estancia larga, es de $1.200.000. El IVA se calcula sobre la comisión, no sobre su renta. Es una cuenta para entender el porcentaje, no una promesa de ingresos.</p>'
+    ('¿Cuánto cuesta la administración de propiedades en Medellín?',
+     '<p><strong>Con nosotros cuesta desde el 12% + IVA de los ingresos por renta en estancias de 30 noches o más y desde el 17% + IVA en renta corta. Es un porcentaje de lo que produce la renta: si un mes no hay ingresos, no hay comisión.</strong> No cobramos vinculación. Un ejemplo con el plan Básico: si su apartamento genera $10.000.000 en el mes por renta corta, la comisión es de $1.700.000; si esos mismos $10.000.000 vienen de una estancia larga, es de $1.200.000. El IVA se calcula sobre la comisión, no sobre su renta. Es una cuenta para entender el porcentaje, no una promesa de ingresos.</p>'
      '<p>Los gastos adicionales, como una limpieza profunda, una reparación menor o reponer insumos, se los consultamos antes. La cuota de administración del edificio, el predial, los servicios públicos y el internet son del propietario en el plan Básico; en el Premium los pagamos por usted y le mandamos un informe contable cada mes. Todo está en <a href="../tarifas-administracion-de-propiedades-medellin/">cuánto cobra una administradora de propiedades en Medellín</a>, incluida la lista de cobros por los que conviene preguntar en cualquier parte.</p>'),
-    ('RNT, SIRE y TRA: lo que exige la renta corta',
-     '<p>Arrendar por noches a turistas es una actividad regulada. A noviembre de 2026, estos son los tres registros y esto es lo que gestionamos:</p>'
+    ('¿Qué registros necesito para arrendar por noches en Medellín?',
+     '<p><strong>Para arrendar por noches a turistas necesita el RNT activo, y con cada estadía hay que hacer el reporte SIRE de huéspedes extranjeros y la TRA; nosotros los gestionamos.</strong> Es una actividad regulada. A diciembre de 2026, esto es lo que hace cada registro:</p>'
      '<ul><li><strong>RNT (Registro Nacional de Turismo).</strong> El inmueble lo necesita activo antes de recibir al primer huésped, y se renueva todos los años. Lo tramitamos y lo renovamos.</li>'
      '<li><strong>SIRE.</strong> El reporte de huéspedes extranjeros a Migración Colombia. Lo hacemos con cada llegada.</li>'
      '<li><strong>TRA (Tarjeta de Registro Hotelero).</strong> El registro de quienes se hospedan. También queda de nuestro lado.</li></ul>'
      '<p>Nosotros gestionamos estos registros; no prestamos asesoría legal ni tributaria, y las normas pueden cambiar, así que confirme su caso con un abogado o un contador. Para ver cada paso, lea <a href="../blog/is-airbnb-legal-in-medellin-rnt-tra-sire.html">¿Es legal Airbnb en Medellín?</a> y <a href="../blog/building-rules-short-term-rental-medellin.html">qué dice el reglamento de propiedad horizontal sobre el arriendo por días</a>.</p>'),
-    ('Barrios y municipios donde administramos',
-     '<p>No se administra igual un apartaestudio cerca del Parque Lleras que una casa en Envigado. Así vemos cada sector:</p>'
+    ('¿En qué barrios de Medellín administran propiedades?',
+     '<p><strong>Administramos apartamentos y casas amoblados en El Poblado, Laureles, Envigado y Sabaneta, y también en el resto de Medellín.</strong> No se administra igual un apartaestudio cerca del Parque Lleras que una casa en Envigado. Así vemos cada sector:</p>'
      '<ul><li><strong><a href="../administracion-de-propiedades-el-poblado/">El Poblado</a>.</strong> Aquí empiezan a buscar muchos visitantes, y por eso hay más anuncios compitiendo. Pesan las fotos, la tarifa y contar con franqueza si la calle es movida de noche. Nuestra oficina queda en este sector.</li>'
      '<li><strong><a href="../administracion-de-propiedades-laureles/">Laureles</a>.</strong> Plano, arborizado y residencial. Funciona muy bien con quien se queda un mes o más y trabaja en remoto, así que el escritorio y el silencio venden.</li>'
      '<li><strong><a href="../administracion-de-propiedades-envigado/">Envigado</a>.</strong> Municipio aparte, más tranquilo, con vida de barrio y Metro hasta El Poblado. Lo buscan familias y quienes vienen a vivir una temporada.</li>'
      '<li><strong><a href="../administracion-de-propiedades-sabaneta/">Sabaneta</a>.</strong> Pequeño, residencial y sobre la Línea A. Es otra alcaldía, y revisamos con usted las normas locales antes de publicar.</li></ul>'
      '<p>¿Su inmueble queda en otro barrio de Medellín? También trabajamos en el resto de la ciudad: cuéntenos dónde está y lo revisamos en la consulta. Si quiere ver cómo presentamos lo que administramos, mire los <a href="../arriendos/">apartamentos amoblados en arriendo en Medellín</a>.</p>'),
-    ('Si el dueño vive fuera de Medellín o del país',
-     '<p>Buena parte de los problemas de un apartamento arrendado se resuelven con alguien en la puerta: abrirle al plomero, hablar con la portería, recibir a un huésped que aterrizó tarde. Ese alguien somos nosotros. Usted revisa reservas, estados y pagos en el portal, aprueba por WhatsApp o por correo lo que necesite su visto bueno y, con el plan Premium, se olvida de pagar predial, administración y servicios a distancia. Vea los detalles en <a href="../administracion-de-propiedades-colombia/">administrar su apartamento en Colombia desde el exterior</a>.</p>'),
-    ('Cómo empezamos, o cómo recibimos una propiedad que ya está arrendada',
-     '<ol><li><strong>Conversamos.</strong> Nos dice dónde queda, cómo es el inmueble y qué espera de él. La consulta no cuesta nada y termina con una estimación de ingresos.</li>'
+    ('¿Puedo tener mi apartamento administrado en Medellín si vivo en otro país?',
+     '<p><strong>Sí: nosotros hacemos todo lo que exige estar presente, y usted sigue reservas, estados y pagos desde su portal de propietario.</strong> Buena parte de los problemas de un apartamento arrendado se resuelven con alguien en la puerta: abrirle al plomero, hablar con la portería, recibir a un huésped que aterrizó tarde. Ese alguien somos nosotros. Usted revisa reservas, estados y pagos en el portal, aprueba por WhatsApp o por correo lo que necesite su visto bueno y, con el plan Premium, se olvida de pagar predial, administración y servicios a distancia. Vea los detalles en <a href="../administracion-de-propiedades-colombia/">administrar su apartamento en Colombia desde el exterior</a>.</p>'),
+    ('¿Cómo empiezo con una empresa de administración en Medellín?',
+     '<p><strong>Empieza con una consulta gratuita: revisamos el inmueble, el reglamento y el RNT, lo alistamos y publicamos, y desde la primera reserva usted sigue todo en el portal. Si ya tiene anuncios o huéspedes, los podemos asumir.</strong></p><ol><li><strong>Conversamos.</strong> Nos dice dónde queda, cómo es el inmueble y qué espera de él. La consulta no cuesta nada y termina con una estimación de ingresos.</li>'
      '<li><strong>Revisamos lo que puede frenar el arriendo.</strong> Reglamento del edificio, RNT, dotación y arreglos pendientes.</li>'
      '<li><strong>Alistamos y publicamos.</strong> Ambientación, fotografía profesional, descripción y tarifas. Si ya tiene anuncios, los podemos asumir en vez de empezar de cero.</li>'
      '<li><strong>Operamos y le reportamos.</strong> Desde la primera reserva, usted sigue todo en el portal.</li></ol>'
@@ -70,6 +70,8 @@ ES_ONLY = [
    faq=[
     ('¿Qué incluye la administración de propiedades en Medellín?',
      'Con Medellín Concierge incluye los anuncios y las tarifas, la atención al huésped 24/7, llegadas y salidas, aseo, coordinación del mantenimiento, los registros de RNT, SIRE y TRA en renta corta y un pago mensual con estados financieros bajo GAAP. El plan Premium suma el pago de predial, cuota de administración, servicios públicos e internet.'),
+    ('¿Cuál es la mejor empresa de administración de propiedades en Medellín?',
+     'No hay un ranking oficial, así que la mejor es la que le muestra por escrito sus tarifas, sus informes y quién atiende el inmueble, y tiene reseñas verificables. Medellín Concierge administra apartamentos y casas amoblados desde su oficina en El Poblado, con {RATING}. <a href="../administracion-de-inmuebles-medellin/">Vea qué preguntarle a cada empresa</a>.'),
     ('¿Cuánto cobra una empresa de administración de propiedades en Medellín?',
      'Cada empresa fija su tarifa. La nuestra es una comisión sobre los ingresos por renta, más IVA: en el plan Básico, 12% para estancias de 30 noches o más y 17% para renta corta; en el Premium, 15% y 20%. No hay costos iniciales. <a href="../tarifas-administracion-de-propiedades-medellin/">Vea las tarifas con un ejemplo en pesos</a>.'),
     ('¿Quién puede administrar mi apartamento en Medellín si no vivo allá?',
