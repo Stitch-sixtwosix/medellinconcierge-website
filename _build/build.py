@@ -264,7 +264,7 @@ assert _n3 == 1 and _n4 == 1, 'index.html reviews block: score-num or stars aria
 # Linked rating text inside the home FAQ ('Who is the best…'): <a data-rating …>text</a>, synced from site_config (ES below).
 RATING_A = r'(<a data-rating href=")[^"]*(" target="_blank" rel="noopener">)[^<]*(</a>)'
 en, _n5 = re.subn(RATING_A, lambda m: m.group(1) + BUSINESS['map'] + m.group(2) + rating_text('en') + m.group(3), en)
-assert _n5 == 2, 'index.html: expected 2 <a data-rating …> rating links (FAQ + which-company section)'
+assert _n5 == 3, 'index.html: expected 3 <a data-rating …> rating links (FAQ, which-company and best-company sections)'
 en = set_landing_links(en)
 en, _n = re.subn(r'<div class="newsletter" data-newsletter data-endpoint="[^"]*"(?: hidden)?>',
                 lambda m: f'<div class="newsletter" data-newsletter data-endpoint="{html.escape(NEWSLETTER_ENDPOINT, quote=True)}"' + ('' if NEWSLETTER_ENDPOINT else ' hidden') + '>', en)
@@ -275,6 +275,9 @@ SITEMAP.append((SITE, SITE + 'es/', TODAY))
 
 # ======================= 2. Spanish home =======================
 es = en
+# English-only blocks of the home page (e.g. 'Who is the best…'): the Spanish answer has its own page.
+es, _n = re.subn(r'<!-- EN-ONLY -->.*?<!-- /EN-ONLY -->\n*', '', es, flags=re.S)
+assert _n == 1, 'index.html: expected 1 <!-- EN-ONLY --> block'
 missing = [a for a, b in HOME_ES if a not in es]
 if missing:
     sys.exit('These English strings in _build/es_home.py are no longer in index.html. Update es_home.py:\n  - '
