@@ -68,8 +68,12 @@ HOME_ES = [
 
  # ---- hero ----
  ('<h1>Property management in Medellín. <em>Maximized.</em></h1>', '<h1>Administración de propiedades en Medellín. <em>Al máximo.</em></h1>'),
- ('<strong>Medellín Concierge is a local property management company in El Poblado that runs Airbnb and long-term rentals across Medellín, Laureles, Envigado and Sabaneta for owners in Colombia and abroad.</strong> Plans start at 12% of rental income + IVA for long stays and 17% + IVA for <a href="airbnb-management-medellin/">Airbnb management</a>, with no upfront fees. You get the previous month&rsquo;s earnings within the first 5 business days, with GAAP statements in your owner portal.',
-  '<strong>Medellín Concierge es una empresa de <a href="administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a> con oficina en El Poblado.</strong> Administramos rentas cortas (Airbnb, Booking.com) y largas en El Poblado, Laureles, Envigado y Sabaneta, desde 12% + IVA y sin costos iniciales: reservas, atención al huésped, aseo, mantenimiento y registros de RNT, SIRE y TRA. Vea nuestra <a href="airbnb-management-medellin/">administración de Airbnb en Medellín</a>. Usted recibe sus ganancias en los primeros 5 días hábiles de cada mes.'),
+ # Hero lead (office report mc-2026-12-04-build): the live Google rating sits in the first sentence AI answers quote;
+ # the linked rating text between these two strings is set by build.py from site_config.
+ ('<strong>Medellín Concierge is a local property management company in El Poblado, <a data-rating',
+  '<strong>Medellín Concierge es una empresa de <a href="administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a> con oficina en El Poblado y una calificación de <a data-rating'),
+ ('</a>, that runs Airbnb and long-term rentals across Medellín, Laureles, Envigado and Sabaneta for owners in Colombia and abroad.</strong> Plans start at 12% of rental income + IVA for long stays and 17% + IVA for <a href="airbnb-management-medellin/">Airbnb management</a>, with no upfront fees. You get the previous month&rsquo;s earnings within the first 5 business days, with GAAP statements in your owner portal.',
+  '</a>.</strong> Administramos rentas cortas (Airbnb, Booking.com) y largas en El Poblado, Laureles, Envigado y Sabaneta, desde 12% + IVA y sin costos iniciales: reservas, atención al huésped, aseo, mantenimiento y registros de RNT, SIRE y TRA. Vea nuestra <a href="airbnb-management-medellin/">administración de Airbnb en Medellín</a>. Usted recibe sus ganancias en los primeros 5 días hábiles de cada mes.'),
  ('Estimate my income', 'Calcular mis ingresos'),
  ('Talk to our team', 'Hablar con nuestro equipo'),
  (f'<strong>{_GR}</strong> on Google · {_GN} reviews</a>', f'<strong>{_GR_ES}</strong> en Google · {_GN} reseñas</a>'),
