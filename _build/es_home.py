@@ -133,7 +133,9 @@ HOME_ES = [
   'No hay costos iniciales: cobramos una comisión sobre los ingresos por renta. Básico, 12% para estancias largas y 17% para cortas; Premium, 15% y 20%. El IVA se suma a nuestra comisión, no a su renta. Encuentre ejemplos en pesos en <a href="property-management-fees-medellin/">nuestras tarifas de administración</a>. Si es dueño desde el exterior, lea también <a href="property-management-colombia/">administración de propiedades en Colombia para propietarios extranjeros</a>.'),
 
  # ---- plans ----
- ('Two plans, up to completely hands-off', 'Dos planes, hasta despreocuparse por completo'),
+ ('Basic or Premium: which property management plan do you need?', 'Dos planes, hasta despreocuparse por completo'),   # EN H2 is a question (Dec 5 2026); /es/ H2 kept until the Dec 14 review
+ ('<strong>Choose Basic if you want us to run the rental while you keep paying the property&rsquo;s own bills; choose Premium for a completely hands-off experience in which we also pay your property taxes, HOA fees, utilities and internet and send you a monthly accounting report.</strong>',
+  '<strong>Elija el plan Básico si quiere que nosotros manejemos el arriendo y usted sigue pagando las cuentas del inmueble; elija el Premium si no quiere ocuparse de nada: además pagamos por usted el impuesto predial, la cuota de administración, los servicios públicos y el internet, y le enviamos un reporte contable mensual.</strong>'),
  ("A simple commission on your rental income. No upfront fees: our earnings are tied to your property's success.",
   'Una comisión simple sobre sus ingresos por renta. Sin costos iniciales: nuestras ganancias dependen del éxito de su propiedad.'),
  ('<h3>Basic</h3>', '<h3>Básico</h3>'),
@@ -156,7 +158,9 @@ HOME_ES = [
   'Los porcentajes son comisiones sobre los ingresos por renta y no incluyen IVA. ¿Prefiere encargarse usted de la limpieza y el mantenimiento? Pregunte por la gestión de canales. <a href="property-management-fees-medellin/">Vea el detalle de nuestras tarifas</a> o cómo funciona nuestra <a href="airbnb-management-medellin/">administración de Airbnb en Medellín</a>.'),
 
  # ---- how it works ----
- ('Live in three simple steps', 'En línea en tres pasos'),
+ ('<h2>How do I start with Medellín Concierge?</h2>', '<h2>En línea en tres pasos</h2>'),   # EN H2 is a question (Dec 5 2026); /es/ H2 kept until Dec 14
+ ('<strong>You can be live in three steps: a free consultation with a realistic income estimate, setup and launch on Airbnb, Booking.com, Expedia and VRBO, and then day-to-day operations by our team, with your earnings paid within the first 5 business days of each month.</strong> <a href="#contact">Book your free consultation</a>.',
+  '<strong>Su inmueble queda en línea en tres pasos: una consulta gratuita con una estimación de ingresos realista, la preparación y publicación en Airbnb, Booking.com, Expedia y VRBO, y luego la operación diaria a cargo de nuestro equipo, con sus ganancias pagadas dentro de los primeros 5 días hábiles de cada mes.</strong> <a href="#contact">Pida su consulta gratuita</a>.'),
  ('<h3>Free consultation</h3>', '<h3>Consulta gratuita</h3>'),
  ("Tell us about your property. We'll review its location, layout and potential and share a realistic income estimate.",
   'Cuéntenos sobre su propiedad. Revisamos su ubicación, distribución y potencial, y le compartimos una estimación de ingresos realista.'),
@@ -193,7 +197,9 @@ HOME_ES = [
  ('Plus other channels where they fit your property. Ask us which ones.', 'Además de otros canales cuando le convienen a su propiedad. Pregúntenos cuáles.'),
 
  # ---- reviews + office ----
- ('What clients say about us', 'Lo que dicen nuestros clientes'),
+ ('<h2>What do clients say about Medellín Concierge?</h2>', '<h2>Lo que dicen nuestros clientes</h2>'),   # EN H2 is a question (Dec 5 2026); /es/ H2 kept until Dec 14
+ ('<p><strong>Medellín Concierge is <a data-rating', '<p><strong>Medellín Concierge tiene <a data-rating'),
+ ('</a>.</strong> Every review is public on our Google profile, and our Airbnb host profile is linked below.</p>', '</a>.</strong> Todas las reseñas son públicas en nuestro perfil de Google, y abajo encuentra también nuestro perfil de anfitrión en Airbnb.</p>'),
  (f'<span class="score-num">{_GR}</span>', f'<span class="score-num">{_GR_ES}</span>'),
  (f'aria-label="{_GR} out of 5 stars"', f'aria-label="{_GR_ES} de 5 estrellas"'),
  (f'</svg>{_GN} Google reviews</p>', f'</svg>{_GN} reseñas en Google</p>'),
@@ -235,6 +241,12 @@ HOME_ES = [
  ('Two things: your building&rsquo;s reglamento de propiedad horizontal must allow short stays, and the property needs an active Registro Nacional de Turismo (RNT), as of November 2026. We check the reglamento with you and manage RNT, SIRE and TRA; confirm your own legal and tax obligations with a qualified professional.',
   'Dos cosas: que el reglamento de propiedad horizontal de su edificio permita la renta corta y un Registro Nacional de Turismo (RNT) activo para el inmueble, a noviembre de 2026. Revisamos el reglamento con usted y gestionamos el RNT, el SIRE y la TRA; confirme sus obligaciones legales y tributarias con un profesional calificado.'),
  ('When and how do I receive my earnings?', '¿Cuándo y cómo recibo mis ganancias?'),
+ ('What is the difference between the Basic and Premium plans?', '¿Qué diferencia hay entre el plan Básico y el Premium?'),
+ ('Both plans include listing development and optimization, dynamic pricing, booking coordination, full guest support, cleaning and maintenance, legal compliance management and emergency support. Premium also pays your property bills (property taxes, HOA fees, utilities and internet) and adds a monthly accounting report. Basic is 12% + IVA for long stays (30+ nights) and 17% + IVA for short stays; Premium is 15% + IVA and 20% + IVA. Neither plan has upfront fees.',
+  'Los dos planes incluyen el desarrollo y la optimización del anuncio, precios dinámicos, coordinación de reservas, atención total al huésped, limpieza y mantenimiento, gestión del cumplimiento legal y soporte ante emergencias. El Premium, además, paga las cuentas de su inmueble (impuesto predial, cuota de administración, servicios públicos e internet) y suma un reporte contable mensual. El Básico cuesta 12% + IVA en estancias largas (30 noches o más) y 17% + IVA en estancias cortas; el Premium, 15% + IVA y 20% + IVA. Ninguno de los dos tiene costos iniciales.'),
+ ('<summary>How do I start with Medellín Concierge?', '<summary>¿Cómo empiezo con Medellín Concierge?'),
+ ('Book a free consultation: tell us about your property and we review its location, layout and potential and share a realistic income estimate. We then handle registrations, styling, photos and listings on Airbnb, Booking.com, Expedia, VRBO and more, and run day-to-day operations, paying you the previous month&rsquo;s earnings within the first 5 business days of each month.',
+  'Pida una consulta gratuita: nos cuenta sobre su inmueble, revisamos su ubicación, distribución y potencial, y le compartimos una estimación de ingresos realista. Después nos encargamos de los registros, la ambientación, las fotos y los anuncios en Airbnb, Booking.com, Expedia, VRBO y más, y llevamos la operación diaria. Le pagamos las ganancias del mes anterior dentro de los primeros 5 días hábiles de cada mes.'),
  ('Once a month, within the first 5 business days, for the previous month. Earnings are calculated using GAAP, net of our fees and expenses, and you see the detail in your owner portal.',
   'Una vez al mes, dentro de los primeros 5 días hábiles, por el mes anterior. Las ganancias se calculan bajo GAAP, descontando nuestras comisiones y los gastos, y usted ve el detalle en su portal de propietario.'),
  ('Can you manage my property if I live outside Colombia?', '¿Pueden administrar mi propiedad si vivo fuera de Colombia?'),
@@ -294,7 +306,9 @@ HOME_ES = [
 
  # Technology (HostFlow)
  ('<p class="tech-kicker">Our technology</p>', '<p class="tech-kicker">Nuestra tecnología</p>'),
- ('<h2>A tech company that operates property</h2>', '<h2>Una empresa de tecnología que opera propiedades</h2>'),
+ ('<h2>How does Medellín Concierge run your property day to day?</h2>', '<h2>Una empresa de tecnología que opera propiedades</h2>'),   # EN H2 is a question (Dec 5 2026); /es/ H2 kept until Dec 14
+ ('<strong>Every property we manage runs on HostFlow: dynamic pricing and one synced calendar across Airbnb, Booking.com, Expedia and VRBO, an owner portal with monthly GAAP financial statements, cleaner scheduling and your RNT, SIRE and TRA registrations in one place.</strong>',
+  '<strong>Cada propiedad que administramos opera en HostFlow: precios dinámicos y un solo calendario sincronizado en Airbnb, Booking.com, Expedia y VRBO, un portal de propietario con estados financieros mensuales bajo GAAP, la programación del aseo y sus registros de RNT, SIRE y TRA en un solo lugar.</strong>'),
  ('We didn&rsquo;t just pick software, we built it. Together with Proplexa.ai we developed HostFlow, the platform every property we manage runs on: revenue automation, owner portals, cleaner scheduling and compliance, all in one place.',
   'No solo escogimos un software: lo construimos. Junto con Proplexa.ai desarrollamos HostFlow, la plataforma con la que opera cada propiedad que administramos: automatización de ingresos, portales para propietarios, programación del aseo y cumplimiento legal, todo en un solo lugar.'),
  ('Because we build HostFlow ourselves, it&rsquo;s shaped by how we run properties in Medellín every day.',
