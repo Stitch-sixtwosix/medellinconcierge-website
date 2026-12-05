@@ -754,6 +754,10 @@ R = {
       <p>Staying a month or more? As of {AS_OF}, {N_MONTH} of our furnished apartments and homes are offered by the month (30 nights or more), from {MIN_MONTH} COP a month, in {MONTH_AREAS}. Each listing shows the monthly price and a one-time cleaning fee; ask us what else is included, such as utilities, internet and cleaning during the stay. See all of them on our <a href="../monthly-rentals-medellin/">monthly rentals in Medellín</a> page. For a monthly stay, make sure you get a clear written agreement; our guide to <a href="../blog/rent-furnished-apartment-medellin-without-fiador.html">renting a furnished apartment in Medellín without a fiador</a> explains what to check. Staying several months? See <a href="../blog/colombia-digital-nomad-visa-medellin.html">how long you can stay in Medellín</a>.</p>
       <h3>Short-term rentals in Medellín: furnished apartments by the night</h3>
       <p>For a few nights or a couple of weeks, {N_SHORT} furnished apartments and homes are offered by the night, from {MIN_NIGHT} COP a night; see them all on our <a href="../short-term-rentals-medellin/">short-term rentals in Medellín</a> page. Short stays are tourist rentals: in Colombia they need a Registro Nacional de Turismo (RNT), and foreign guests are reported to Migración Colombia through SIRE, which we handle as the property manager (as of November 2026).</p>
+      <h2 id="cost">How much does it cost to rent a furnished apartment in Medellín?</h2>
+      <p><strong>In our listings, as of {AS_OF}, a furnished apartment in Medellín costs {MIN_MONTH} to {MAX_MONTH} COP a month for stays of 30 nights or more, or from {MIN_NIGHT} COP a night for short stays, plus a one-time cleaning fee.</strong> By size, monthly prices are: {BY_SIZE_MONTH} COP. The price depends on the area, the size, the building and the season; here is the breakdown from our live listings:</p>
+      {COST_TABLE}
+      <p>Each listing on this page shows its current price and cleaning fee, with an approximate US$ amount. Ask us what the apartment you like includes, such as utilities, internet and cleaning during the stay, and get the total in writing before you pay. Monthly prices by neighborhood are on our <a href="../monthly-rentals-medellin/">monthly rentals in Medellín</a> page.</p>
       <h2 id="best-area">Which area of Medellín is best for a furnished rental?</h2>
       <p><strong>It depends on how you want to live: El Poblado for restaurants, coworking and nightlife; Laureles for a flat, residential neighborhood with a local feel; Envigado and Sabaneta, just south of Medellín, for quieter everyday life.</strong> We rent furnished apartments in all four areas:</p>
       <ul><li><strong>El Poblado:</strong> the area with the most restaurants, cafés, coworking spaces and nightlife, and an easy first base in the city. See our <a href="el-poblado/">furnished apartments for rent in El Poblado</a>.</li><li><strong>Laureles:</strong> flat, tree-lined and residential, with a local feel and plenty of cafés and parks (<a href="https://medellinguru.com/guide-to-laureles/">Medellin Guru</a>). See our <a href="laureles/">furnished apartments for rent in Laureles</a>.</li><li><strong>Envigado:</strong> a separate municipality just south of Medellín in the Valle de Aburrá (<a href="https://www.lafm.com.co/colombia/envigado-dijo-si-al-area-metropolitana">La FM</a>), quieter and good for everyday life. See our <a href="envigado/">furnished apartments for rent in Envigado</a>.</li><li><strong>Sabaneta:</strong> the smallest municipality in Colombia by area (<a href="https://www.bluradio.com/turismo/el-municipio-mas-pequeno-de-colombia-esta-en-antioquia-y-tiene-planes-imperdibles-so35">Blu Radio</a>), with its own station on Metro Line A (<a href="https://en.wikipedia.org/wiki/Sabaneta_station">Wikipedia</a>). See our <a href="sabaneta/">furnished apartments for rent in Sabaneta</a>.</li></ul>
@@ -788,7 +792,7 @@ R = {
                  ('Do I need a fiador (co-signer) or a deposit for a furnished rental in Medellín?',
                   'Not always: a fiador is common for traditional unfurnished leases, and requirements for a furnished rental depend on the apartment and the type of stay, so ask us for the exact conditions of the one you like before you book. For background, our guide to <a href="../blog/rent-furnished-apartment-medellin-without-fiador.html">renting a furnished apartment in Medellín without a fiador</a> explains the usual alternatives and what <a href="https://normas.cra.gov.co/Gestor/Docs/ley_0820_2003.htm">Ley 820 de 2003</a> says about deposits (as of November 2026; this is general information, not legal advice, so confirm any contract with a qualified professional).'),
                  ('How much does it cost to rent a furnished apartment in Medellín?',
-                  'In our listings, as of {AS_OF}, monthly furnished rentals run from {MIN_MONTH} to {MAX_MONTH} COP a month, depending on the area, the size and the building, plus a one-time cleaning fee. Short stays start from {MIN_NIGHT} COP a night. The listings on this page show the current price of each apartment.'),
+                  'In our listings, as of {AS_OF}, monthly furnished rentals run from {MIN_MONTH} to {MAX_MONTH} COP a month, depending on the area, the size and the building, plus a one-time cleaning fee. By size, monthly prices are: {BY_SIZE_MONTH} COP. Short stays start from {MIN_NIGHT} COP a night. The listings on this page show the current price of each apartment.'),
                  ('Which area of Medellín is best for a furnished rental?',
                   'It depends on how you want to live: El Poblado has the most restaurants, coworking spaces and nightlife; Laureles is flat, residential and local; Envigado and Sabaneta, just south of Medellín, are quieter and good for everyday life. Medellín Concierge rents furnished apartments in all four areas, by the month or by the night, {RATING}.'),
                  ('What should I check before renting a furnished apartment in Medellín?',
@@ -828,6 +832,10 @@ R = {
       <p>¿Se queda un mes o más? Al {AS_OF}, {N_MONTH} de nuestros apartamentos y casas amoblados se arriendan por meses (desde 30 noches), desde {MIN_MONTH} COP al mes, en {MONTH_AREAS}. Cada propiedad muestra el precio mensual y una tarifa de aseo única; pregúntenos qué más incluye, como servicios públicos, internet y aseo durante la estadía. Véalos todos en nuestra página de <a href="../arriendos-por-meses-medellin/">arriendos por meses en Medellín</a>. Si arrienda por meses, pida siempre un acuerdo claro por escrito; nuestra guía de <a href="../blog/rent-furnished-apartment-medellin-without-fiador.html">arriendo amoblado en Medellín sin fiador</a> explica qué revisar. ¿Se queda varios meses? Vea <a href="../blog/colombia-digital-nomad-visa-medellin.html">cuánto tiempo puede quedarse en Medellín</a>.</p>
       <h3>Alquiler de apartamentos en Medellín por noches: estancias cortas</h3>
       <p>Para unas noches o un par de semanas, {N_SHORT} apartamentos y casas amoblados se arriendan por noches, desde {MIN_NIGHT} COP la noche; véalos todos en nuestra página de <a href="../apartamentos-por-dias-medellin/">apartamentos por días en Medellín</a>. La estancia corta es vivienda turística: en Colombia exige el Registro Nacional de Turismo (RNT), y los huéspedes extranjeros se reportan a Migración Colombia por SIRE, algo que nosotros gestionamos como administradores (a noviembre de 2026).</p>
+      <h2 id="costo">¿Cuánto cuesta arrendar un apartamento amoblado en Medellín?</h2>
+      <p><strong>En nuestras propiedades, al {AS_OF}, un apartamento amoblado en Medellín cuesta de {MIN_MONTH} a {MAX_MONTH} COP al mes en estadías de 30 noches o más, o desde {MIN_NIGHT} COP la noche en estancias cortas, más una tarifa de aseo única.</strong> Por tamaño, los precios por meses son: {BY_SIZE_MONTH} COP. El precio depende de la zona, el tamaño, el edificio y la temporada; este es el detalle de nuestras propiedades en vivo:</p>
+      {COST_TABLE}
+      <p>Cada propiedad de esta página muestra su precio actual y su tarifa de aseo. Pregúntenos qué incluye el apartamento que le guste, como servicios públicos, internet y aseo durante la estadía, y pida el valor total por escrito antes de pagar. Los precios por meses según el barrio están en nuestra página de <a href="../arriendos-por-meses-medellin/">arriendos por meses en Medellín</a>.</p>
       <h2 id="mejor-zona">¿Qué zona de Medellín es mejor para arrendar un apartamento amoblado?</h2>
       <p><strong>Depende de cómo quiera vivir: El Poblado si busca restaurantes, coworking y vida nocturna; Laureles si prefiere un barrio plano, residencial y con ambiente de barrio; Envigado y Sabaneta, al sur de Medellín, si quiere una vida diaria más tranquila.</strong> Tenemos apartamentos amoblados en arriendo en las cuatro zonas:</p>
       <ul><li><strong>El Poblado:</strong> la zona con más restaurantes, cafés, espacios de coworking y vida nocturna, y una base cómoda para conocer la ciudad. Vea nuestros <a href="el-poblado/">apartamentos amoblados en arriendo en El Poblado</a>.</li><li><strong>Laureles:</strong> plano, arborizado y residencial, con ambiente de barrio y muchos cafés y parques (<a href="https://medellinguru.com/guide-to-laureles/">Medellin Guru</a>). Vea nuestros <a href="laureles/">apartamentos amoblados en arriendo en Laureles</a>.</li><li><strong>Envigado:</strong> un municipio aparte, al sur de Medellín, en el Valle de Aburrá (<a href="https://www.lafm.com.co/colombia/envigado-dijo-si-al-area-metropolitana">La FM</a>), más tranquilo y bueno para la vida diaria. Vea nuestros <a href="envigado/">apartamentos amoblados en arriendo en Envigado</a>.</li><li><strong>Sabaneta:</strong> el municipio más pequeño de Colombia por extensión (<a href="https://www.bluradio.com/turismo/el-municipio-mas-pequeno-de-colombia-esta-en-antioquia-y-tiene-planes-imperdibles-so35">Blu Radio</a>), con estación propia en la Línea A del Metro (<a href="https://en.wikipedia.org/wiki/Sabaneta_station">Wikipedia</a>). Vea nuestros <a href="sabaneta/">apartamentos amoblados en arriendo en Sabaneta</a>.</li></ul>
@@ -862,7 +870,7 @@ R = {
                  ('¿Necesito fiador (codeudor) o depósito para un arriendo amoblado en Medellín?',
                   'No siempre: el fiador es común en el arriendo tradicional sin amoblar, y los requisitos de un arriendo amoblado dependen del apartamento y del tipo de estadía, así que pregúntenos las condiciones exactas del que le guste antes de reservar. Como referencia, nuestra guía de <a href="../blog/rent-furnished-apartment-medellin-without-fiador.html">arriendo amoblado en Medellín sin fiador</a> explica las alternativas usuales y lo que dice la <a href="https://normas.cra.gov.co/Gestor/Docs/ley_0820_2003.htm">Ley 820 de 2003</a> sobre los depósitos (a noviembre de 2026; es información general, no asesoría legal, así que revise cualquier contrato con un profesional calificado).'),
                  ('¿Cuánto cuesta arrendar un apartamento amoblado en Medellín?',
-                  'En nuestras propiedades, al {AS_OF}, los arriendos amoblados por meses van desde {MIN_MONTH} hasta {MAX_MONTH} COP al mes, según la zona, el tamaño y el edificio, más una tarifa de aseo única. Las estancias cortas van desde {MIN_NIGHT} COP la noche. Las propiedades de esta página muestran el precio actual de cada apartamento.'),
+                  'En nuestras propiedades, al {AS_OF}, los arriendos amoblados por meses van desde {MIN_MONTH} hasta {MAX_MONTH} COP al mes, según la zona, el tamaño y el edificio, más una tarifa de aseo única. Por tamaño, los precios por meses son: {BY_SIZE_MONTH} COP. Las estancias cortas van desde {MIN_NIGHT} COP la noche. Las propiedades de esta página muestran el precio actual de cada apartamento.'),
                  ('¿Qué zona de Medellín es mejor para arrendar un apartamento amoblado?',
                   'Depende de cómo quiera vivir: El Poblado tiene más restaurantes, coworking y vida nocturna; Laureles es plano, residencial y con ambiente de barrio; Envigado y Sabaneta, al sur de Medellín, son más tranquilos y buenos para la vida diaria. Medellín Concierge arrienda apartamentos amoblados en las cuatro zonas, por meses o por noches, con {RATING}.'),
                  ('¿Qué revisar antes de arrendar un apartamento amoblado en Medellín?',
@@ -1339,10 +1347,60 @@ def rl_schema(lang, url, only=None, name=None, area=None):
         items.append({'@type': 'ListItem', 'position': i, 'item': it})
     return {'@type': 'ItemList', 'name': name or RL_UI[lang]['h'], 'numberOfItems': len(items), 'itemListElement': items}
 
+# GEO/AEO (Dec 5 2026, furnished-rentals cluster): 'How much does it cost to rent a furnished apartment in Medellín?'
+# as a question H2 on /rentals/ + /es/arriendos/ with a cost table by size and stay type, all from the HostFlow feed
+# (counts, monthly range, nightly 'from', cleaning-fee range), dated "as of" the feed. Never hard-coded prices.
+RC_UI = {
+ 'en': dict(size='Size', month='By the month (30+ nights)', night='By the night', clean='One-time cleaning fee',
+            lbl={1: '1 bedroom or studio', 2: '2 bedrooms', 3: '3 bedrooms'}, slug={1: BR1_SLUG, 2: BR2_SLUG, 3: BR3_SLUG},
+            rng='{c} listed: {lo} to {hi} COP a month', one='{c} listed: {lo} COP a month', frm='{c} listed: from {lo} COP a night',
+            none='—', clean_v='{lo} to {hi} COP, shown on each listing', by='{lbl}: {v}', to=' to '),
+ 'es': dict(size='Tamaño', month='Por meses (30 noches o más)', night='Por noches', clean='Tarifa de aseo única',
+            lbl={1: '1 habitación o apartaestudio', 2: '2 habitaciones', 3: '3 habitaciones'}, slug={1: BR1_SLUG, 2: BR2_SLUG, 3: BR3_SLUG},
+            rng='{c} en arriendo: de {lo} a {hi} COP al mes', one='{c} en arriendo: {lo} COP al mes', frm='{c} en arriendo: desde {lo} COP la noche',
+            none='—', clean_v='de {lo} a {hi} COP, indicada en cada propiedad', by='{lbl}: {v}', to=' a '),
+}
+RC_LIVE = {1: BR1_LIVE, 2: BR2_LIVE, 3: BR3_LIVE}
+
+def rc_cells(lang):
+    u = RC_UI[lang]; g = {}
+    for p in LISTINGS['properties']:
+        if not p.get('bedrooms') or not rl_price(p): continue
+        per = (p.get('price') or {}).get('per')
+        key = 'month' if p['stay_type'] == 'long_term' and per == 'month' else 'night' if p['stay_type'] == 'short_term' and per == 'night' else None
+        if key: g.setdefault(min(p['bedrooms'], 3), {}).setdefault(key, []).append(rl_price(p))
+    rows = []
+    for n in sorted(g):
+        m, ni = sorted(g[n].get('month', [])), sorted(g[n].get('night', []))
+        mc = (u['one'] if m and m[0] == m[-1] else u['rng']).format(c=len(m), lo=cop(m[0]), hi=cop(m[-1])) if m else u['none']
+        nc = u['frm'].format(c=len(ni), lo=cop(ni[0])) if ni else u['none']
+        rows.append((n, mc, nc, m))
+    return rows
+
+def rc_table(lang):
+    u = RC_UI[lang]; rows = rc_cells(lang)
+    if not rows: return ''
+    body = ''
+    for n, mc, nc, _ in rows:
+        lbl = u['lbl'][n]
+        if RC_LIVE.get(n): lbl = f'<a href="{u["slug"][n][lang]}/">{lbl}</a>'
+        body += f'<tr><th>{lbl}</th><td>{mc}</td><td>{nc}</td></tr>'
+    clean = [p['cleaning_fee'] for p in LISTINGS['properties'] if p.get('cleaning_fee')]
+    if clean:
+        body += f'<tr><th>{u["clean"]}</th><td colspan="2">{u["clean_v"].format(lo=cop(min(clean)), hi=cop(max(clean)))}</td></tr>'
+    return (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{u["size"]}</th><th>{u["month"]}</th>'
+            f'<th>{u["night"]}</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+def rc_by_size(lang):   # short 'from' line per size for the bold answer and the FAQ: '1 bedroom or studio: from $6.000.000 COP'
+    u = RC_UI[lang]; out = []
+    for n, _, _, m in rc_cells(lang):
+        if m: out.append(u['by'].format(lbl=u['lbl'][n], v=(f'{cop(m[0])}' if m[0] == m[-1] else f'{cop(m[0])}{u["to"]}{cop(m[-1])}')))
+    return rl_join(out, lang) if out else ''
+
 for lang in LANGS:
     ui = R[lang]
     # G1 (Nov 29 2026): '{RATING}' and '{MAP}' in the 'best furnished apartments' H2 and FAQ, synced from site_config.
-    st = dict(rl_stats(lang), **{'{RATING}': rating_link(lang), '{MAP}': BUSINESS['map']})
+    st = dict(rl_stats(lang), **{'{RATING}': rating_link(lang), '{MAP}': BUSINESS['map'], '{COST_TABLE}': rc_table(lang), '{BY_SIZE_MONTH}': rc_by_size(lang)})
     rs_faq = [(RS_UI[lang]['faq_q'], RS_UI[lang]['faq_a'].replace('{SIZE_COUNTS}', rs_size_counts(lang)))] if rs_groups() else []
     ui = dict(ui, lead=fill(ui['lead'], st), prose=fill(ui['prose'], st), faq=[(fill(q, st), fill(a, st)) for q, a in ui['faq'][:8] + rs_faq + ui['faq'][8:]])
     en_url, es_url = SITE + R['en']['slug'] + '/', SITE + R['es']['slug'] + '/'
