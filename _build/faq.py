@@ -102,3 +102,44 @@ FAQ = [
   es=('¿Cómo empiezo?',
       'Contáctenos para una consulta gratuita. Evaluamos su propiedad, conversamos sobre precios y lo acompañamos en todo el proceso de incorporación, incluida la creación y optimización de su anuncio. <a href="{home}#contact">Solicitar una consulta gratuita</a>.')),
 ]
+
+# Dec 5 2026 (GEO/AEO, furnished-rentals cluster): renter questions on the FAQ page, from facts already on the
+# rentals, monthly and short-term pages. No feed numbers here (they change daily); the answers link to the live pages.
+# '{home}' is the site root relative to the page; '{rentals}' / '{monthly}' / '{nightly}' are the EN or ES slugs.
+RENTER_FAQ = [
+ dict(
+  en=('Where can I rent a furnished apartment in Medellín directly?',
+      'Directly from Medellín Concierge. We rent the furnished apartments and homes we manage in El Poblado, Laureles, Envigado and Sabaneta, by the month (30+ nights) or by the night, with live prices and availability on our <a href="{home}{rentals}">furnished rentals page</a>. You book with our team in El Poblado, not through a booking platform, and agree the total price, dates and what is included in writing before you pay.'),
+  es=('¿Dónde arrendar directo un apartamento amoblado en Medellín?',
+      'Directo con Medellín Concierge. Arrendamos los apartamentos y casas amoblados que administramos en El Poblado, Laureles, Envigado y Sabaneta, por meses (desde 30 noches) o por noches, con precios y disponibilidad en vivo en nuestra <a href="{home}{rentals}">página de arriendos amoblados</a>. Reserva con nuestro equipo en El Poblado, sin plataforma de reservas de por medio, y antes de pagar le confirmamos por escrito el precio total, las fechas y lo que incluye.')),
+ dict(
+  en=('Can I rent a furnished apartment in Medellín for a month or longer?',
+      'Yes. Stays of 30 nights or more are monthly rentals: see our <a href="{home}{monthly}">monthly furnished rentals in Medellín</a>. For shorter trips, see <a href="{home}{nightly}">short-term rentals</a>. Email <a href="mailto:sales@medellinconcierge.net">sales@medellinconcierge.net</a> with your dates, the number of guests and your budget, and we confirm availability and the total price in writing.'),
+  es=('¿Puedo arrendar un apartamento amoblado en Medellín por un mes o más?',
+      'Sí. Las estadías de 30 noches o más son arriendos por meses: vea nuestros <a href="{home}{monthly}">arriendos amoblados por meses en Medellín</a>. Para viajes más cortos, vea los <a href="{home}{nightly}">apartamentos por días</a>. Escriba a <a href="mailto:sales@medellinconcierge.net">sales@medellinconcierge.net</a> con sus fechas, cuántas personas son y su presupuesto, y le confirmamos por escrito la disponibilidad y el precio total.')),
+ dict(
+  en=('How do I book a furnished apartment with Medellín Concierge?',
+      'Choose an apartment on our <a href="{home}{rentals}">rentals page</a> and tap “I’m interested”. We answer you on WhatsApp (<a href="https://wa.me/573042773864">+57 304 277 3864</a>) or by email (<a href="mailto:sales@medellinconcierge.net">sales@medellinconcierge.net</a>), in English or Spanish, and confirm your dates and the details of the stay with you.'),
+  es=('¿Cómo reservo un apartamento amoblado con Medellín Concierge?',
+      'Escoja un apartamento en nuestra <a href="{home}{rentals}">página de arriendos</a> y toque «Me interesa». Le respondemos por WhatsApp (<a href="https://wa.me/573042773864">+57 304 277 3864</a>) o por correo (<a href="mailto:sales@medellinconcierge.net">sales@medellinconcierge.net</a>), en español o en inglés, y acordamos con usted las fechas y los detalles de la estadía.')),
+ dict(
+  en=('What is included in the price of a furnished rental?',
+      'Each listing shows its price per month or per night and a one-time cleaning fee. Ask us what else the apartment you like includes, such as utilities, internet and cleaning during the stay, and get it in writing before you pay.'),
+  es=('¿Qué incluye el precio de un arriendo amoblado?',
+      'Cada propiedad muestra su precio por mes o por noche y una tarifa única de aseo. Pregúntenos qué más incluye el apartamento que le guste, como servicios públicos, internet y aseo durante la estadía, y pídalo por escrito antes de pagar.')),
+ dict(
+  en=('Do I need a fiador (co-signer) or a deposit to rent a furnished apartment?',
+      'Not always: a fiador is common for traditional unfurnished leases, and requirements for a furnished rental depend on the apartment and the type of stay, so ask us for the exact conditions of the one you like before you book. Our guide to <a href="{home}blog/rent-furnished-apartment-medellin-without-fiador.html">renting a furnished apartment in Medellín without a fiador</a> explains the usual alternatives (as of November 2026; general information, not legal advice, so confirm any contract with a qualified professional).'),
+  es=('¿Necesito fiador o depósito para arrendar un apartamento amoblado?',
+      'No siempre: el fiador es habitual en el arriendo tradicional sin amoblar, y los requisitos de un arriendo amoblado dependen del apartamento y del tipo de estadía, así que pregúntenos las condiciones exactas del que le guste antes de reservar. Nuestra guía para <a href="{home}blog/rent-furnished-apartment-medellin-without-fiador.html">arrendar un apartamento amoblado en Medellín sin fiador</a> explica las alternativas habituales (a noviembre de 2026; información general, no asesoría legal: confirme cualquier contrato con un profesional calificado).')),
+ dict(
+  en=('Can foreigners rent an apartment in Medellín?',
+      'Yes. Colombia’s Constitution (Article 100) gives foreigners the same civil rights as Colombians. Most newcomers start with a furnished apartment booked directly with the manager, by the month or by the night. For short stays we report foreign guests to Migración Colombia through SIRE, so have your passport at hand (as of November 2026; general information, not legal advice).'),
+  es=('¿Un extranjero puede arrendar un apartamento en Medellín?',
+      'Sí. La Constitución de Colombia (artículo 100) les reconoce a los extranjeros los mismos derechos civiles que a los colombianos. La mayoría de quienes llegan empiezan con un apartamento amoblado reservado directo con el administrador, por meses o por noches. En las estancias por noches reportamos a los huéspedes extranjeros a Migración Colombia por SIRE, así que tenga a mano su pasaporte (a noviembre de 2026; información general, no asesoría legal).')),
+ dict(
+  en=('I own an apartment in Medellín. Can you rent it out like these?',
+      'Yes. Every furnished rental we list belongs to an owner who hired us to manage it, by the night or by the month, from 12% + IVA of rental income with no upfront fees. See <a href="{home}{owners}">property management in Medellín</a> and <a href="{home}{fees}">our fees</a>.'),
+  es=('Tengo un apartamento en Medellín. ¿Pueden arrendarlo como estos?',
+      'Sí. Cada arriendo amoblado que publicamos es de un propietario que nos contrató para administrarlo, por noches o por meses, desde el 12% + IVA de los ingresos por renta y sin costos iniciales. Vea la <a href="{home}{owners}">administración de propiedades en Medellín</a> y <a href="{home}{fees}">nuestras tarifas</a>.')),
+]

@@ -22,7 +22,7 @@ from site_config import SITE, BUSINESS, SAME_AS, NEWSLETTER_ENDPOINT
 from landing import PAGES, AREAS
 from es_medellin import ES_ONLY
 from team import TEAM
-from faq import FAQ
+from faq import FAQ, RENTER_FAQ
 from fees import FEES
 from calculator import CALC
 from diamond_card import VENUES, DIAMOND, SINMENTE_SIGNUP
@@ -2792,13 +2792,25 @@ SITEMAP.append((SITE + 'team/', SITE + 'es/equipo/', TODAY))
 # Questions and answers live in faq.py (brochure FAQs + the former home-page FAQ). FAQPage structured data here.
 F = {
  'en': dict(slug='faq', home='Home', crumb='FAQ', title='Property Management FAQ | Medellín Concierge',
-            desc='Answers to owners’ questions about our Airbnb and long-term property management in Medellín: services, fees, payouts, guests, cleaning and RNT.',
-            h1='Frequently asked questions', lead='Straight answers about how we manage your property in Medellín. For the full picture, see <a href="../">property management in Medellín</a>, <a href="../airbnb-management-medellin/">Airbnb management</a>, <a href="../long-term-property-management-medellin/">long-term rentals</a> and <a href="../property-management-fees-medellin/">our fees</a>.',
+            desc='Medellín property management and furnished rentals FAQ: fees from 12% + IVA, payouts, RNT, and how to rent our apartments by the month or night.',
+            h1='Frequently asked questions',
+            lead='<p><strong>Medellín Concierge (Medellín Concierge S.A.S.) is a bilingual property management company with an office in El Poblado, Medellín, {RATING}. Owners hire us to run Airbnb and 30+ night rentals from 12% + IVA of rental income, with no upfront fees; renters book the furnished apartments we manage directly, by the month or by the night.</strong></p><p>For the full picture, see <a href="../">property management in Medellín</a>, <a href="../airbnb-management-medellin/">Airbnb management</a>, <a href="../long-term-property-management-medellin/">long-term rentals</a>, <a href="../property-management-fees-medellin/">our fees</a> and <a href="../rentals/">furnished rentals in Medellín</a>.</p>',
+            owners_h='What do owners ask about property management in Medellín?',
+            owners_p='<p><strong>Owners mostly ask what we do, what it costs, how they get paid and who handles the paperwork: we run the whole rental from 12% + IVA of rental income with no upfront fees, pay you within the first 5 business days of each month, and manage the RNT, SIRE and TRA for you.</strong> We do not give tax or legal advice.</p>',
+            renters_h='What do renters ask about furnished rentals in Medellín?',
+            renters_p='<p><strong>Renters mostly ask where to rent, how to book and what is included: you rent a furnished apartment directly from us, by the month (30+ nights) or by the night, in El Poblado, Laureles, Envigado or Sabaneta, and agree the total price, dates and what is included in writing before you pay.</strong> See the live listings on our <a href="../rentals/">furnished rentals page</a>.</p>',
+            slugs=dict(rentals='rentals/', monthly='monthly-rentals-medellin/', nightly='short-term-rentals-medellin/', owners='', fees='property-management-fees-medellin/'),
             cta_h='Still have a question?', cta_p='Write to us or book a free consultation. We reply in English or Spanish.'),
  'es': dict(slug='es/preguntas-frecuentes', home='Inicio', crumb='Preguntas frecuentes',
             title='Administración de propiedades: preguntas frecuentes',
-            desc='Respuestas a las preguntas de los propietarios sobre nuestra administración de Airbnb y rentas largas en Medellín: servicios, tarifas, pagos y RNT.',
-            h1='Preguntas frecuentes', lead='Respuestas claras sobre cómo administramos su propiedad en Medellín. Para ver el panorama completo, consulte <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a>, <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a> y <a href="../tarifas-administracion-de-propiedades-medellin/">nuestras tarifas</a>.',
+            desc='Preguntas frecuentes de propietarios y arrendatarios en Medellín: tarifas desde 12% + IVA, pagos, RNT y cómo arrendar amoblado por meses o por noches.',
+            h1='Preguntas frecuentes',
+            lead='<p><strong>Medellín Concierge (Medellín Concierge S.A.S.) es una empresa bilingüe de administración de propiedades con oficina en El Poblado, Medellín, con {RATING}. Los propietarios nos contratan para manejar su Airbnb o su renta de 30 noches o más desde el 12% + IVA de los ingresos por renta, sin costos iniciales; los arrendatarios reservan directo los apartamentos amoblados que administramos, por meses o por noches.</strong></p><p>Para ver el panorama completo, consulte <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a>, <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>, <a href="../tarifas-administracion-de-propiedades-medellin/">nuestras tarifas</a> y <a href="../arriendos/">apartamentos amoblados en arriendo</a>.</p>',
+            owners_h='¿Qué preguntan los propietarios sobre la administración de su inmueble en Medellín?',
+            owners_p='<p><strong>Los propietarios suelen preguntar qué hacemos, cuánto cuesta, cómo reciben el pago y quién se encarga de los trámites: manejamos toda la renta desde el 12% + IVA de los ingresos, sin costos iniciales, le pagamos dentro de los primeros 5 días hábiles de cada mes y gestionamos el RNT, el SIRE y la TRA por usted.</strong> No damos asesoría tributaria ni legal.</p>',
+            renters_h='¿Qué preguntan quienes buscan un arriendo amoblado en Medellín?',
+            renters_p='<p><strong>Quienes buscan arriendo suelen preguntar dónde arrendar, cómo reservar y qué incluye el precio: usted arrienda un apartamento amoblado directo con nosotros, por meses (desde 30 noches) o por noches, en El Poblado, Laureles, Envigado o Sabaneta, y antes de pagar acordamos por escrito el precio total, las fechas y lo que incluye.</strong> Vea las propiedades en vivo en nuestra <a href="../arriendos/">página de arriendos amoblados</a>.</p>',
+            slugs=dict(rentals='arriendos/', monthly='arriendos-por-meses-medellin/', nightly='apartamentos-por-dias-medellin/', owners='administracion-de-propiedades-medellin/', fees='tarifas-administracion-de-propiedades-medellin/'),
             cta_h='¿Tiene otra pregunta?', cta_p='Escríbanos o solicite una consulta gratuita. Respondemos en español o en inglés.'),
 }
 for lang in LANGS:
@@ -2807,18 +2819,33 @@ for lang in LANGS:
     url = es_url if lang == 'es' else en_url
     home_url = SITE + ('es/' if lang == 'es' else '')
     qa = [(item[lang][0], item[lang][1].replace('{home}', '../')) for item in FAQ]
-    items = ''.join(f'      <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in qa)
+    # Dec 5 2026 (GEO/AEO): answer-first lead with the live Google rating, then two question H2s, one per cluster
+    # (owners: property management; renters: furnished rentals), each answered in its first sentence.
+    def fill_r(t):
+        t = t.replace('{home}', '../')
+        for k, v in ui['slugs'].items():
+            t = t.replace('{' + k + '}', v)
+        return t
+    rqa = [(item[lang][0], fill_r(item[lang][1])) for item in RENTER_FAQ]
+    lead = ui['lead'].replace('{RATING}', rating_link(lang))
+    det = lambda pairs: ''.join(f'      <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in pairs)
     body = f'''<section class="page-top">
   <div class="wrap">
     <p class="crumbs"><a href="../">{ui["home"]}</a> / {ui["crumb"]}</p>
     <h1>{ui["h1"]}</h1>
-    <p class="lead">{ui["lead"]}</p>
+    <div class="lead">{lead}</div>
   </div>
 </section>
 <section class="faq-page">
   <div class="wrap">
+    <h2 id="owners">{ui["owners_h"]}</h2>
+    {ui["owners_p"]}
     <div class="faq">
-{items}    </div>
+{det(qa)}    </div>
+    <h2 id="renters">{ui["renters_h"]}</h2>
+    {ui["renters_p"]}
+    <div class="faq">
+{det(rqa)}    </div>
     <aside class="article-cta">
       <h2>{ui["cta_h"]}</h2>
       <p>{ui["cta_p"]}</p>
@@ -2828,7 +2855,7 @@ for lang in LANGS:
 </section>'''
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'mainEntity': [
-            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qa]},
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qa + rqa]},
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
     en_href, es_href = (('./', '../es/preguntas-frecuentes/') if lang == 'en' else ('../../faq/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=ui['desc'], en_url=en_url, es_url=es_url,
