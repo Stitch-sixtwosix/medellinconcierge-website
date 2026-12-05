@@ -3336,6 +3336,8 @@ BOOTSTRAP = not lastmods   # no history yet; otherwise a URL seen for the first 
 def url_file(u):
     rel = u[len(SITE):]
     return os.path.join(ROOT, rel + 'index.html' if rel == '' or rel.endswith('/') else rel)
+UPDATED_RE = re.compile(r'<span class="page-updated">.*?</time></span>', re.S)
+PAGE_DATES = {}   # url -> content lastmod, used by 5b
 def git_date(path):
     r = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', path], cwd=ROOT, capture_output=True, text=True)
     return r.stdout.strip() or TODAY
@@ -3345,14 +3347,16 @@ def content_lastmod(u, given):
     # Fingerprint the page's own content (title, description, <main>), not the shared menu and footer, so a
     # menu change does not mark every page as changed.
     parts = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<main\b.*?</main>', h, flags=re.S)
-    fp = hashlib.sha1(re.sub(r'\?v=[0-9a-f]+', '', ''.join(parts)).encode()).hexdigest()[:12]
+    # The visible "Updated <date>" stamp (section 5b) is the output of this date, not content: leave it out.
+    fp = hashlib.sha1(re.sub(r'\?v=[0-9a-f]+', '', UPDATED_RE.sub('', ''.join(parts))).encode()).hexdigest()[:12]
     prev = lastmods.get(u)
     if prev and prev[0] == fp: d = prev[1]
     elif prev: d = TODAY                                        # content changed since the last build
     elif BOOTSTRAP: d = given if given != TODAY else git_date(f)  # first build ever: best guess from git
     else: d = given if given != TODAY else TODAY               # page just went live (e.g. copy finished)
     lastmods[u] = [fp, d]
-    return max(d, given) if given != TODAY else d
+    PAGE_DATES[u] = max(d, given) if given != TODAY else d
+    return PAGE_DATES[u]
 for en_url, es_url, given in SITEMAP:
     for loc in (en_url, es_url):
         lastmod = content_lastmod(loc, given)
@@ -3367,6 +3371,37 @@ write('sitemap.xml', '\n'.join(xml) + '\n')
 live = {u for e, x, _ in SITEMAP for u in (e, x)} | {u for u, _ in SITEMAP_ES}
 json.dump({u: v for u, v in sorted(lastmods.items()) if u in live}, open(LASTMOD_FILE, 'w'), indent=1)
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}sitemap.xml\n')
+
+# ======================= 5b. "Updated <date>" on service, rental and info pages =======================
+# Answer engines and Google prefer answers they can date. Every indexable page except the blog (posts carry their
+# own published/modified dates) gets the same date as its sitemap <lastmod>, i.e. the day its content last
+# changed: shown after the breadcrumb (or the hero rating on the home pages) and as dateModified on the page's
+# WebPage node in its JSON-LD. Idempotent: an earlier stamp is replaced, never doubled.
+def stamp_updated(u, d):
+    f = url_file(u)
+    if not os.path.exists(f): return
+    lang = 'es' if u.startswith(SITE + 'es/') else 'en'
+    h = UPDATED_RE.sub('', open(f, encoding='utf-8').read())
+    label = (f'Actualizado el {human_date(d, "es")}' if lang == 'es' else f'Updated {human_date(d, "en")}')
+    span = f'<span class="page-updated"> · <time datetime="{d}">{label}</time></span>'
+    m = re.search(r'(<p class="crumbs">.*?)(</p>)', h, re.S) or re.search(r'(<p class="hero-rating">.*?)(</p>)', h, re.S)
+    if m: h = h[:m.start()] + m.group(1) + span + m.group(2) + h[m.end():]
+    def ld(mm):
+        o = json.loads(mm.group(1))
+        nodes = o['@graph'] if isinstance(o, dict) and '@graph' in o else None
+        if nodes is None: return mm.group(0)
+        pages = [n for n in nodes if n.get('@type') in ('WebPage', 'CollectionPage', 'AboutPage', 'FAQPage') and n.get('@type') != 'FAQPage']
+        if pages:
+            for n in pages: n['dateModified'] = d
+        else:
+            t = re.search(r'<title>(.*?)</title>', h, re.S)
+            nodes.insert(0, {'@type': 'WebPage', '@id': u + '#webpage', 'url': u, 'name': html.unescape(t.group(1).strip()) if t else B['name'],
+                             'inLanguage': lang, 'dateModified': d, 'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': business_id()}})
+        return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=1) + '\n</script>'
+    h = re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', ld, h, count=1, flags=re.S)
+    write(f[len(ROOT) + 1:], h)
+for u, d in PAGE_DATES.items():
+    if '/blog/' not in u: stamp_updated(u, d)
 
 # ======================= 6. llms.txt =======================
 # A plain-text map of the site for AI assistants and answer engines (llmstxt.org format): who we are, the key
