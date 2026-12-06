@@ -568,7 +568,12 @@ for lang in LANGS:
 # ======================= 4. Landing pages =======================
 L = {
  'en': dict(home='Home', copy_note='Copy coming: Lupa is drafting this block (James’s office → Keywords). Edit <code>_build/landing.py</code> → <code>{key}</code> → <code>en</code> → <code>{field}</code>.',
-            inc_h='What we handle for you', plans_h='Plans and fees', cta_h='Talk to us about your property',
+            inc_h='What does Medellín Concierge handle for you?', plans_h='How much does Medellín Concierge charge?',
+            inc_a='<strong>Medellín Concierge handles the whole rental for you: listings with dynamic pricing, 24/7 guest support, cleaning and maintenance, RNT, SIRE and TRA, and a monthly payout within the first 5 business days with GAAP statements.</strong> In detail:',
+            plans_a='<strong>Medellín Concierge charges a commission on rental income, plus IVA: 12% for stays of 30 nights or more and 17% for short stays on the Basic plan, or 15% and 20% on Premium, with no upfront fees.</strong>',
+            fees_link='See <a href="{root}property-management-fees-medellin/">what the fee includes, with an example in pesos</a>, or <a href="{root}#plans">compare the plans in detail</a>.', fees_slug='property-management-fees-medellin',
+            offer_names=('Basic plan, long stays (30+ nights)', 'Basic plan, short stays', 'Premium plan, long stays (30+ nights)', 'Premium plan, short stays'),
+            offer_desc='{pct} + IVA of rental income, no upfront fees', catalog='Property management plans', cta_h='Talk to us about your property',
             cta_p='Get a free consultation, an income estimate and a management proposal. Prefer email? The button below opens a short message with the details we need; fill them in and our team answers in English or Spanish.', cta_1='Request a free consultation',
             more_h='More from Medellín Concierge', all_plans='Compare plans in detail', faq_h='Frequently asked questions',
             inc=['Listing on Airbnb, Booking.com, Expedia and VRBO, with dynamic pricing and synced calendars',
@@ -576,10 +581,15 @@ L = {
                  'RNT, SIRE and TRA registrations and reporting',
                  'The previous month’s earnings paid within the first 5 business days, with GAAP statements in your owner portal'],
             th=('', 'Long stays (30+ nights)', 'Short stays'), basic='Basic', premium='Premium',
-            plans_note='Commissions on rental income, plus IVA. No upfront fees. Premium also pays your property taxes, HOA fees, utilities and internet, with a monthly accounting report.',
+            plans_note='Premium also pays your property taxes, HOA fees, utilities and internet, with a monthly accounting report.',
             service='Property management'),
  'es': dict(home='Inicio', copy_note='Texto pendiente: Lupa está redactando este bloque (oficina de James → Keywords). Edite <code>_build/landing.py</code> → <code>{key}</code> → <code>es</code> → <code>{field}</code>.',
-            inc_h='Lo que gestionamos por usted', plans_h='Planes y tarifas', cta_h='Hablemos de su propiedad',
+            inc_h='¿Qué gestiona Medellín Concierge por usted?', plans_h='¿Cuánto cobra Medellín Concierge?',
+            inc_a='<strong>Medellín Concierge se encarga de todo el arriendo: publicación con precios dinámicos, atención al huésped 24/7, aseo y mantenimiento, RNT, SIRE y TRA, y el pago mensual dentro de los primeros 5 días hábiles con estados bajo GAAP.</strong> En detalle:',
+            plans_a='<strong>Medellín Concierge cobra una comisión sobre los ingresos por renta, más IVA: 12% en estancias de 30 noches o más y 17% en estancias cortas con el plan Básico, o 15% y 20% con el Premium, sin costos iniciales.</strong>',
+            fees_link='Vea <a href="{root}tarifas-administracion-de-propiedades-medellin/">qué incluye la comisión, con un ejemplo en pesos</a>, o <a href="{root}#plans">compare los planes en detalle</a>.', fees_slug='tarifas-administracion-de-propiedades-medellin',
+            offer_names=('Plan Básico, estancias largas (30+ noches)', 'Plan Básico, estancias cortas', 'Plan Premium, estancias largas (30+ noches)', 'Plan Premium, estancias cortas'),
+            offer_desc='{pct} + IVA de los ingresos por renta, sin costos iniciales', catalog='Planes de administración de propiedades', cta_h='Hablemos de su propiedad',
             cta_p='Solicite una consulta gratuita, una estimación de ingresos y una propuesta de administración. ¿Prefiere el correo? El botón de abajo abre un mensaje corto con los datos que necesitamos; complételos y nuestro equipo le responde en español o en inglés.', cta_1='Solicitar una consulta gratuita',
             more_h='Más de Medellín Concierge', all_plans='Comparar los planes en detalle', faq_h='Preguntas frecuentes',
             inc=['Publicación en Airbnb, Booking.com, Expedia y VRBO, con precios dinámicos y calendarios sincronizados',
@@ -587,7 +597,7 @@ L = {
                  'Registros y reportes de RNT, SIRE y TRA',
                  'Las ganancias del mes anterior pagadas dentro de los primeros 5 días hábiles, con estados bajo GAAP en su portal del propietario'],
             th=('', 'Estancias largas (30+ noches)', 'Estancias cortas'), basic='Básico', premium='Premium',
-            plans_note='Comisiones sobre los ingresos por renta, más IVA. Sin costos iniciales. Premium además paga su impuesto predial, cuota de administración, servicios públicos e internet, con un reporte contable mensual.',
+            plans_note='Premium además paga su impuesto predial, cuota de administración, servicios públicos e internet, con un reporte contable mensual.',
             service='Administración de propiedades'),
 }
 
@@ -673,9 +683,11 @@ for pg in PAGES + ES_ONLY:
 <article class="article landing">
   <div class="wrap">
     <div class="prose">{blocks}
-      <h2>{ui["inc_h"]}</h2>
+      <h2 id="what-we-handle">{ui["inc_h"]}</h2>
+      <p>{ui["inc_a"]}</p>
       <ul class="landing-checks">{inc}</ul>
-      <h2>{ui["plans_h"]}</h2>
+      <h2 id="plans-fees">{ui["plans_h"]}</h2>
+      <p>{ui["plans_a"]}</p>
       <table>
         <thead><tr><th></th><th>{ui["th"][1]}</th><th>{ui["th"][2]}</th></tr></thead>
         <tbody>
@@ -683,7 +695,7 @@ for pg in PAGES + ES_ONLY:
           <tr><th>{ui["premium"]}</th><td>15% + IVA</td><td>20% + IVA</td></tr>
         </tbody>
       </table>
-      <p>{ui["plans_note"]} <a href="{home_href}#plans">{ui["all_plans"]}</a></p>{faq_html}
+      <p>{ui["plans_note"]} {ui["fees_link"].format(root=home_href)}</p>{faq_html}
     </div>
     <aside class="article-cta">
       <h2>{ui["cta_h"]}</h2>
@@ -703,7 +715,11 @@ for pg in PAGES + ES_ONLY:
         schema = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Service', 'name': c['h1'], 'serviceType': ui['service'], 'url': url, 'inLanguage': lang,
              'provider': provider_ref(),
-             'areaServed': {'@type': 'Country' if pg['key'] == 'colombia' else 'Place', 'name': pg['area']}},
+             'areaServed': {'@type': 'Country' if pg['key'] == 'colombia' else 'Place', 'name': pg['area']},
+             # Fee tiers exactly as the home page states them (office: GEO, cost facts AI answers quote).
+             'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui['catalog'], 'itemListElement': [
+                 {'@type': 'Offer', 'name': n, 'description': ui['offer_desc'].format(pct=pct), 'url': SITE + ('es/' if lang == 'es' else '') + ui['fees_slug'] + '/'}
+                 for n, pct in zip(ui['offer_names'], ('12%', '17%', '15%', '20%'))]}},
             breadcrumbs([(ui['home'], home_url)] + ([(parent['es']['h1'], f'{SITE}es/{parent["es"]["slug"]}/')] if parent else [])
                         + [(pg['label'][lang], url)])]}
         if faq:
