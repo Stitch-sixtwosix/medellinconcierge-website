@@ -3504,6 +3504,52 @@ def stamp_updated(u, d):
 for u, d in PAGE_DATES.items():
     if '/blog/' not in u: stamp_updated(u, d)
 
+# ======================= 5c. Question H2s → FAQPage =======================
+# GEO/AEO (Lupa, Dec 6 2026): the service and rental pages ask the questions people put to AI as H2s and answer
+# each in a bold first sentence, but most of those answers were not in the page's FAQPage, so answer engines
+# reading the structured data missed them. For every non-blog page: each H2 ending in '?' whose first paragraph
+# (before the next heading) opens with <strong> becomes a Question, answered with that visible paragraph's text.
+# Questions already in the FAQPage are left alone; CTA headings without a bold answer are skipped. Rebuilt from
+# the visible page every build, so the schema text always matches what readers see. Idempotent.
+def _qkey(q): return re.sub(r'[¿?¡!\s]+', ' ', q).strip().casefold()
+def h2_questions(h):
+    out = []
+    for m in re.finditer(r'<h2\b[^>]*>(.*?)</h2>(.*?)(?=<h[1-3]\b|</main>|$)', h, flags=re.S):
+        q = strip_tags(m.group(1))
+        if not q.endswith('?'): continue
+        p = re.search(r'<p\b[^>]*>(.*?)</p>', m.group(2), flags=re.S)
+        if not p or not p.group(1).lstrip().startswith('<strong>'): continue
+        a = strip_tags(p.group(1))
+        if a.endswith(':'):   # 'Our answers:' leading into a list: keep only the bold answer
+            a = strip_tags(re.match(r'\s*<strong>(.*?)</strong>', p.group(1), flags=re.S).group(1))
+        if len(a) >= 40: out.append((q, a))
+    return out
+def faq_from_h2s(u):
+    f = url_file(u)
+    if not os.path.exists(f): return
+    lang = 'es' if u.startswith(SITE + 'es/') else 'en'
+    h = open(f, encoding='utf-8').read()
+    main = re.search(r'<main\b.*?</main>', h, flags=re.S)
+    qa = h2_questions(main.group(0) if main else h)
+    if not qa: return
+    def ld(mm):
+        o = json.loads(mm.group(1))
+        nodes = o['@graph'] if isinstance(o, dict) and '@graph' in o else None
+        if nodes is None: return mm.group(0)
+        faq = next((n for n in nodes if n.get('@type') == 'FAQPage'), None)
+        if faq is None:
+            faq = {'@type': 'FAQPage', 'url': u, 'inLanguage': lang, 'mainEntity': []}; nodes.append(faq)
+        have = {_qkey(e.get('name', '')) for e in faq['mainEntity']}
+        for q, a in qa:
+            if _qkey(q) in have: continue
+            have.add(_qkey(q))
+            faq['mainEntity'].append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
+        return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=1) + '\n</script>'
+    h = re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', ld, h, count=1, flags=re.S)
+    write(f[len(ROOT) + 1:], h)
+for u in PAGE_DATES:
+    if '/blog/' not in u: faq_from_h2s(u)
+
 # ======================= 6. llms.txt =======================
 # A plain-text map of the site for AI assistants and answer engines (llmstxt.org format): who we are, the key
 # facts they get asked about, and every English page with its description. Rebuilt from the pages each build.
