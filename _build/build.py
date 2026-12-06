@@ -1190,11 +1190,11 @@ AC = {
             size_h='Do you need air conditioning in Medellín?',
             size_p='It depends on you more than on the apartment. Ask for it if you sleep better in a cool room, if you will work from the apartment in the afternoons, or if you are staying a month or more and want the choice. If you only want it for sleeping, tell us: what matters then is a unit in the bedroom. The other {OTHER} homes we list do not have air conditioning; they are on our <a href="../rentals/">main rentals page</a>.{SMALLER}{LARGER}',
             smaller='', larger=' Also bringing a car? See our <a href="{h}">apartments with parking</a>.',
-            ask_h='What to ask before you book',
+            ask_h='What should I ask before booking an apartment with air conditioning in Medellín?',
             ask=['<strong>Which rooms have a unit:</strong> every bedroom, the living room, or only the main bedroom? Send us the reference and we tell you before you book.',
                  '<strong>For a monthly stay, what the price includes:</strong> ask whether electricity and other utilities are included or billed apart for the apartment you like, and get the answer in writing.',
                  '<strong>Other features you need:</strong> each listing also shows “Washer”, “Elevator” or “Parking” when the apartment has them.'],
-            how_h='How to rent an apartment with air conditioning direct',
+            how_h='How do I rent an apartment with air conditioning in Medellín directly?',
             subj='Apartment with air conditioning in Medellín – inquiry',
             body='Hi Medellín Concierge,\n\nI am looking for a furnished apartment with air conditioning in Medellín.\n\nDates (arrival – departure): \nBy the month or by the night: \nNumber of guests: \nBedrooms: \nPreferred area (El Poblado, Laureles, Envigado, Sabaneta): \nBudget: \nAir conditioning needed in (bedroom / living room / both): \n\nThank you,\n',
             wa='Hi! I’m looking for a furnished apartment with air conditioning in Medellín.',
@@ -1230,11 +1230,11 @@ AC = {
             size_h='¿Necesita aire acondicionado en Medellín?',
             size_p='Depende más de usted que del apartamento. Pídalo si duerme mejor con el cuarto fresco, si va a trabajar desde el apartamento en las tardes o si se queda un mes o más y quiere tener la opción. Si solo lo quiere para dormir, díganoslo: en ese caso lo que importa es que haya equipo en la habitación. Los otros {OTHER} inmuebles que tenemos publicados no tienen aire; están en nuestra <a href="../arriendos/">página de arriendos</a>.{SMALLER}{LARGER}',
             smaller='', larger=' ¿También viene en carro? Vea nuestros <a href="{h}">apartamentos con parqueadero</a>.',
-            ask_h='Qué preguntar antes de reservar',
+            ask_h='¿Qué preguntar antes de reservar un apartamento con aire acondicionado en Medellín?',
             ask=['<strong>En qué habitaciones hay equipo:</strong> ¿en todas, en la sala o solo en la principal? Envíenos la referencia y se lo decimos antes de reservar.',
                  '<strong>Si es por meses, qué incluye el precio:</strong> pregunte si la energía y los demás servicios públicos están incluidos o se cobran aparte en el apartamento que le gusta, y pida la respuesta por escrito.',
                  '<strong>Lo demás que necesita:</strong> cada anuncio también muestra «Lavadora», «Ascensor» o «Parqueadero» cuando el apartamento los tiene.'],
-            how_h='Cómo arrendar directo un apartamento con aire acondicionado',
+            how_h='¿Cómo arriendo directo un apartamento con aire acondicionado en Medellín?',
             subj='Apartamento con aire acondicionado en Medellín – consulta',
             body='Hola, Medellín Concierge:\n\nBusco un apartamento amoblado con aire acondicionado en Medellín.\n\nFechas (llegada – salida): \nPor meses o por noches: \nNúmero de personas: \nHabitaciones: \nZona preferida (El Poblado, Laureles, Envigado, Sabaneta): \nPresupuesto: \nNecesito aire en (habitación / sala / ambas): \n\nGracias,\n',
             wa='¡Hola! Busco un apartamento amoblado con aire acondicionado en Medellín.',
@@ -1272,11 +1272,11 @@ PK = {
             size_h='Do you need parking in Medellín?',
             size_p='Only if you will have a car or motorcycle. Many people staying in El Poblado or Laureles get around on foot, by taxi or ride-hailing app, or on the Metro, and do not need a space. If you are driving in from another city or renting a car for trips out of Medellín, choose one of these. The other {OTHER} homes we list do not have parking; they are on our <a href="../rentals/">main rentals page</a>.{SMALLER}{LARGER}',
             smaller='', larger=' Need air conditioning too? See our <a href="{h}">apartments with air conditioning</a>.',
-            ask_h='What to ask about the parking space',
+            ask_h='What should I ask about the parking space before renting in Medellín?',
             ask=['<strong>Where it is:</strong> inside the building, and covered or not?',
                  '<strong>How many vehicles, and what size:</strong> does it fit an SUV, or a motorcycle as well as a car?',
                  '<strong>Whether it is included in the price shown.</strong> The listings only say the apartment has parking, so send us the reference and we confirm all of this in writing before you book.'],
-            how_h='How to rent an apartment with parking direct',
+            how_h='How do I rent an apartment with parking in Medellín directly?',
             subj='Apartment with parking in Medellín – inquiry',
             body='Hi Medellín Concierge,\n\nI am looking for a furnished apartment with parking in Medellín.\n\nDates (arrival – departure): \nBy the month or by the night: \nNumber of guests: \nBedrooms: \nPreferred area (El Poblado, Laureles, Envigado, Sabaneta): \nBudget: \nVehicle (car / SUV / motorcycle): \n\nThank you,\n',
             wa='Hi! I’m looking for a furnished apartment with parking in Medellín.',
@@ -1312,11 +1312,11 @@ PK = {
             size_h='¿Necesita parqueadero en Medellín?',
             size_p='Solo si va a tener carro o moto. Mucha gente que se queda en El Poblado o Laureles se mueve a pie, en taxi o por aplicación, o en el Metro, y no lo necesita. Si llega manejando desde otra ciudad o va a alquilar un carro para salir de Medellín, elija uno de estos. Los otros {OTHER} inmuebles que tenemos publicados no tienen parqueadero; están en nuestra <a href="../arriendos/">página de arriendos</a>.{SMALLER}{LARGER}',
             smaller='', larger=' ¿También necesita aire acondicionado? Vea nuestros <a href="{h}">apartamentos con aire acondicionado</a>.',
-            ask_h='Qué preguntar sobre el parqueadero',
+            ask_h='¿Qué preguntar sobre el parqueadero antes de arrendar en Medellín?',
             ask=['<strong>Dónde queda:</strong> ¿dentro del edificio, cubierto o descubierto?',
                  '<strong>Para cuántos vehículos y de qué tamaño:</strong> ¿cabe una camioneta, o una moto además del carro?',
                  '<strong>Si está incluido en el precio publicado.</strong> Los anuncios solo indican que el apartamento tiene parqueadero, así que envíenos la referencia y le confirmamos todo por escrito antes de reservar.'],
-            how_h='Cómo arrendar directo un apartamento con parqueadero',
+            how_h='¿Cómo arriendo directo un apartamento con parqueadero en Medellín?',
             subj='Apartamento amoblado con parqueadero en Medellín – consulta',
             body='Hola, Medellín Concierge:\n\nBusco un apartamento amoblado con parqueadero en Medellín.\n\nFechas (llegada – salida): \nPor meses o por noches: \nNúmero de personas: \nHabitaciones: \nZona preferida (El Poblado, Laureles, Envigado, Sabaneta): \nPresupuesto: \nVehículo (carro / camioneta / moto): \n\nGracias,\n',
             wa='¡Hola! Busco un apartamento amoblado con parqueadero en Medellín.',
@@ -2392,7 +2392,7 @@ BR2 = {
             size_p='Our 2-bedroom apartments sleep {GUESTS} guests and have {BATHS} bathrooms. They suit a couple who needs a room to work in, two friends sharing, or a small family.{SMALLER}{LARGER}',
             smaller=' If you are one or two people and do not need the second room, see our <a href="{h}">1-bedroom apartments and studios</a>.',
             larger=' For larger groups, see our <a href="{h}">apartments with 3 or more bedrooms</a>.',
-            how_h='How to rent a 2-bedroom apartment direct',
+            how_h='How do I rent a 2-bedroom apartment in Medellín directly?',
             subj='2-bedroom apartment in Medellín – inquiry',
             body='Hi Medellín Concierge,\n\nI am looking for a furnished 2-bedroom apartment in Medellín.\n\nDates (arrival – departure): \nBy the month or by the night: \nNumber of guests: \nPreferred area (El Poblado, Laureles, Envigado, Sabaneta): \nBudget: \n\nThank you,\n',
             wa='Hi! I’m looking for a furnished 2-bedroom apartment in Medellín.',
@@ -2427,7 +2427,7 @@ BR2 = {
             size_p='Nuestros apartamentos de 2 habitaciones tienen capacidad para {GUESTS} personas y {BATHS} baños. Le sirven a una pareja que necesita un cuarto para trabajar, a dos amigos que comparten o a una familia pequeña.{SMALLER}{LARGER}',
             smaller=' Si son una o dos personas y no necesitan el segundo cuarto, vea los <a href="{h}">apartamentos y apartaestudios de 1 habitación</a>.',
             larger=' Para grupos más grandes, vea los <a href="{h}">apartamentos de 3 habitaciones o más</a>.',
-            how_h='Cómo arrendar directo un apartamento de 2 habitaciones',
+            how_h='¿Cómo arriendo directo un apartamento de 2 habitaciones en Medellín?',
             subj='Apartamento de 2 habitaciones en Medellín – consulta',
             body='Hola, Medellín Concierge:\n\nBusco un apartamento amoblado de 2 habitaciones en Medellín.\n\nFechas (llegada – salida): \nPor meses o por noches: \nNúmero de personas: \nZona preferida (El Poblado, Laureles, Envigado, Sabaneta): \nPresupuesto: \n\nGracias,\n',
             wa='¡Hola! Busco un apartamento amoblado de 2 habitaciones en Medellín.',
@@ -2467,7 +2467,7 @@ BR3 = {
             size_p='Our 3-bedroom homes sleep {GUESTS} guests, depending on the listing, and have {BATHS} bathrooms. Each listing shows its maximum number of guests. They suit a family, friends travelling together, or a team on a work trip where everyone wants their own room.{SMALLER}{LARGER}',
             smaller=' For fewer people, see our <a href="{h}">2-bedroom apartments</a>.',
             larger='',
-            how_h='How to rent a 3-bedroom apartment direct',
+            how_h='How do I rent a 3-bedroom apartment in Medellín directly?',
             subj='3-bedroom apartment in Medellín – inquiry',
             body='Hi Medellín Concierge,\n\nI am looking for a furnished 3-bedroom apartment or house in Medellín.\n\nDates (arrival – departure): \nBy the month or by the night: \nNumber of guests (adults and children): \nPreferred area (El Poblado, Laureles, Envigado, Sabaneta): \nBudget: \n\nThank you,\n',
             wa='Hi! I’m looking for a furnished 3-bedroom apartment in Medellín.',
@@ -2504,7 +2504,7 @@ BR3 = {
             size_p='Nuestros inmuebles de 3 habitaciones tienen capacidad para {GUESTS} personas, según el anuncio, y {BATHS} baños. Cada anuncio indica el número máximo de huéspedes. Le sirven a una familia, a un grupo de amigos que viaja junto o a un equipo de trabajo en el que cada uno quiere su propio cuarto.{SMALLER}{LARGER}',
             smaller=' Si son menos, vea los <a href="{h}">apartamentos de 2 habitaciones</a>.',
             larger='',
-            how_h='Cómo arrendar directo un apartamento de 3 habitaciones',
+            how_h='¿Cómo arriendo directo un apartamento de 3 habitaciones en Medellín?',
             subj='Apartamento de 3 habitaciones en Medellín – consulta',
             body='Hola, Medellín Concierge:\n\nBusco un apartamento o una casa amoblada de 3 habitaciones en Medellín.\n\nFechas (llegada – salida): \nPor meses o por noches: \nNúmero de personas (adultos y niños): \nZona preferida (El Poblado, Laureles, Envigado, Sabaneta): \nPresupuesto: \n\nGracias,\n',
             wa='¡Hola! Busco un apartamento amoblado de 3 habitaciones en Medellín.',
@@ -2546,7 +2546,7 @@ BR1 = {
             size_p='Our 1-bedroom and studio apartments sleep {GUESTS} guests, depending on the listing, and have {BATHS} bathrooms. Each listing shows its maximum number of guests. A studio has one open space for living and sleeping; a 1-bedroom has a separate bedroom. They suit a solo traveller, a couple, or someone in Medellín for a few weeks of work.{SMALLER}{LARGER}',
             smaller='',
             larger=' Need a second bedroom? See our <a href="{h}">2-bedroom apartments</a>.',
-            how_h='How to rent a 1-bedroom apartment direct',
+            how_h='How do I rent a 1-bedroom or studio apartment in Medellín directly?',
             subj='1-bedroom or studio apartment in Medellín – inquiry',
             body='Hi Medellín Concierge,\n\nI am looking for a furnished 1-bedroom or studio apartment in Medellín.\n\nDates (arrival – departure): \nBy the month or by the night: \nNumber of guests: \nPreferred area (El Poblado, Laureles, Envigado, Sabaneta): \nBudget: \n\nThank you,\n',
             wa='Hi! I’m looking for a furnished 1-bedroom or studio apartment in Medellín.',
@@ -2583,7 +2583,7 @@ BR1 = {
             size_p='Nuestros apartaestudios y apartamentos de 1 habitación tienen capacidad para {GUESTS} personas, según el anuncio, y {BATHS} baños. Cada anuncio indica el número máximo de huéspedes. El apartaestudio tiene un solo espacio para estar y dormir; el apartamento de 1 habitación tiene la alcoba aparte. Le sirven a quien viaja solo, a una pareja o a quien viene a Medellín unas semanas por trabajo.{SMALLER}{LARGER}',
             smaller='',
             larger=' ¿Necesita otra habitación? Vea los <a href="{h}">apartamentos de 2 habitaciones</a>.',
-            how_h='Cómo arrendar directo un apartaestudio o apartamento de 1 habitación',
+            how_h='¿Cómo arriendo directo un apartaestudio o apartamento de 1 habitación en Medellín?',
             subj='Apartaestudio o apartamento de 1 habitación en Medellín – consulta',
             body='Hola, Medellín Concierge:\n\nBusco un apartaestudio o un apartamento amoblado de 1 habitación en Medellín.\n\nFechas (llegada – salida): \nPor meses o por noches: \nNúmero de personas: \nZona preferida (El Poblado, Laureles, Envigado, Sabaneta): \nPresupuesto: \n\nGracias,\n',
             wa='¡Hola! Busco un apartaestudio o un apartamento amoblado de 1 habitación en Medellín.',
@@ -2610,6 +2610,32 @@ def br2_rng_word(lo, hi, lang):   # "from X to Y" / "entre X y Y" for running te
     return f'from {cop(lo)} to {cop(hi)} COP' if lang == 'en' else f'entre {cop(lo)} y {cop(hi)} COP'
 
 def br2_sort(p): return (rl_price(p) is None, rl_price(p) or 0, rl_area(p))
+
+# GEO/AEO pass (Lupa, Dec 6 2026): on the size and amenity rental pages every H2 is now a question answered in a
+# bold first sentence (where they are, size/need, what to ask, how to rent direct), so build step 5c adds each one
+# to the FAQPage, and the lead carries the live Google rating. Counts and areas come from the feed; nothing new
+# about deposits, utilities or policies (not confirmed by James).
+SIZE_AEO = {   # keyed by the English crumb: (noun EN, noun ES, ask answer EN, ask answer ES)
+ '2-bedroom apartments': ('furnished 2-bedroom apartments', 'apartamentos amoblados de 2 habitaciones', None, None),
+ '3-bedroom apartments': ('furnished 3-bedroom homes', 'inmuebles amoblados de 3 habitaciones', None, None),
+ '1-bedroom & studio apartments': ('furnished 1-bedroom and studio apartments', 'apartaestudios y apartamentos amoblados de 1 habitación', None, None),
+ 'Apartments with air conditioning': ('furnished homes with air conditioning', 'inmuebles amoblados con aire acondicionado',
+     '<strong>Ask which rooms have air conditioning and, for a monthly stay, whether electricity is included in the price, and get both answers in writing before you book.</strong> Check these three points:',
+     '<strong>Pregunte en qué habitaciones hay aire acondicionado y, si es por meses, si la energía está incluida en el precio, y pida las dos respuestas por escrito antes de reservar.</strong> Revise estos tres puntos:'),
+ 'Apartments with parking': ('furnished homes with parking', 'inmuebles amoblados con parqueadero',
+     '<strong>Ask where the space is, how many vehicles and what size it fits, and whether it is included in the price shown; we confirm all three in writing before you book.</strong> In detail:',
+     '<strong>Pregunte dónde queda el parqueadero, para cuántos vehículos y de qué tamaño es, y si está incluido en el precio publicado; se lo confirmamos todo por escrito antes de reservar.</strong> En detalle:'),
+}
+SIZE_UI = {
+ 'en': dict(where='As of {AS_OF}, our {N} {NOUN} are in {AREA_COUNTS}.', by_area='By area:',
+            how='<strong>Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and number of guests, or message us on WhatsApp: we tell you which ones are free and the total price, and you book direct with Medellín Concierge, with no booking platform in between.</strong> It takes three steps:',
+            rent_old='You rent direct from the company that manages them.', rent_new='You rent direct from the company that manages them, {RATING}.',
+            rent_add=' You rent direct from Medellín Concierge, {RATING}.'),
+ 'es': dict(where='Al {AS_OF}, nuestros {N} {NOUN} están en {AREA_COUNTS}.', by_area='Por zona:',
+            how='<strong>Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y cuántas personas son, o por WhatsApp: le decimos cuáles están libres y el valor total, y usted reserva directo con Medellín Concierge, sin plataforma de reservas de por medio.</strong> Son tres pasos:',
+            rent_old='Usted arrienda directo con la empresa que los administra.', rent_new='Usted arrienda directo con la empresa que los administra, calificada con {RATING}.',
+            rent_add=' Usted arrienda directo con Medellín Concierge, calificada con {RATING}.'),
+}
 
 def size_page(N, CFG, SLUG, P, smaller, larger):
     # smaller / larger: {lang: path after the rentals folder} for the size_p links, or None
@@ -2678,7 +2704,10 @@ def size_page(N, CFG, SLUG, P, smaller, larger):
             line = u['where_area'].format(area=u['other'], c=len(others), apt=u['apt'][len(others) != 1], PARTS=wparts(others))
             if oa: line = line[:-1] + ((' (including ' if lang == 'en' else ' (entre ellos, ') + rl_join([f'{a}: {sum(rl_area(p) == a for p in others)}' for a in oa], lang) + ').')
             where.append(line)
-        where_html = f'<h2>{u["where_h"]}</h2><p>{u["where_p"].format(AS_OF=as_of)}</p><ul>' + ''.join(f'<li>{w}</li>' for w in where) + '</ul>'
+        aeo = SIZE_AEO.get(CFG['en']['crumb'], (None,) * 4); su = SIZE_UI[lang]
+        noun = aeo[0 if lang == 'en' else 1]
+        where_p = (f'<strong>{su["where"].format(AS_OF=as_of, N=len(P), NOUN=noun, AREA_COUNTS=area_counts)}</strong> {su["by_area"]}' if noun else u['where_p'].format(AS_OF=as_of))
+        where_html = f'<h2>{u["where_h"]}</h2><p>{where_p}</p><ul>' + ''.join(f'<li>{w}</li>' for w in where) + '</ul>'
 
         gtxt = f'{guests[0]}' if len(guests) == 1 else (f'{guests[0]} to {guests[-1]}' if lang == 'en' else f'{guests[0]} a {guests[-1]}')
         btxt = f'{baths[0]}' if len(baths) == 1 else rl_join([str(b) for b in baths], lang).replace(' and ', ' or ').replace(' y ', ' o ')
@@ -2686,17 +2715,21 @@ def size_page(N, CFG, SLUG, P, smaller, larger):
                      .replace('{SMALLER}', u['smaller'].format(h=rel + smaller[lang]) if smaller else '')
                      .replace('{LARGER}', u['larger'].format(h=rel + larger[lang]) if larger else '') + '</p>')
         size_html = fill(size_html, st)
+        size_html = re.sub(r'(<h2>[^<]*</h2><p>)(.*?\.)( |</p>)', r'\1<strong>\2</strong>\3', size_html, count=1, flags=re.S)   # bold answer first
         if u.get('ask_h'):   # amenity pages: what to ask before booking
-            size_html += f'<h2>{u["ask_h"]}</h2><ul>' + ''.join(f'<li>{x}</li>' for x in u['ask']) + '</ul>'
+            size_html += f'<h2>{u["ask_h"]}</h2>' + (f'<p>{aeo[2 if lang == "en" else 3]}</p>' if aeo[2] else '') + '<ul>' + ''.join(f'<li>{x}</li>' for x in u['ask']) + '</ul>'
         steps = re.search(r'<ol>.*?</ol>', R[lang]['prose'], flags=re.S).group(0)
-        how_html = f'<h2>{u["how_h"]}</h2>{steps}'
+        how_html = f'<h2>{u["how_h"]}</h2><p>{su["how"].replace("{MAIL}", mhref)}</p>{steps}'
         faq = [(fill(q, st), fill(a, st)) for q, a in u['faq']]
         faq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in faq)
+        lead_html = fill(u['lead'], st)
+        lead_html = (lead_html.replace(su['rent_old'], su['rent_new'].replace('{RATING}', rating_link(lang))) if su['rent_old'] in lead_html
+                     else lead_html.replace('</strong>', '</strong>' + su['rent_add'].replace('{RATING}', rating_link(lang)), 1))
         body = f'''<section class="page-top">
   <div class="wrap">
     <p class="crumbs"><a href="../">{R[lang]["home"]}</a> / <a href="{rel}">{R[lang]["crumb"]}</a> / {u["crumb"]}</p>
     <h1>{u["h1"]}</h1>
-    <div class="lead">{fill(u["lead"], st)}</div>
+    <div class="lead">{lead_html}</div>
     <div class="ref-ctas"><a class="btn btn-primary" href="{mhref}">{u["btn"]}</a><a class="btn btn-ghost" href="{wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost" href="{rel}">{u["cta_all"]}</a></div>
     {mail_note(lang, MAIL[lang]["short"] + " ")}
   </div>
