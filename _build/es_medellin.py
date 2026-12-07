@@ -14,6 +14,9 @@ ES_ONLY = [
    h1='Administración de propiedades en Medellín',
    intro='<p><strong>Medellín Concierge presta el servicio de administración de propiedades en Medellín: arrendamos y operamos su apartamento o casa amoblados, por noches o por meses, y le pagamos una vez al mes. Cobramos desde el 12% de los ingresos por renta + IVA en estancias de 30 noches o más y desde el 17% + IVA en renta corta, sin costos iniciales.</strong> Desde nuestra oficina en El Poblado nos ocupamos del anuncio, los precios, los huéspedes, el aseo, las reparaciones y los registros de RNT, SIRE y TRA, para dueños que viven en la ciudad o fuera del país. Los propietarios y huéspedes que nos conocen nos califican con {RATING}.</p>',
    blocks=[
+    ('¿Qué empresa administra apartamentos en renta corta y por meses en Medellín?',
+     '<p><strong>Medellín Concierge S.A.S. administra apartamentos y casas amoblados en renta corta (Airbnb, Booking.com, Expedia y VRBO) y por meses en El Poblado, Laureles, Envigado, Sabaneta y el resto de Medellín, desde su oficina en El Poblado, con {RATING}, y cobra desde el 12% de los ingresos por renta + IVA, sin costos iniciales.</strong> Estos son los datos de la empresa, para que los compare y los verifique:</p>'
+     '{FACTS}'),
     ('¿Qué servicio de administración necesita su propiedad?',
      '<p>En Medellín la palabra «administración» se usa para cosas muy distintas. Antes de pedir cotizaciones, ubique su caso:</p>'
      '<div class="table-scroll"><table class="price-table"><thead><tr><th>Su situación</th><th>Lo que necesita</th><th>Dónde seguir</th></tr></thead><tbody>'

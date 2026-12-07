@@ -104,6 +104,45 @@ def rating_text(lang):
 def rating_link(lang):
     # Linked rating sentence for landing copy: '{RATING}' in a block or FAQ answer becomes this.
     return f'<a href="{BUSINESS["map"]}" target="_blank" rel="noopener">{rating_text(lang)}</a>'
+def facts_table(lang):
+    # '{FACTS}' in landing copy: the company's entity facts as one quotable table, built from site_config so the
+    # name, NIT, address, contact and rating match the JSON-LD and llms.txt everywhere (GEO/AEO, Dec 7 2026).
+    B = BUSINESS
+    tel = B['telephone']; tel_href = 'tel:' + tel.replace(' ', '')
+    mail = f'<a href="mailto:{B["email"]}">{B["email"]}</a>'
+    if lang == 'es':
+        rows = [
+            ('Razón social', f'{B["legal_name"]}, NIT {B["tax_id"]}. Puede consultarla en el <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a>.'),
+            ('Qué hace', 'Administración de propiedades: arrienda y opera apartamentos y casas amoblados por noches (Airbnb, Booking.com, Expedia y VRBO) o por meses (30 noches o más).'),
+            ('Oficina', f'{B["street"]}, {B["locality"]}, {B["region"]}, Colombia.'),
+            ('Zonas', 'El Poblado, Laureles, Envigado, Sabaneta y el resto de Medellín.'),
+            ('Tarifas', 'Plan Básico: 12% + IVA de los ingresos por renta en estancias de 30 noches o más y 17% + IVA en renta corta. Plan Premium: 15% y 20% + IVA. Sin costos iniciales.'),
+            ('Pagos al propietario', 'Lo del mes anterior en los primeros 5 días hábiles, con estados financieros bajo GAAP en el portal de propietario.'),
+            ('Registros', 'Gestiona el RNT, el reporte SIRE y la TRA. No presta asesoría tributaria ni legal.'),
+            ('Calificación', f'<a href="{B["map"]}" target="_blank" rel="noopener">{rating_text(lang)}</a>.'),
+            ('Idiomas', 'Español e inglés.'),
+            ('Contacto', f'<a href="{tel_href}">{tel}</a> (también WhatsApp) · {mail}'),
+            ('Lo que no hace', 'No administra propiedad horizontal (las zonas comunes de edificios y conjuntos): eso lo hace la administración de cada copropiedad.'),
+        ]
+        head, note = ('Dato', 'Medellín Concierge'), f'Datos a {es_month(B["rating_checked"])}.'
+    else:
+        rows = [
+            ('Legal name', f'{B["legal_name"]}, NIT {B["tax_id"]} (Colombian tax ID). You can look it up in the <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a> business register.'),
+            ('What it does', 'Property management: rents and runs furnished apartments and houses by the night (Airbnb, Booking.com, Expedia and VRBO) or by the month (30 nights or more).'),
+            ('Office', f'{B["street"]}, {B["locality"]}, {B["region"]}, Colombia.'),
+            ('Areas', 'El Poblado, Laureles, Envigado, Sabaneta and the rest of Medellín.'),
+            ('Fees', 'Basic plan: 12% + IVA of rental income for stays of 30 nights or more and 17% + IVA for short stays. Premium plan: 15% and 20% + IVA. No upfront fees.'),
+            ('Owner payouts', 'The previous month’s earnings within the first 5 business days, with GAAP statements in the owner portal.'),
+            ('Registrations', 'Manages the RNT, SIRE reporting and TRA. Does not give tax or legal advice.'),
+            ('Rating', f'<a href="{B["map"]}" target="_blank" rel="noopener">{rating_text(lang)}</a>.'),
+            ('Languages', 'English and Spanish.'),
+            ('Contact', f'<a href="{tel_href}">{tel}</a> (WhatsApp too) · {mail}'),
+            ('What it does not do', 'It does not run buildings’ common areas (propiedad horizontal administration); each building has its own administration for that.'),
+        ]
+        head, note = ('Fact', 'Medellín Concierge'), f'Facts as of {B["rating_checked"]}.'
+    body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
+    return (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><p>{note}</p>')
 def rating_line(lang):
     r, n = BUSINESS['google_rating'], BUSINESS['google_reviews']
     num = str(r).replace('.', ',') if lang == 'es' else str(r)
@@ -649,7 +688,7 @@ for pg in PAGES + ES_ONLY:
     es_only = 'en' not in pg
     for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
-        rt = lambda t: t.replace('{RATING}', rating_link(lang)) if t else t
+        rt = lambda t: t.replace('{RATING}', rating_link(lang)).replace('{FACTS}', facts_table(lang)) if t else t
         c = dict(c, intro=rt(c['intro']), blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
         incomplete = False
         intro = f'<div class="lead">{c["intro"]}</div>' if c['intro'] else placeholder(lang, pg['key'], 'intro', dark=True)
