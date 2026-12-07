@@ -3035,6 +3035,9 @@ _js = en[en.index('  // Revenue calculator (illustrative)'):]
 _js = _js[:_js.index('\n  suggestRate(); calc();\n') + len('\n  suggestRate(); calc();')]   # the initial call, not the one inside the click handler
 for lang in LANGS:
     ui = CALC[lang]
+    # Dec 7 2026: '{RATING}' in the lead, sections and FAQ answers becomes the live Google rating from site_config.
+    rt = lambda t: t.replace('{RATING}', rating_link(lang))
+    ui = dict(ui, lead=rt(ui['lead']), sections=[(h, rt(b)) for h, b in ui['sections']], faq=[(q, rt(a)) for q, a in ui['faq']])
     home_html = es if lang == 'es' else en
     widget = home_html[home_html.index('<section id="calculator" class="dark">'):]
     widget = widget[:widget.index('</section>') + len('</section>')]
