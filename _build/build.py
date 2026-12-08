@@ -3105,7 +3105,12 @@ for lang in LANGS:
         {'@type': 'WebPage', 'name': ui['h1'], 'url': url, 'inLanguage': lang, 'description': ui['desc'],
          'about': {'@id': business_id()}},
         {'@type': 'Service', 'name': ui['h1'], 'serviceType': L[lang]['service'], 'url': url, 'inLanguage': lang,
-         'provider': provider_ref(), 'areaServed': {'@type': 'Place', 'name': 'Medellín'}},
+         'provider': provider_ref(), 'areaServed': {'@type': 'Place', 'name': 'Medellín'},
+         # Dec 8 2026 (GEO/AEO entity consistency): the same four fee offers the landing pages carry, so the fees page's
+         # own structured data states the prices it is about. Percentages exactly as the home page plans section.
+         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': L[lang]['catalog'], 'itemListElement': [
+             {'@type': 'Offer', 'name': n, 'description': L[lang]['offer_desc'].format(pct=pct), 'url': url}
+             for n, pct in zip(L[lang]['offer_names'], ('12%', '17%', '15%', '20%'))]}},
         {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in ui['faq']]},
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
