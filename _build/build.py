@@ -665,6 +665,46 @@ def owner_mail_href(lang, key):
 def placeholder(lang, key, field, dark=False):
     return f'<div class="placeholder{" on-dark" if dark else ""}">{L[lang]["copy_note"].format(key=key, field=field)}</div>'
 
+# Area pages, owners (GEO/AEO Dec 9 2026; AI answers and owners ask what furnished apartments rent for by area): a
+# 'How much do furnished apartments rent for in <area>?' block + FAQ on the four area property-management pages, EN + ES,
+# from the same live HostFlow feed as /rentals/ (our own asking prices, dated, never a market average or income promise).
+LISTINGS = load_listings()
+AREA_RENT_UI = {
+ 'en': dict(h='How much do furnished apartments rent for in {a}?',
+            lead='As of {d}, the furnished homes we manage and rent out in {a} are listed {x} ({k} with a live price), straight from our booking system.',
+            m='from {v} COP a month for stays of 30 nights or more', n='from {v} COP a night for short stays', and_=' and ',
+            none_m=' We have no monthly listing there right now; ask us about longer stays.',
+            body=('<p>These are the asking prices of apartments we manage, not a market average or an income promise: what your apartment earns depends on '
+                  'its size, building, view, season and how many nights or months it is booked.</p><p>For owners, we set the price with dynamic pricing based '
+                  'on season, events and local demand, and you see every booking and payout in your owner portal. For a first figure for your own apartment, '
+                  'try the <a href="../airbnb-revenue-calculator/">revenue calculator</a> or <a href="../#contact">request a free consultation</a>. Looking for a '
+                  'place to live? See the <a href="../rentals/{slug}/">furnished apartments for rent in {a}</a>. Medellín Concierge is {RATING}.</p>'),
+            faq_a='{lead} They are our own asking prices, not a market average. See the <a href="../rentals/{slug}/">furnished apartments for rent in {a}</a>.'),
+ 'es': dict(h='¿En cuánto se arrienda un apartamento amoblado en {a}?',
+            lead='Al {d}, los inmuebles amoblados que administramos y arrendamos en {a} están publicados {x} ({k} con precio en vivo), según nuestro sistema de reservas.',
+            m='desde {v} COP al mes para estadías de 30 noches o más', n='desde {v} COP la noche en renta corta', and_=' y ',
+            none_m=' Hoy no hay ninguno publicado por meses; pregúntenos por estadías más largas.',
+            body=('<p>Son los precios publicados de los apartamentos que administramos, no un promedio del mercado ni una promesa de ingresos: lo que gana su '
+                  'apartamento depende del tamaño, el edificio, la vista, la temporada y cuántas noches o meses se ocupe.</p><p>Si es propietario: fijamos el '
+                  'precio con precios dinámicos según temporada, eventos y demanda local, y usted ve cada reserva y cada pago en su portal de propietario. Para una '
+                  'primera cifra de su apartamento, pruebe la <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a> o '
+                  '<a href="../#contact">solicite una consulta gratuita</a>. ¿Busca dónde vivir? Vea los <a href="../arriendos/{slug}/">apartamentos amoblados '
+                  'en arriendo en {a}</a>. Medellín Concierge tiene {RATING}.</p>'),
+            faq_a='{lead} Son nuestros precios publicados, no un promedio del mercado. Vea los <a href="../arriendos/{slug}/">apartamentos amoblados en arriendo en {a}</a>.'),
+}
+def area_rent(lang, area):
+    """(h2, block html, faq q, faq a) for an area page, or None when the feed has fewer than 2 priced homes there."""
+    P = [p for p in LISTINGS['properties'] if p['area'] == area and (p.get('price') or {}).get('amount')]
+    m = [p['price']['amount'] for p in P if p['stay_type'] == 'long_term' and p['price'].get('per') == 'month']
+    n = [p['price']['amount'] for p in P if p['stay_type'] == 'short_term' and p['price'].get('per') == 'night']
+    if len(m) + len(n) < 2: return None
+    u = AREA_RENT_UI[lang]; c = lambda v: '$' + f'{v:,}'.replace(',', '.')
+    x = u['and_'].join(([u['m'].format(v=c(min(m)))] if m else []) + ([u['n'].format(v=c(min(n)))] if n else []))
+    lead = u['lead'].format(d=human_date(LISTINGS['as_of'] or TODAY, lang), a=area, x=x, k=len(m) + len(n)) + ('' if m else u['none_m'])
+    slug = area.lower().replace(' ', '-')
+    h = u['h'].format(a=area)
+    return h, f'<p><strong>{lead}</strong></p>' + u['body'].format(a=area, slug=slug, RATING='{RATING}'), h, u['faq_a'].format(lead=lead, a=area, slug=slug)
+
 for pg in PAGES + ES_ONLY:
     if not COMPLETE.get(pg['key'], True):
         # Unfinished: never show placeholder copy to visitors. Send them to the matching home-page section.
@@ -689,6 +729,9 @@ for pg in PAGES + ES_ONLY:
     for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
         rt = lambda t: t.replace('{RATING}', rating_link(lang)).replace('{FACTS}', facts_table(lang)) if t else t
+        ar = area_rent(lang, pg['area']) if pg['key'] in AREAS else None
+        if ar:   # after the 'by the month' block (3rd) and the cost FAQ (2nd)
+            c = dict(c, blocks=c['blocks'][:3] + [(ar[0], ar[1])] + c['blocks'][3:], faq=(c.get('faq') or [])[:2] + [(ar[2], ar[3])] + (c.get('faq') or [])[2:])
         c = dict(c, intro=rt(c['intro']), blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
         incomplete = False
         intro = f'<div class="lead">{c["intro"]}</div>' if c['intro'] else placeholder(lang, pg['key'], 'intro', dark=True)
@@ -970,8 +1013,8 @@ R = {
 
 # Crawlable list of the bookable listings (from the HostFlow feed, see rentals_feed.py), shown under the guides and
 # described in ItemList schema, so search engines see the actual apartments, areas and prices (the embed itself is
-# noindex on hostflow.in). Prices are dated "as of" the day the feed last changed.
-LISTINGS = load_listings()
+# noindex on hostflow.in). Prices are dated "as of" the day the feed last changed. (LISTINGS is loaded near the top of
+# this file, before the landing pages, which quote it in the area pages' 'how much do furnished apartments rent for' block.)
 # English rental pages show an approximate US-dollar figure under each COP price (office report mc-2026-11-26: the
 # page-1 results English-speaking renters see quote dollars). Rate and date from trm.py; Spanish pages stay in pesos.
 TRM = load_trm()
