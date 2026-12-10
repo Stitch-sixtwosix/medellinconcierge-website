@@ -38,6 +38,17 @@ FEES = {
       </table>
       <p>Prefer to keep cleaning and maintenance yourself? Ask about channel management only: we give live support across the listing channels and handle guest inquiries while you keep control of cleaning and maintenance.</p>'''),
    ('How much is the commission on COP 10 million of rental income?', f'''<p><strong>On COP 10,000,000 of short-stay income on the Basic plan, you pay COP 2,023,000: a COP 1,700,000 commission plus COP 323,000 IVA.</strong> Say a short-stay apartment on the Basic plan earns COP 10,000,000 in rental income in a month. The commission is 17% of that, COP 1,700,000. IVA is then added to the commission: at Colombia’s general IVA rate of 19% (<a href="{IVA_SOURCE}" target="_blank" rel="noopener">Estatuto Tributario, art. 468</a>, as of November 2026), that is COP 323,000, for a total of COP 2,023,000. The same month on a long stay would be 12%, COP 1,200,000 plus IVA.</p>
+      <p><strong>With IVA, our fee comes to 14.28% to 23.8% of rental income: 14.28% for long stays and 20.23% for short stays on Basic, 17.85% and 23.8% on Premium.</strong> Here are all four cases on the same COP 10,000,000 of rental income in a month:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Plan and type of stay</th><th>Commission</th><th>IVA (19%)</th><th>Total fee</th><th>Total as a share of income</th></tr></thead>
+        <tbody>
+          <tr><th>Basic, <a href="../long-term-property-management-medellin/">long stays</a> (12%)</th><td>COP 1,200,000</td><td>COP 228,000</td><td>COP 1,428,000</td><td>14.28%</td></tr>
+          <tr><th>Basic, <a href="../airbnb-management-medellin/">short stays</a> (17%)</th><td>COP 1,700,000</td><td>COP 323,000</td><td>COP 2,023,000</td><td>20.23%</td></tr>
+          <tr><th>Premium, long stays (15%)</th><td>COP 1,500,000</td><td>COP 285,000</td><td>COP 1,785,000</td><td>17.85%</td></tr>
+          <tr><th>Premium, short stays (20%)</th><td>COP 2,000,000</td><td>COP 380,000</td><td>COP 2,380,000</td><td>23.8%</td></tr>
+        </tbody>
+      </table></div>
+      <p>The fee is the same share of income whatever the month brings: on COP 5,000,000 it is half these amounts. Premium costs more because we also pay your property taxes, HOA fees, utilities and internet and send a monthly accounting report. <em>¿Prefiere leerlo en español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">Tarifas de administración de propiedades en Medellín</a>.</p>
       <p>This is an illustration of how the percentage works, not an income estimate. For a first idea of what your property could earn, try our <a href="../airbnb-revenue-calculator/">revenue calculator</a>. Tax rules can change: confirm how IVA and income tax apply to you with a qualified accountant.</p>'''),
    ('Is it worth paying a property manager in Medellín?', '''<p><strong>It is usually worth it if you live outside Medellín or have no time for daily guest work; if you live nearby and have that time, managing it yourself or using channel management only can cost less. With Medellín Concierge the fee is 12% to 20% of rental income plus IVA, with no upfront fees, and it covers the work below.</strong></p>
       <table>
@@ -87,6 +98,8 @@ FEES = {
     'Ask whether IVA is included, whether there are setup fees, markups on cleaning or repairs, who pays for supplies and deep cleans, whether RNT, SIRE and TRA are included, how often you are paid and how to end the contract. With us IVA is added, there are no upfront fees, extra costs are agreed with you in advance and registrations are included in both plans.'),
    ('Is IVA included in your percentages?',
     'No. Our percentages do not include IVA (Colombian VAT). IVA is added to our commission.'),
+   ('How much is the management fee including IVA?',
+    'With IVA at 19% (as of December 2026), our fee comes to 14.28% of rental income for long stays and 20.23% for short stays on the Basic plan, and 17.85% and 23.8% on Premium. On COP 10,000,000 of short-stay income on Basic, that is COP 2,023,000 in total.'),
    ('Are there setup fees or hidden fees?',
     'No. There are no upfront fees, and we operate transparently: any additional cost, such as deep cleaning, minor repairs or restocking supplies, is discussed with you in advance.'),
    ('What is the difference between Basic and Premium?',
@@ -140,6 +153,17 @@ FEES = {
       </table>
       <p>¿Prefiere encargarse usted de la limpieza y el mantenimiento? Pregunte por la gestión de canales: damos soporte en vivo en los canales de publicación y atendemos a los huéspedes, mientras usted maneja el aseo y el mantenimiento.</p>'''),
    ('¿Cuánto es la comisión sobre $10 millones de ingresos por renta?', f'''<p><strong>Sobre $10.000.000 de ingresos de renta corta en el plan Básico, usted paga $2.023.000: $1.700.000 de comisión más $323.000 de IVA.</strong> Suponga que un apartamento de renta corta en el plan Básico genera $10.000.000 de ingresos por renta en un mes. La comisión es el 17%: $1.700.000. A esa comisión se le suma el IVA: con la tarifa general del 19% (<a href="{IVA_SOURCE}" target="_blank" rel="noopener">Estatuto Tributario, art. 468</a>, a noviembre de 2026), son $323.000, para un total de $2.023.000. Ese mismo mes en estancia larga sería el 12%: $1.200.000 más IVA.</p>
+      <p><strong>Con IVA, nuestra comisión queda entre el 14,28% y el 23,8% de los ingresos por renta: 14,28% en estancias largas y 20,23% en estancias cortas con el plan Básico, 17,85% y 23,8% con Premium.</strong> Estos son los cuatro casos sobre los mismos $10.000.000 de ingresos por renta en un mes:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Plan y tipo de estancia</th><th>Comisión</th><th>IVA (19%)</th><th>Total a pagar</th><th>Total sobre los ingresos</th></tr></thead>
+        <tbody>
+          <tr><th>Básico, <a href="../administracion-de-rentas-largas-medellin/">estancias largas</a> (12%)</th><td>$1.200.000</td><td>$228.000</td><td>$1.428.000</td><td>14,28%</td></tr>
+          <tr><th>Básico, <a href="../administracion-de-airbnb-medellin/">estancias cortas</a> (17%)</th><td>$1.700.000</td><td>$323.000</td><td>$2.023.000</td><td>20,23%</td></tr>
+          <tr><th>Premium, estancias largas (15%)</th><td>$1.500.000</td><td>$285.000</td><td>$1.785.000</td><td>17,85%</td></tr>
+          <tr><th>Premium, estancias cortas (20%)</th><td>$2.000.000</td><td>$380.000</td><td>$2.380.000</td><td>23,8%</td></tr>
+        </tbody>
+      </table></div>
+      <p>La comisión es la misma proporción de los ingresos, sea cual sea el mes: sobre $5.000.000 es la mitad de estos valores. Premium cuesta más porque además le pagamos el predial, la cuota de administración, los servicios públicos y el internet, y le enviamos un informe contable mensual. <em>Prefer English?</em> <a href="../../property-management-fees-medellin/">Property management fees in Medellín</a>.</p>
       <p>Es un ejemplo de cómo funciona el porcentaje, no una proyección de ingresos. Para una primera idea de lo que podría ganar su inmueble, use nuestra <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a>. Las normas tributarias cambian: confirme con un contador calificado cómo le aplican el IVA y el impuesto de renta.</p>'''),
    ('¿Vale la pena pagar una administradora de propiedades en Medellín?', '''<p><strong>Por lo general sí, si usted vive fuera de Medellín o no tiene tiempo para atender huéspedes todos los días; si vive cerca y tiene ese tiempo, administrar por su cuenta o contratar solo la gestión de canales le puede salir más barato. Con Medellín Concierge la comisión va del 12% al 20% de los ingresos por renta más IVA, sin costos iniciales, y cubre lo siguiente.</strong></p>
       <table>
@@ -189,6 +213,8 @@ FEES = {
     'Pregunte si el IVA está incluido, si hay cobro de vinculación, si hay recargos en aseo o reparaciones, quién paga los insumos y las limpiezas profundas, si el RNT, el SIRE y la TRA están incluidos, cada cuánto le pagan y cómo se termina el contrato. Con nosotros el IVA se suma, no hay costos iniciales, los gastos adicionales se le consultan antes y los registros van incluidos en los dos planes.'),
    ('¿Sus porcentajes incluyen IVA?',
     'No. Nuestros porcentajes no incluyen IVA. El IVA se suma a nuestra comisión.'),
+   ('¿Cuánto queda la comisión de administración con IVA?',
+    'Con el IVA del 19% (a diciembre de 2026), nuestra comisión queda en el 14,28% de los ingresos por renta en estancias largas y el 20,23% en estancias cortas con el plan Básico, y en el 17,85% y el 23,8% con Premium. Sobre $10.000.000 de ingresos de renta corta en el plan Básico, son $2.023.000 en total.'),
    ('¿Hay cobros de vinculación o cargos ocultos?',
     'No. No hay costos iniciales y trabajamos con transparencia: cualquier costo adicional, como una limpieza profunda, reparaciones menores o reposición de insumos, se le consulta con anticipación.'),
    ('¿Qué diferencia hay entre el plan Básico y el Premium?',

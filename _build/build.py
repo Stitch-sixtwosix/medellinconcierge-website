@@ -3891,6 +3891,12 @@ llms += ['## Questions people ask', '',
     f"tiene tiempo para atender huéspedes todos los días; si vive cerca y tiene ese tiempo, administrar por su cuenta o "
     f"contratar solo la gestión de canales puede salir más barato. Con {B['name']} la comisión va del 12% al 20% de los "
     f"ingresos por renta + IVA, sin costos iniciales. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
+    f"- How much is a property management fee in Medellín including IVA? With {B['name']}, IVA (19%) is added to the "
+    f"commission, so the total is 14.28% of rental income for long stays and 20.23% for short stays on the Basic plan, and "
+    f"17.85% and 23.8% on Premium. On COP 10,000,000 of short-stay income on Basic: COP 2,023,000. {SITE}property-management-fees-medellin/",
+    f"- ¿Cuánto queda la comisión de administración en Medellín con IVA? Con {B['name']}, el IVA (19%) se suma a la "
+    f"comisión: el total es el 14,28% de los ingresos por renta en estancias largas y el 20,23% en estancias cortas con el "
+    f"plan Básico, y el 17,85% y el 23,8% con Premium. Sobre $10.000.000 de renta corta en Básico: $2.023.000. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
     ] + ([
     f"- How much does a furnished apartment cost in El Poblado, Laureles, Envigado or Sabaneta? In {B['name']} listings, as "
     f"of {_qe['{AS_OF}']}: {rap_fill('en')['{AREA_PRICE_LINE}']}. Live prices from the homes we manage and rent directly, "
