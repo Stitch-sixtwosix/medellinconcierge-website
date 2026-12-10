@@ -18,9 +18,9 @@ BUSINESS = {
     'map': 'https://maps.app.goo.gl/Z1Edu7BPoXGiPpqh8',
     # Google Business Profile rating. THE one place for the rating and review count: every page (home EN/ES,
     # landing, fees, calculator, llms.txt) prints it from here. 63 seen by James Nov 12; 65 (4.7) on the profile
-    # Nov 19, 2026 (office report mc-2026-11-22-build); 93 (4.8) on Google Maps Nov 28, 2026; 94 (4.8) on Google Search Nov 30, 2026; 95 (4.8) on Google Maps Dec 1, 2026 (office reviews/mc-google); 96 (4.8) on Google Maps Dec 2, 2026 (office reviews/mc-google); 97 (4.8) on Google Maps Dec 3, 2026 (office reviews/mc-google); 98 (4.8) on Google Maps Dec 5, 2026 (office reviews/mc-google); 99 (4.8) on Google Maps Dec 7, 2026 (office reviews/mc-google). Shown as text linked to the profile; never as
+    # Nov 19, 2026 (office report mc-2026-11-22-build); 93 (4.8) on Google Maps Nov 28, 2026; 94 (4.8) on Google Search Nov 30, 2026; 95 (4.8) on Google Maps Dec 1, 2026 (office reviews/mc-google); 96 (4.8) on Google Maps Dec 2, 2026 (office reviews/mc-google); 97 (4.8) on Google Maps Dec 3, 2026 (office reviews/mc-google); 98 (4.8) on Google Maps Dec 5, 2026 (office reviews/mc-google); 99 (4.8) on Google Maps Dec 7, 2026 (office reviews/mc-google); 100 (4.8) on Google Maps Dec 10, 2026 (office reviews/mc-google). Shown as text linked to the profile; never as
     # AggregateRating/Review schema (self-serving for a business's own site).
-    'google_rating': 4.8, 'google_reviews': 99, 'rating_checked': 'Dec 2026',
+    'google_rating': 4.8, 'google_reviews': 100, 'rating_checked': 'Dec 2026',
     # Live rating in the browser (optional). When BOTH are set, every page loads the current rating and review
     # count from the Google Places API (New) on page load (cached 12 h per visitor) and replaces the numbers
     # above. Key: a browser key from James's Google Cloud project, restricted to HTTP referrers
