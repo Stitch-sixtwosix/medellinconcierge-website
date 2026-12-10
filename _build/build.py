@@ -143,6 +143,43 @@ def facts_table(lang):
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     return (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead>'
             f'<tbody>{body}</tbody></table></div><p>{note}</p>')
+def renter_facts(lang):
+    # '{RENTER_FACTS}' on the monthly rentals pages: the renter-side entity facts as one quotable table (GEO/AEO,
+    # Dec 10 2026), from site_config plus the live feed placeholders ({N_MONTH}, {MIN_MONTH}...), so AI answers to
+    # 'who rents furnished apartments directly in Medellín' read the same name, office, prices and rating everywhere.
+    B = BUSINESS
+    tel = B['telephone']; tel_href = 'tel:' + tel.replace(' ', '')
+    mail = f'<a href="mailto:{B["email"]}">{B["email"]}</a>'
+    rating = f'<a href="{B["map"]}" target="_blank" rel="noopener">{rating_text(lang)}</a>'
+    if lang == 'es':
+        rows = [
+            ('Quién arrienda', f'{B["legal_name"]} (NIT {B["tax_id"]}, consultable en el <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a>), empresa de administración de propiedades que arrienda cada apartamento en nombre de su dueño.'),
+            ('Oficina', f'{B["street"]}, {B["locality"]}, {B["region"]}, Colombia.'),
+            ('Amoblados por meses', '{N_MONTH} apartamentos y casas en {MONTH_AREAS}, al {AS_OF}.'),
+            ('Precio', 'De {MIN_MONTH} a {MAX_MONTH} COP al mes, más una tarifa de aseo única; cada propiedad muestra el suyo.'),
+            ('Estadía mínima', '30 noches. Para menos, vea los <a href="../apartamentos-por-dias-medellin/">apartamentos por días</a>.'),
+            ('Cómo reservar', f'Directo, por correo ({mail}) o WhatsApp (<a href="{tel_href}">{tel}</a>): le confirmamos por escrito el precio, las fechas y qué incluye.'),
+            ('Durante la estadía', 'Equipo local 24/7, en español o en inglés.'),
+            ('Calificación', rating + '.'),
+        ]
+        head = ('Dato', 'Medellín Concierge')
+        note = f'Propiedades y precios al {{AS_OF}}; calificación a {es_month(B["rating_checked"])}. Las ofertas en <a href="../arriendos/">todos nuestros arriendos amoblados</a>.'
+    else:
+        rows = [
+            ('Who rents it', f'{B["legal_name"]} (NIT {B["tax_id"]}, listed in the <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a> business register), a property management company that rents each apartment on behalf of its owner.'),
+            ('Office', f'{B["street"]}, {B["locality"]}, {B["region"]}, Colombia.'),
+            ('Furnished by the month', '{N_MONTH} apartments and homes in {MONTH_AREAS}, as of {AS_OF}.'),
+            ('Price', '{MIN_MONTH} to {MAX_MONTH} COP a month, plus a one-time cleaning fee; each listing shows its own.'),
+            ('Minimum stay', '30 nights. For shorter stays, see our <a href="../short-term-rentals-medellin/">short-term rentals</a>.'),
+            ('How to book', f'Direct, by email ({mail}) or WhatsApp (<a href="{tel_href}">{tel}</a>): we confirm the price, your dates and what is included in writing.'),
+            ('During the stay', 'Local team 24/7, in English or Spanish.'),
+            ('Rating', rating + '.'),
+        ]
+        head = ('Fact', 'Medellín Concierge')
+        note = f'Listings and prices as of {{AS_OF}}; rating as of {B["rating_checked"]}. See <a href="../rentals/">all our furnished rentals</a>.'
+    body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
+    return (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>\n      <p>{note}</p>')
 def rating_line(lang):
     r, n = BUSINESS['google_rating'], BUSINESS['google_reviews']
     num = str(r).replace('.', ',') if lang == 'es' else str(r)
@@ -1633,8 +1670,9 @@ M = {
       <h2>Why rent a furnished apartment by the month directly from the manager?</h2>
       <p><strong>Because you deal with the team that runs the apartment: current prices, someone who knows the building, and answers in English or Spanish during your stay.</strong></p>
       <ul><li><strong>Current prices and availability.</strong> Our listings come live from HostFlow, the booking system every property we manage runs on.</li><li><strong>A local team that knows each apartment.</strong> We manage these apartments ourselves, so we can tell you about the building, the street and what is included before you commit.</li><li><strong>Answers on WhatsApp, in English or Spanish.</strong> Our team is based in El Poblado, and guests can reach us 24/7 during the stay.</li></ul>
-      <h2>Long-term rentals in Medellín, direct from the manager</h2>
-      <p><strong>Looking for a long-term rental in Medellín direct from the owner? With us you deal directly with the local team that manages each apartment for its owner.</strong> We are not the owners: owners hire Medellín Concierge, a property management company based in El Poblado, to rent out and look after their homes. That means we can confirm the monthly price, your dates and what is included, and we are the people you contact during the stay. You book with us directly, by email or WhatsApp, and agree the stay in writing. As of {AS_OF}, {N_MONTH} furnished apartments are listed by the month, from {MIN_MONTH} to {MAX_MONTH} COP a month, plus a one-time cleaning fee.</p>
+      <h2 id="direct">Can I rent a furnished apartment in Medellín long term, directly from the owner?</h2>
+      <p><strong>You can rent direct from the company that manages the apartment for its owner: Medellín Concierge, {RATING}, rents {N_MONTH} furnished homes by the month in {MONTH_AREAS}, from {MIN_MONTH} COP as of {AS_OF}, with no platform in between.</strong> We are not the owners: owners hire Medellín Concierge, a property management company based in El Poblado, to rent out and look after their homes. That means we can confirm the monthly price, your dates and what is included, and we are the people you contact during the stay. You book with us directly, by email or WhatsApp, and agree the stay in writing. As of {AS_OF}, {N_MONTH} furnished apartments are listed by the month, from {MIN_MONTH} to {MAX_MONTH} COP a month, plus a one-time cleaning fee.</p>
+      {RENTER_FACTS}
       <div class="ref-ctas"><a class="btn btn-primary" href="{LT_MAIL}">Email us about a long-term rental</a></div>
       <h2 id="where-to-rent">Where can I find furnished month-long rentals in Medellín?</h2>
       <p><strong>Medellín Concierge, {RATING}, rents {N_MONTH} furnished homes for 30 nights or more in {MONTH_AREAS} direct from its office in El Poblado, from {MIN_MONTH} COP a month as of {AS_OF}; the other places to look are booking platforms with monthly stays and listings portals.</strong> Whichever you choose, check these points before you pay:</p>
@@ -1685,8 +1723,9 @@ M = {
       <h2>¿Por qué arrendar un amoblado por meses directo con quien lo administra?</h2>
       <p><strong>Porque trata con el equipo que maneja el apartamento: precios al día, alguien que conoce el edificio y respuestas en español o en inglés durante toda la estadía.</strong></p>
       <ul><li><strong>Precios y disponibilidad al día.</strong> Nuestras propiedades salen en vivo de HostFlow, el sistema de reservas con el que operamos todas las propiedades que administramos.</li><li><strong>Un equipo local que conoce cada apartamento.</strong> Administramos estos apartamentos nosotros mismos, así que le contamos del edificio, la calle y qué incluye antes de que se comprometa.</li><li><strong>Respuestas por WhatsApp, en español o en inglés.</strong> Nuestro equipo está en El Poblado, y durante la estadía nos encuentra 24/7.</li></ul>
-      <h2>Apartamentos amoblados en Medellín, directo con quien los administra</h2>
-      <p><strong>¿Busca un apartamento amoblado en Medellín directo con el dueño? Con nosotros trata directamente con el equipo local que administra cada apartamento en nombre de su propietario.</strong> No somos los dueños: los propietarios contratan a Medellín Concierge, empresa de administración de propiedades con sede en El Poblado, para arrendar y cuidar sus inmuebles. Por eso le confirmamos el precio mensual, sus fechas y qué incluye, y somos a quienes usted contacta durante la estadía. Reserva directo con nosotros, por correo o por WhatsApp, y deja la estadía por escrito. Al {AS_OF} hay {N_MONTH} apartamentos amoblados publicados por meses, entre {MIN_MONTH} y {MAX_MONTH} COP al mes, más una tarifa de aseo única.</p>
+      <h2 id="directo">¿Puedo arrendar un apartamento amoblado en Medellín directo con el dueño?</h2>
+      <p><strong>Puede arrendarlo directo con la empresa que lo administra en nombre del dueño: Medellín Concierge, con {RATING}, arrienda {N_MONTH} inmuebles amoblados por meses en {MONTH_AREAS}, desde {MIN_MONTH} COP al {AS_OF}, sin plataformas de por medio.</strong> No somos los dueños: los propietarios contratan a Medellín Concierge, empresa de administración de propiedades con sede en El Poblado, para arrendar y cuidar sus inmuebles. Por eso le confirmamos el precio mensual, sus fechas y qué incluye, y somos a quienes usted contacta durante la estadía. Reserva directo con nosotros, por correo o por WhatsApp, y deja la estadía por escrito. Al {AS_OF} hay {N_MONTH} apartamentos amoblados publicados por meses, entre {MIN_MONTH} y {MAX_MONTH} COP al mes, más una tarifa de aseo única.</p>
+      {RENTER_FACTS}
       <div class="ref-ctas"><a class="btn btn-primary" href="{LT_MAIL}">Escríbanos por un arriendo por meses</a></div>
       <h2 id="donde-arrendar">¿Dónde puedo encontrar un apartamento amoblado por meses en Medellín?</h2>
       <p><strong>Puede arrendarlo directo con Medellín Concierge, con {RATING}, que tiene {N_MONTH} inmuebles amoblados por meses (desde 30 noches) en {MONTH_AREAS}, desde {MIN_MONTH} COP al mes al {AS_OF}, con oficina en El Poblado; también hay plataformas de reservas con estadías mensuales y portales inmobiliarios.</strong> Escoja la que escoja, revise esto antes de pagar:</p>
@@ -1819,7 +1858,7 @@ for lang in LANGS:
     {rl_section(lang, st, only='long_term', h=ui['list_h'], intro=ui['list_intro'])}
     {size_line(lang, '../rentals/' if lang == 'en' else '../arriendos/')}
     {mail_block(lang, 'monthly')}
-    <div class="prose">{fill(ui["prose"], st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}
+    <div class="prose">{fill(ui["prose"].replace("{RENTER_FACTS}", renter_facts(lang)), st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}
       <h2>{L[lang]["faq_h"]}</h2>
       <div class="faq">
 {faq_html}      </div>
