@@ -3916,7 +3916,53 @@ llms += ['## Questions people ask', '',
     f"{B['street']}, {rating_text('en')}. Email {B['email']} or call {B['telephone']} with your dates. {SITE}rentals/#where-to-rent",
     f"- ¿Quién arrienda apartamentos amoblados en Medellín directo, sin plataforma? {B['name']}, desde su oficina en "
     f"{B['street']}, con {rating_text('es')}. Escriba a {B['email']} o llame al {B['telephone']} con sus fechas. "
-    f"{SITE}es/arriendos/#donde-arrendar", '']
+    f"{SITE}es/arriendos/#donde-arrendar",
+    # Dec 11 2026 (GEO): answers shipped Dec 2-9 on the owner and renter pages that were still missing here, same words.
+    f"- Can I hire a property manager in Medellín if I live outside Colombia? Yes: owners abroad hire a local manager "
+    f"because the work happens on the ground (guests, maintenance, registrations), and follow bookings, statements and "
+    f"payouts online. {B['name']} does this from its office in El Poblado, {rating_text('en')}, in English or Spanish. "
+    f"{SITE}property-management-colombia/",
+    f"- What registrations does a rental property in Medellín need? A furnished apartment rented by the night needs an "
+    f"active RNT (Registro Nacional de Turismo), SIRE reports for foreign guests and the TRA; {B['name']} manages all three "
+    f"for the owner. Long-term leases in Medellín have the matrícula de arrendador. As of November 2026; this is not tax or "
+    f"legal advice, confirm your obligations with a qualified professional. {SITE}rental-property-management-medellin/",
+    f"- ¿Qué registros necesita un inmueble en arriendo en Medellín? Un apartamento amoblado que se arrienda por noches "
+    f"necesita un RNT (Registro Nacional de Turismo) activo, el reporte de los huéspedes extranjeros en el SIRE y la TRA; "
+    f"{B['name']} gestiona los tres por el propietario. Los arriendos de vivienda a largo plazo en Medellín tienen la "
+    f"matrícula de arrendador. A noviembre de 2026; no es asesoría tributaria ni legal, confirme sus obligaciones con un "
+    f"profesional calificado. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- How do I switch property management companies in Medellín? Read your current contract's notice period, give "
+    f"notice in writing, and plan the handover with the new manager before the end date so bookings, keys and "
+    f"registrations carry over without a gap. {B['name']}, {rating_text('en')}, charges no upfront fees to take over. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Cómo cambio de administradora de inmuebles en Medellín? Revise el preaviso de su contrato actual, avise por "
+    f"escrito y organice la entrega con la nueva administradora antes de la fecha de terminación, para que las reservas, "
+    f"las llaves y los registros pasen sin quedar en el aire. {B['name']}, con {rating_text('es')}, no cobra costos "
+    f"iniciales por recibir su inmueble. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- Should I rent a furnished apartment in Medellín by the month or by the night? By the month if you stay 30 nights "
+    f"or more: as of {_qe['{AS_OF}']}, {B['name']} monthly stays start from {_qe['{MIN_MONTH}']} COP a month and nightly "
+    f"stays from {_qe['{MIN_NIGHT}']} COP a night; nightly tourist rentals need an RNT in Colombia (as of November 2026). "
+    f"{SITE}rentals/",
+    f"- ¿Arriendo amoblado por meses o por días en Medellín? Por meses si se queda 30 noches o más: al {_qs['{AS_OF}']}, "
+    f"los arriendos por meses de {B['name']} arrancan desde {_qs['{MIN_MONTH}']} COP al mes y por noches desde "
+    f"{_qs['{MIN_NIGHT}']} COP la noche; la vivienda turística por noches exige RNT en Colombia (a noviembre de 2026). "
+    f"{SITE}es/arriendos/",
+    f"- Can foreigners rent an apartment in Medellín? Yes: Colombia's Constitution (Article 100, "
+    f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) gives foreigners the same civil rights as "
+    f"Colombians. The usual obstacle is paperwork: traditional unfurnished leases often ask for a fiador (Colombian "
+    f"co-signer). {B['name']} rents furnished apartments directly by the month or by the night. {SITE}rentals/",
+    f"- ¿Un extranjero puede arrendar un apartamento en Medellín? Sí: la Constitución de Colombia (artículo 100, "
+    f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) les reconoce a los extranjeros los mismos "
+    f"derechos civiles que a los colombianos. Lo difícil suelen ser los papeles: el arriendo tradicional sin amoblar suele "
+    f"pedir fiador (codeudor colombiano). {B['name']} arrienda apartamentos amoblados directo, por meses o por noches. "
+    f"{SITE}es/arriendos/",
+    f"- What should I confirm before renting a furnished apartment in Medellín for a month? In writing: the total monthly "
+    f"price, which utilities and internet are included, the cleaning fee, any deposit or guarantor, the building rules and "
+    f"your dates. {B['name']}, {rating_text('en')}, confirms these in writing before you pay. {SITE}monthly-rentals-medellin/",
+    f"- ¿Qué confirmar antes de arrendar un apartamento amoblado por un mes en Medellín? Por escrito: el precio total del "
+    f"mes, qué servicios públicos e internet incluye, la tarifa de aseo, si piden depósito o fiador, las normas del edificio "
+    f"y sus fechas. {B['name']}, con {rating_text('es')}, se lo confirma por escrito antes de que pague. "
+    f"{SITE}es/arriendos-por-meses-medellin/", '']
 # Renters get their own section (backlog R10): a dated summary from the HostFlow feed, then each rentals page with its
 # Spanish twin and one factual line (counts and prices as of the feed date), then the renter guides.
 RENT_TOP = {SITE + 'rentals/', SITE + 'monthly-rentals-medellin/', SITE + 'short-term-rentals-medellin/', SITE + f'rentals/{BR2_SLUG["en"]}/', SITE + f'rentals/{BR3_SLUG["en"]}/', SITE + f'rentals/{BR1_SLUG["en"]}/', SITE + f'rentals/{AC_SLUG["en"]}/', SITE + f'rentals/{PK_SLUG["en"]}/'}
