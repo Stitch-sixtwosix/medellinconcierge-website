@@ -742,6 +742,40 @@ def area_rent(lang, area):
     h = u['h'].format(a=area)
     return h, f'<p><strong>{lead}</strong></p>' + u['body'].format(a=area, slug=slug, RATING='{RATING}'), h, u['faq_a'].format(lead=lead, a=area, slug=slug)
 
+# Cross-cluster GEO/AEO (Dec 11 2026): owners ask AI 'how much does a furnished apartment rent for in Medellín?' before
+# hiring a manager. '{RBA_LINE}' / '{RBA_TABLE}' in landing copy = our own asking prices by area from the live HostFlow
+# feed (dated, linked to the furnished-rental area pages), never a market average or an income promise. A block or FAQ
+# that uses them is dropped when fewer than 2 areas have a price.
+RBA_AREAS = [('El Poblado', 'el-poblado'), ('Laureles', 'laureles'), ('Envigado', 'envigado'), ('Sabaneta', 'sabaneta')]
+RBA_UI = {
+ 'en': dict(rent='../rentals/', area='Area', n='Homes listed', month='By the month from', night='By the night from',
+            m='{v} COP a month', ni='{v} COP a night', join=' or ', item='{a} from {x}', sep='; ',
+            line='as of {d}: {items}'),
+ 'es': dict(rent='../arriendos/', area='Zona', n='Inmuebles', month='Por meses desde', night='Por noches desde',
+            m='{v} COP al mes', ni='{v} COP la noche', join=' o ', item='{a}, desde {x}', sep='; ',
+            line='al {d}: {items}'),
+}
+def rba_rows():
+    fix = {'Ciudad Del Rio': 'Ciudad del Río', 'Medellin': 'Medellín'}
+    rows = []
+    for area, slug in RBA_AREAS:
+        P = [p for p in LISTINGS['properties'] if fix.get(p['area'], p['area']) == area]
+        m = [p['price']['amount'] for p in P if p['stay_type'] == 'long_term' and (p.get('price') or {}).get('per') == 'month' and p['price'].get('amount')]
+        n = [p['price']['amount'] for p in P if p['stay_type'] == 'short_term' and (p.get('price') or {}).get('per') == 'night' and p['price'].get('amount')]
+        if m or n: rows.append((area, slug, len(P), min(m) if m else None, min(n) if n else None))
+    return rows
+def rba_fill(lang):
+    rows = rba_rows()
+    if len(rows) < 2: return None
+    u = RBA_UI[lang]; c = lambda v: '$' + f'{v:,}'.replace(',', '.')
+    items = u['sep'].join(u['item'].format(a=a, x=u['join'].join(([u['m'].format(v=c(m))] if m else []) + ([u['ni'].format(v=c(n))] if n else [])))
+                          for a, _, _, m, n in rows)
+    body = ''.join(f'<tr><th><a href="{u["rent"]}{slug}/">{a}</a></th><td>{k}</td><td>{u["m"].format(v=c(m)) if m else "—"}</td>'
+                   f'<td>{u["ni"].format(v=c(n)) if n else "—"}</td></tr>' for a, slug, k, m, n in rows)
+    table = (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{u["area"]}</th><th>{u["n"]}</th><th>{u["month"]}</th>'
+             f'<th>{u["night"]}</th></tr></thead><tbody>{body}</tbody></table></div>')
+    return {'{RBA_LINE}': u['line'].format(d=human_date(LISTINGS['as_of'] or TODAY, lang), items=items), '{RBA_TABLE}': table}
+
 for pg in PAGES + ES_ONLY:
     if not COMPLETE.get(pg['key'], True):
         # Unfinished: never show placeholder copy to visitors. Send them to the matching home-page section.
@@ -765,7 +799,14 @@ for pg in PAGES + ES_ONLY:
     es_only = 'en' not in pg
     for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
-        rt = lambda t: t.replace('{RATING}', rating_link(lang)).replace('{FACTS}', facts_table(lang)) if t else t
+        rba = rba_fill(lang) or {}
+        def rt(t):
+            if not t: return t
+            t = t.replace('{RATING}', rating_link(lang)).replace('{FACTS}', facts_table(lang))
+            for k, v in rba.items(): t = t.replace(k, v)
+            return t
+        if not rba:   # no feed prices: drop the by-area rent block and FAQ rather than show empty placeholders
+            c = dict(c, blocks=[b for b in c['blocks'] if '{RBA_' not in (b[1] or '')], faq=[f for f in (c.get('faq') or []) if '{RBA_' not in f[1]])
         ar = area_rent(lang, pg['area']) if pg['key'] in AREAS else None
         if ar:   # after the 'by the month' block (3rd) and the cost FAQ (2nd)
             c = dict(c, blocks=c['blocks'][:3] + [(ar[0], ar[1])] + c['blocks'][3:], faq=(c.get('faq') or [])[:2] + [(ar[2], ar[3])] + (c.get('faq') or [])[2:])
