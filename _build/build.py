@@ -1316,7 +1316,7 @@ AC = {
  'en': dict(title='Medellín Apartments with Air Conditioning | Furnished', crumb='Apartments with air conditioning',
             desc='Furnished apartments with air conditioning in Medellín, by the month or by the night. See which ones have AC, with live prices; email us direct.',
             h1='Furnished apartments with air conditioning in Medellín',
-            lead='<strong>Not every furnished apartment in Medellín has air conditioning, so check before you book. As of {AS_OF}, {N} of the {TOTAL} furnished homes Medellín Concierge lists have it: {PARTS}.</strong> Each one is marked “Air conditioning” in the lists below. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and we confirm which rooms have a unit, and the total price, before you pay anything.',
+            lead='<strong>Not every furnished apartment in Medellín has air conditioning, so check before you book. As of {AS_OF}, {N} of the {TOTAL} furnished homes listed by Medellín Concierge have it: {PARTS}.</strong> Each one is marked “Air conditioning” in the lists below. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and we confirm which rooms have a unit, and the total price, before you pay anything.',
             btn='Email us your dates', cta_all='All furnished rentals',
             p_month='{m} by the month, {RANGE} a month', p_month_req=', plus {r} more by the month with price on request', p_night='{m} by the night, from {LOW} COP a night',
             month_h='Apartments with air conditioning by the month (30 nights or more)',
@@ -1356,7 +1356,7 @@ AC = {
  'es': dict(title='Apartamentos con aire acondicionado en Medellín', crumb='Apartamentos con aire acondicionado',
             desc='Apartamentos amoblados con aire acondicionado en Medellín, por meses o por noches. Vea cuáles lo tienen, con precios al día en pesos; escríbanos directo.',
             h1='Apartamentos amoblados con aire acondicionado en Medellín',
-            lead='<strong>No todos los apartamentos amoblados en Medellín tienen aire acondicionado, así que confírmelo antes de reservar. Al {AS_OF}, {N} de los {TOTAL} inmuebles amoblados que Medellín Concierge tiene publicados lo tienen: {PARTS}.</strong> Cada uno aparece marcado con «Aire acondicionado» en las listas. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y le confirmamos en qué habitaciones hay equipo, y el valor total, antes de que pague.',
+            lead='<strong>No todos los apartamentos amoblados en Medellín tienen aire acondicionado, así que confírmelo antes de reservar. Al {AS_OF}, {N} de los {TOTAL} inmuebles amoblados publicados por Medellín Concierge lo tienen: {PARTS}.</strong> Cada uno aparece marcado con «Aire acondicionado» en las listas. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y le confirmamos en qué habitaciones hay equipo, y el valor total, antes de que pague.',
             btn='Envíenos sus fechas', cta_all='Todos los arriendos amoblados',
             p_month='{m} por meses, {RANGE} al mes', p_month_req=', más {r} por meses con precio a consultar', p_night='{m} por noches, desde {LOW} COP la noche',
             month_h='Apartamentos con aire acondicionado por meses (30 noches o más)',
@@ -1398,7 +1398,7 @@ PK = {
  'en': dict(title='Medellín Apartments with Parking | Furnished Rentals', crumb='Apartments with parking',
             desc='Furnished apartments with parking in Medellín, by the month or by the night. See which ones have a parking space, with live prices; email us direct.',
             h1='Furnished apartments with parking in Medellín',
-            lead='<strong>Bringing or renting a car? As of {AS_OF}, {N} of the {TOTAL} furnished homes Medellín Concierge lists have parking: {PARTS}.</strong> Each one is marked “Parking” in the lists below. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and your vehicle, and we confirm the parking space and the total price before you book.',
+            lead='<strong>Bringing or renting a car? As of {AS_OF}, {N} of the {TOTAL} furnished homes listed by Medellín Concierge have parking: {PARTS}.</strong> Each one is marked “Parking” in the lists below. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and your vehicle, and we confirm the parking space and the total price before you book.',
             btn='Email us your dates', cta_all='All furnished rentals',
             p_month='{m} by the month, {RANGE} a month', p_month_req=', plus {r} more by the month with price on request', p_night='{m} by the night, from {LOW} COP a night',
             month_h='Apartments with parking by the month (30 nights or more)',
@@ -1438,7 +1438,7 @@ PK = {
  'es': dict(title='Apartamentos amoblados con parqueadero en Medellín', crumb='Apartamentos con parqueadero',
             desc='Apartamentos amoblados con parqueadero en Medellín, por meses o por noches. Vea cuáles tienen parqueadero, con precios al día en pesos; escríbanos.',
             h1='Apartamentos amoblados con parqueadero en Medellín',
-            lead='<strong>¿Viene en carro o va a alquilar uno? Al {AS_OF}, {N} de los {TOTAL} inmuebles amoblados que Medellín Concierge tiene publicados tienen parqueadero: {PARTS}.</strong> Cada uno aparece marcado con «Parqueadero» en las listas. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y su vehículo, y le confirmamos el parqueadero y el valor total antes de reservar.',
+            lead='<strong>¿Viene en carro o va a alquilar uno? Al {AS_OF}, {N} de los {TOTAL} inmuebles amoblados publicados por Medellín Concierge tienen parqueadero: {PARTS}.</strong> Cada uno aparece marcado con «Parqueadero» en las listas. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y su vehículo, y le confirmamos el parqueadero y el valor total antes de reservar.',
             btn='Envíenos sus fechas', cta_all='Todos los arriendos amoblados',
             p_month='{m} por meses, {RANGE} al mes', p_month_req=', más {r} por meses con precio a consultar', p_night='{m} por noches, desde {LOW} COP la noche',
             month_h='Apartamentos con parqueadero por meses (30 noches o más)',
@@ -1896,7 +1896,7 @@ RA = {
              desc='Furnished apartments for rent in El Poblado, Medellín: {N} listed by the month or by the night, with live prices. Book direct by email or WhatsApp.',
              h1='Furnished apartments for rent in El Poblado',
              crumb='El Poblado',
-             lead='<strong>Looking for a furnished apartment for rent in El Poblado, Medellín? As of {AS_OF} we have {N} furnished apartments in El Poblado listed: {N_MONTH} by the month (30 nights or more), from {MIN_MONTH} COP a month, and {N_SHORT} by the night, from {MIN_NIGHT} COP a night.</strong> They are managed by Medellín Concierge, {RATING}, from our office in El Poblado, so you book directly with the local team that looks after them. Ask about any of them on WhatsApp or by email, in English or Spanish.',
+             lead='<strong>Looking for a furnished apartment for rent in El Poblado, Medellín? As of {AS_OF}, Medellín Concierge, {RATING}, has {N} furnished apartments in El Poblado listed: {N_MONTH} by the month (30 nights or more), from {MIN_MONTH} COP a month, and {N_SHORT} by the night, from {MIN_NIGHT} COP a night.</strong> We manage them from our office in El Poblado, so you book directly with the local team that looks after them. Ask about any of them on WhatsApp or by email, in English or Spanish.',
              wa_text='Hi! I’m looking for a furnished apartment in El Poblado.',
              mail_subj='Furnished rental inquiry – El Poblado',
              lt_h='Long-term rentals in El Poblado, Medellín (30+ nights)',
@@ -1943,7 +1943,7 @@ RA = {
              desc='Apartamentos amoblados en arriendo en El Poblado, Medellín: {N} por meses o por noches, con precios en vivo. Reserve directo por correo o WhatsApp.',
              h1='Apartamentos amoblados en arriendo en El Poblado',
              crumb='El Poblado',
-             lead='<strong>¿Busca un apartamento amoblado en arriendo en El Poblado, Medellín? Al {AS_OF} tenemos {N} apartamentos amoblados disponibles en El Poblado: {N_MONTH} por meses (desde 30 noches), desde {MIN_MONTH} COP al mes, y {N_SHORT} por noches, desde {MIN_NIGHT} COP la noche.</strong> Los administra Medellín Concierge, con {RATING}, desde nuestra oficina en El Poblado, así que usted reserva directo con el equipo local que los cuida. Pregúntenos por cualquiera por WhatsApp o por correo, en español o en inglés.',
+             lead='<strong>¿Busca un apartamento amoblado en arriendo en El Poblado, Medellín? Al {AS_OF}, Medellín Concierge, con {RATING}, tiene {N} apartamentos amoblados disponibles en El Poblado: {N_MONTH} por meses (desde 30 noches), desde {MIN_MONTH} COP al mes, y {N_SHORT} por noches, desde {MIN_NIGHT} COP la noche.</strong> Los administramos desde nuestra oficina en El Poblado, así que usted reserva directo con el equipo local que los cuida. Pregúntenos por cualquiera por WhatsApp o por correo, en español o en inglés.',
              wa_text='¡Hola! Estoy buscando un apartamento amoblado en El Poblado.',
              mail_subj='Consulta arriendo amoblado – El Poblado',
              lt_h='Arriendo de apartamento amoblado en El Poblado, Medellín, por meses',
@@ -1993,7 +1993,7 @@ RA = {
              desc='Furnished apartments for rent in Envigado, next to Medellín: {N} listed by the month or by the night, with live prices. Book direct by email or WhatsApp.',
              h1='Furnished apartments for rent in Envigado',
              crumb='Envigado',
-             lead='<strong>Looking for a furnished apartment for rent in Envigado, just south of Medellín? As of {AS_OF} we have {N} furnished properties in Envigado listed: {N_MONTH} by the month (30 nights or more), from {MIN_MONTH} COP a month, and {N_SHORT} by the night, from {MIN_NIGHT} COP a night.</strong> They are managed by Medellín Concierge, {RATING}, from our office in El Poblado, a short drive away, so you book directly with the local team that looks after them. Ask about any of them by email or on WhatsApp, in English or Spanish.',
+             lead='<strong>Looking for a furnished apartment for rent in Envigado, just south of Medellín? As of {AS_OF}, Medellín Concierge, {RATING}, has {N} furnished properties in Envigado listed: {N_MONTH} by the month (30 nights or more), from {MIN_MONTH} COP a month, and {N_SHORT} by the night, from {MIN_NIGHT} COP a night.</strong> We manage them from our office in El Poblado, a short drive away, so you book directly with the local team that looks after them. Ask about any of them by email or on WhatsApp, in English or Spanish.',
              wa_text='Hi! I’m looking for a furnished apartment in Envigado.',
              mail_subj='Furnished rental inquiry – Envigado',
              lt_h='Long-term rentals in Envigado (30+ nights)',
@@ -2040,7 +2040,7 @@ RA = {
              desc='Apartamentos amoblados en arriendo en Envigado, al lado de Medellín: {N} por meses o por noches, con precios en vivo. Reserve directo por correo o WhatsApp.',
              h1='Apartamentos amoblados en arriendo en Envigado',
              crumb='Envigado',
-             lead='<strong>¿Busca un apartamento amoblado en arriendo en Envigado, al sur de Medellín? Al {AS_OF} tenemos {N} propiedades amobladas disponibles en Envigado: {N_MONTH} por meses (desde 30 noches), desde {MIN_MONTH} COP al mes, y {N_SHORT} por noches, desde {MIN_NIGHT} COP la noche.</strong> Las administra Medellín Concierge, con {RATING}, desde nuestra oficina en El Poblado, a pocos minutos, así que usted reserva directo con el equipo local que las cuida. Pregúntenos por cualquiera por correo o por WhatsApp, en español o en inglés.',
+             lead='<strong>¿Busca un apartamento amoblado en arriendo en Envigado, al sur de Medellín? Al {AS_OF}, Medellín Concierge, con {RATING}, tiene {N} propiedades amobladas disponibles en Envigado: {N_MONTH} por meses (desde 30 noches), desde {MIN_MONTH} COP al mes, y {N_SHORT} por noches, desde {MIN_NIGHT} COP la noche.</strong> Las administramos desde nuestra oficina en El Poblado, a pocos minutos, así que usted reserva directo con el equipo local que las cuida. Pregúntenos por cualquiera por correo o por WhatsApp, en español o en inglés.',
              wa_text='¡Hola! Estoy buscando un apartamento amoblado en Envigado.',
              mail_subj='Consulta arriendo amoblado – Envigado',
              lt_h='Arriendo de apartamento amoblado en Envigado por meses',
@@ -2091,7 +2091,7 @@ RA = {
              desc='Furnished apartments for rent in Laureles, Medellín: {N} listed by the month, with live prices in pesos. Ask by email or WhatsApp and book direct.',
              h1='Furnished apartments for rent in Laureles',
              crumb='Laureles',
-             lead='<strong>Looking for a furnished apartment for rent in Laureles, Medellín? As of {AS_OF} we have {N} furnished apartments in Laureles listed by the month (30 nights or more), from {MIN_MONTH} to {MAX_MONTH} COP a month.</strong> They are managed by Medellín Concierge, {RATING}, from our office in El Poblado, so you deal directly with the local team that looks after them. Email us your dates, number of guests and budget, or ask on WhatsApp, in English or Spanish, and we confirm availability and the total price in writing.',
+             lead='<strong>Looking for a furnished apartment for rent in Laureles, Medellín? As of {AS_OF}, Medellín Concierge, {RATING}, has {N} furnished apartments in Laureles listed by the month (30 nights or more), from {MIN_MONTH} to {MAX_MONTH} COP a month.</strong> We manage them from our office in El Poblado, so you deal directly with the local team that looks after them. Email us your dates, number of guests and budget, or ask on WhatsApp, in English or Spanish, and we confirm availability and the total price in writing.',
              wa_text='Hi! I’m looking for a furnished apartment in Laureles.',
              mail_subj='Furnished rental inquiry – Laureles',
              lt_h='Long-term rentals in Laureles, Medellín (30+ nights)',
@@ -2136,7 +2136,7 @@ RA = {
              desc='Apartamentos amoblados en arriendo en Laureles, Medellín: {N} por meses, con precios en vivo en pesos. Escríbanos por correo o WhatsApp y reserve directo.',
              h1='Apartamentos amoblados en arriendo en Laureles',
              crumb='Laureles',
-             lead='<strong>¿Busca un apartamento amoblado en arriendo en Laureles, Medellín? Al {AS_OF} tenemos {N} apartamentos amoblados en Laureles por meses (desde 30 noches), entre {MIN_MONTH} y {MAX_MONTH} COP al mes.</strong> Los administra Medellín Concierge, con {RATING}, desde nuestra oficina en El Poblado, así que usted trata directo con el equipo local que los cuida. Escríbanos por correo con sus fechas, cuántas personas son y su presupuesto, o pregúntenos por WhatsApp, en español o en inglés, y le confirmamos por escrito la disponibilidad y el precio total.',
+             lead='<strong>¿Busca un apartamento amoblado en arriendo en Laureles, Medellín? Al {AS_OF}, Medellín Concierge, con {RATING}, tiene {N} apartamentos amoblados en Laureles por meses (desde 30 noches), entre {MIN_MONTH} y {MAX_MONTH} COP al mes.</strong> Los administramos desde nuestra oficina en El Poblado, así que usted trata directo con el equipo local que los cuida. Escríbanos por correo con sus fechas, cuántas personas son y su presupuesto, o pregúntenos por WhatsApp, en español o en inglés, y le confirmamos por escrito la disponibilidad y el precio total.',
              wa_text='¡Hola! Estoy buscando un apartamento amoblado en Laureles.',
              mail_subj='Consulta arriendo amoblado – Laureles',
              lt_h='Arriendo de apartamento amoblado en Laureles, Medellín, por meses',
@@ -2185,7 +2185,7 @@ RA = {
              desc='Furnished apartments for rent in Sabaneta, just south of Medellín: {N} listed by the night, with live prices. Ask by email or WhatsApp and book direct.',
              h1='Furnished apartments for rent in Sabaneta',
              crumb='Sabaneta',
-             lead='<strong>Looking for a furnished apartment for rent in Sabaneta, just south of Medellín? As of {AS_OF} we have {N} furnished apartments in Sabaneta listed by the night, from {MIN_NIGHT} COP a night.</strong> They are managed by Medellín Concierge, {RATING}, so you book directly with the local team that looks after them. Email us your dates and number of guests, or ask on WhatsApp, in English or Spanish, and we confirm availability and the total price in writing.',
+             lead='<strong>Looking for a furnished apartment for rent in Sabaneta, just south of Medellín? As of {AS_OF}, Medellín Concierge, {RATING}, has {N} furnished apartments in Sabaneta listed by the night, from {MIN_NIGHT} COP a night.</strong> We manage them ourselves, so you book directly with the local team that looks after them. Email us your dates and number of guests, or ask on WhatsApp, in English or Spanish, and we confirm availability and the total price in writing.',
              wa_text='Hi! I’m looking for a furnished apartment in Sabaneta.',
              mail_subj='Furnished rental inquiry – Sabaneta',
              cta_all='See all rentals in Medellín',
@@ -2229,7 +2229,7 @@ RA = {
              desc='Apartamentos amoblados en Sabaneta, Antioquia: {N} en arriendo por días, con precios en vivo. Escríbanos por correo o WhatsApp y reserve directo.',
              h1='Apartamentos amoblados en arriendo en Sabaneta',
              crumb='Sabaneta',
-             lead='<strong>¿Busca un apartamento amoblado en arriendo en Sabaneta, Antioquia? Al {AS_OF} tenemos {N} apartamentos amoblados en Sabaneta por días, desde {MIN_NIGHT} COP la noche.</strong> Los administra Medellín Concierge, con {RATING}, así que usted reserva directo con el equipo local que los cuida. Escríbanos por correo con sus fechas y cuántas personas son, o pregúntenos por WhatsApp, y le confirmamos por escrito la disponibilidad y el precio total.',
+             lead='<strong>¿Busca un apartamento amoblado en arriendo en Sabaneta, Antioquia? Al {AS_OF}, Medellín Concierge, con {RATING}, tiene {N} apartamentos amoblados en Sabaneta por días, desde {MIN_NIGHT} COP la noche.</strong> Los administramos nosotros mismos, así que usted reserva directo con el equipo local que los cuida. Escríbanos por correo con sus fechas y cuántas personas son, o pregúntenos por WhatsApp, y le confirmamos por escrito la disponibilidad y el precio total.',
              wa_text='¡Hola! Estoy buscando un apartamento amoblado en Sabaneta.',
              mail_subj='Consulta arriendo amoblado – Sabaneta',
              cta_all='Ver todos los arriendos en Medellín',
@@ -2909,8 +2909,15 @@ def size_page(N, CFG, SLUG, P, smaller, larger):
         faq = [(fill(q, st), fill(a, st)) for q, a in u['faq']]
         faq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in faq)
         lead_html = fill(u['lead'], st)
-        lead_html = (lead_html.replace(su['rent_old'], su['rent_new'].replace('{RATING}', rating_link(lang))) if su['rent_old'] in lead_html
-                     else lead_html.replace('</strong>', '</strong>' + su['rent_add'].replace('{RATING}', rating_link(lang)), 1))
+        # GEO/AEO (Dec 11 2026): the live rating goes inside the bold answer sentence, right after the company name,
+        # so the sentence AI answers quote carries name + rating + count + price; fallback adds it after the bold.
+        _nm = 'Medellín Concierge'; _i = lead_html.find(_nm, 0, lead_html.find('</strong>'))
+        if _i >= 0:
+            _j = _i + len(_nm)
+            lead_html = lead_html[:_j] + (f', {rating_link(lang)},' if lang == 'en' else f', con {rating_link(lang)},') + lead_html[_j:]
+        else:
+            lead_html = (lead_html.replace(su['rent_old'], su['rent_new'].replace('{RATING}', rating_link(lang))) if su['rent_old'] in lead_html
+                         else lead_html.replace('</strong>', '</strong>' + su['rent_add'].replace('{RATING}', rating_link(lang)), 1))
         body = f'''<section class="page-top">
   <div class="wrap">
     <p class="crumbs"><a href="../">{R[lang]["home"]}</a> / <a href="{rel}">{R[lang]["crumb"]}</a> / {u["crumb"]}</p>
