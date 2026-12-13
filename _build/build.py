@@ -3087,13 +3087,13 @@ T = {
             title='Meet the Team | Medellín Concierge',
             desc='Meet the Medellín Concierge team: the managers who look after your property, your guests and your monthly statements in Medellín, Colombia.',
             h1='Meet the team',
-            lead='The people who manage your property, look after your guests and keep your accounts in order in Medellín. Together we run <a href="../">property management in Medellín</a>, from <a href="../airbnb-management-medellin/">Airbnb management</a> to <a href="../long-term-property-management-medellin/">long-term rentals</a>.',
+            lead='<strong>Medellín Concierge (Medellín Concierge S.A.S.) is led by its {LEADERS}, with a team for operations, property care, guests, accounting and legal at our office in El Poblado, Medellín, {RATING}.</strong> These are the people who manage your property, look after your guests and keep your accounts in order. Together we run <a href="../">property management in Medellín</a>, from <a href="../airbnb-management-medellin/">Airbnb management</a> to <a href="../long-term-property-management-medellin/">long-term rentals</a>, and rent out the <a href="../rentals/">furnished apartments we manage</a> by the month or by the night. <em>¿En español?</em> <a href="../es/equipo/">Conozca a nuestro equipo</a>.',
             cta_h='Talk to our team', cta_p='Get a free consultation, an income estimate and a management proposal.'),
  'es': dict(slug='es/equipo', home='Inicio', crumb='Equipo',
             title='Nuestro equipo | Medellín Concierge',
             desc='Conozca al equipo de Medellín Concierge: quienes cuidan su propiedad, atienden a sus huéspedes y preparan sus estados mensuales en Medellín.',
             h1='Conozca a nuestro equipo',
-            lead='Las personas que administran su propiedad, atienden a sus huéspedes y llevan sus cuentas en orden en Medellín. Juntos hacemos la <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, desde la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a> hasta las <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>.',
+            lead='<strong>Medellín Concierge (Medellín Concierge S.A.S.) la dirigen {LEADERS} con un equipo de operaciones, cuidado de las propiedades, huéspedes, contabilidad y legal en nuestra oficina de El Poblado, Medellín, con {RATING}.</strong> Son las personas que administran su propiedad, atienden a sus huéspedes y llevan sus cuentas en orden. Juntos hacemos la <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, desde la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a> hasta las <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>, y arrendamos los <a href="../arriendos/">apartamentos amoblados que administramos</a> por meses o por días. <em>In English?</em> <a href="../../team/">Meet the team</a>.',
             cta_h='Hable con nuestro equipo', cta_p='Solicite una consulta gratuita, una estimación de ingresos y una propuesta de administración.'),
 }
 
@@ -3106,6 +3106,13 @@ for lang in LANGS:
     url = es_url if lang == 'es' else en_url
     home_url = SITE + ('es/' if lang == 'es' else '')
     prefix = '../' if lang == 'en' else '../../'
+    # Dec 13 2026 (GEO/AEO, entity trust): answer-first 'who runs the company' lead, names and roles from team.py,
+    # live rating; the JSON-LD below carries the full business node with founder/employee links to each Person.
+    pid = lambda m: url + '#' + m['photo']
+    leaders = [m for m in TEAM if m['role']['en'] in ('Founder', 'General Manager')]
+    lead_txt = ui['lead'].replace('{RATING}', rating_link(lang)).replace('{LEADERS}', (
+        ' y '.join(f"su {m['role'][lang].lower()}, {m['name']}," for m in leaders) if lang == 'es'
+        else ' and '.join(f"{m['role'][lang].lower()} {m['name']}" for m in leaders)))
     cards_html = ''
     for m in TEAM:
         has_photo = os.path.exists(os.path.join(ROOT, 'assets', 'team', m['photo'] + '.webp'))
@@ -3119,7 +3126,7 @@ for lang in LANGS:
   <div class="wrap">
     <p class="crumbs"><a href="../">{ui["home"]}</a> / {ui["crumb"]}</p>
     <h1>{ui["h1"]}</h1>
-    <p class="lead">{ui["lead"]}</p>
+    <p class="lead">{lead_txt}</p>
   </div>
 </section>
 <section class="team">
@@ -3136,11 +3143,13 @@ for lang in LANGS:
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'AboutPage', 'name': ui['h1'], 'description': ui['desc'], 'url': url, 'inLanguage': lang,
          'about': {'@id': business_id()},
-         'mainEntity': [{'@type': 'Person', 'name': m['name'], 'jobTitle': m['role'][lang],
+         'mainEntity': [{'@type': 'Person', '@id': pid(m), 'name': m['name'], 'jobTitle': m['role'][lang],
                          **({'description': m['bio'][lang]} if m.get('bio') else {}),
                          'worksFor': {'@id': business_id()},
                          **({'image': SITE + 'assets/team/' + m['photo'] + '.webp'}
                             if os.path.exists(os.path.join(ROOT, 'assets', 'team', m['photo'] + '.webp')) else {})} for m in TEAM]},
+        {**business(lang), **({'founder': [{'@id': pid(m)} for m in TEAM if m['role']['en'] == 'Founder']} if any(m['role']['en'] == 'Founder' for m in TEAM) else {}),
+         'employee': [{'@id': pid(m)} for m in TEAM]},
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
     en_href, es_href = (('./', '../es/equipo/') if lang == 'en' else ('../../team/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=ui['desc'], en_url=en_url, es_url=es_url,
@@ -3214,8 +3223,9 @@ for lang in LANGS:
   </div>
 </section>'''
     schema = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'mainEntity': [
+        {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'about': {'@id': business_id()}, 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qa + rqa]},
+        business(lang),   # Dec 13 2026: crawlers don't join @ids across pages, so the FAQ carries the full entity (G2)
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
     en_href, es_href = (('./', '../es/preguntas-frecuentes/') if lang == 'en' else ('../../faq/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=ui['desc'], en_url=en_url, es_url=es_url,
@@ -3883,6 +3893,7 @@ llms = [f"# {B['name']}", '',
         f"- Phone / WhatsApp: {B['telephone']}",
         f"- Email: {B['email']}",
         f"- NIT (Colombian tax ID): {B['tax_id']}",
+        "- Team: " + '; '.join(f"{m['name']}, {m['role']['en']}" for m in TEAM) + f" ({SITE}team/ | {SITE}es/equipo/)",
         f"- Website (English): {SITE} | Spanish: {SITE}es/",
         f"- Profiles: {', '.join(SAME_AS)}", '']
 # Question-shaped answers for AI assistants (backlog G3, office report mc-2026-11-29-build): the questions owners and
