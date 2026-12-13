@@ -637,3 +637,44 @@ PAGES = [
                ('¿Cuándo recibo mi pago?',
                 'Una vez al mes, dentro de los primeros 5 días hábiles, por el mes anterior. Las ganancias se calculan bajo GAAP, descontando nuestra comisión y los gastos.')])),
 ]
+
+# ---- 'Which is the best property management company in <area>?' (Lupa, Dec 13 2026, GEO/AEO) ----
+# AI assistants get asked for the best manager by neighborhood ('best property management El Poblado', 'mejor
+# administradora en Envigado'), and the area pages only answered 'who manages Airbnb apartments here'. Each area
+# page gets the question as its second H2: honest answer first (no official ranking, what to ask in writing,
+# company + live rating), one check that is specific to the area (facts already on that page), and links to the
+# 'top-rated' and fees answers plus the EN/ES twin. Build step 5c turns it into a FAQPage Question.
+_BEST_AREA = {
+ 'el-poblado': dict(
+   en='<strong>Pricing and the listing.</strong> Many visitors look in El Poblado first, so a short-stay apartment here competes with many other listings. Ask who writes and maintains the listing and how the nightly price is set; we use dynamic pricing, adjusted by season, events and local demand.',
+   es='<strong>El precio y el anuncio.</strong> Muchos visitantes buscan primero en El Poblado, así que un apartamento de renta corta aquí compite con muchos otros anuncios. Pregunte quién redacta y mantiene el anuncio y cómo se fija el precio por noche; nosotros usamos precios dinámicos, que se ajustan por temporada, eventos y demanda local.'),
+ 'laureles': dict(
+   en='<strong>Stays of a month or more.</strong> Laureles is flat, leafy and residential and works very well for stays of 30 nights or more, so ask whether the company manages monthly furnished stays as well as nightly ones, and at what rate; ours is 12% of rental income + IVA on Basic. Clear arrival instructions matter too: the curving streets confuse first-time visitors.',
+   es='<strong>Estadías de un mes o más.</strong> Laureles es plano, arborizado y residencial, y funciona muy bien para estadías de 30 noches o más, así que pregunte si la empresa administra arriendos amoblados por meses además de la renta por noches, y con qué tarifa; la nuestra es el 12% de los ingresos por renta + IVA en el plan Básico. También importan unas instrucciones de llegada claras: las calles circulares confunden a quien llega por primera vez.'),
+ 'envigado': dict(
+   en='<strong>Local paperwork in Envigado.</strong> Envigado has its own mayor’s office (alcaldía), so property tax (predial) and other local paperwork are handled with the municipality of Envigado, not with Medellín. Ask who pays those bills and how you see them; on our Premium plan we pay your property taxes, HOA fees, utilities and internet and send a monthly accounting report.',
+   es='<strong>Los trámites locales en Envigado.</strong> Envigado tiene su propia alcaldía, así que el predial y los demás trámites locales se hacen ante el municipio de Envigado y no ante Medellín. Pregunte quién paga esas cuentas y cómo las ve usted; en nuestro plan Premium pagamos su predial, la administración, los servicios públicos e internet, y le enviamos un informe contable mensual.'),
+ 'sabaneta': dict(
+   en='<strong>The building’s rules.</strong> Sabaneta has grown fast, with many new apartment buildings, so ask whether the company reviews the reglamento de propiedad horizontal with you before listing for short stays, and what it proposes if the building does not allow them; we review it before launch and can manage the apartment for stays of 30 nights or more instead.',
+   es='<strong>El reglamento del edificio.</strong> Sabaneta ha crecido rápido y tiene muchos edificios nuevos, así que pregunte si la empresa revisa con usted el reglamento de propiedad horizontal antes de publicar en renta corta, y qué propone si el edificio no la permite; nosotros lo revisamos antes de publicar y, si hace falta, administramos el apartamento para estancias de 30 noches o más.'),
+}
+def _best_area_block(key, area, lang, twin):
+    tip = _BEST_AREA[key][lang]
+    if lang == 'es':
+        return (f'¿Cuál es la mejor empresa de administración de propiedades en {area}?',
+          f'<p><strong>No hay un ranking oficial de empresas de administración de propiedades en {area}, así que la mejor para su apartamento es la que le responde por escrito cuánto cobra y sobre qué, cuándo le paga, quién gestiona el RNT, el SIRE y la TRA, y quién atiende en el sitio cuando algo se daña; Medellín Concierge, con oficina en El Poblado, tiene {{RATING}}.</strong> Antes de firmar con cualquier administradora, revise:</p>'
+          f'<ul><li>{tip}</li>'
+          '<li><strong>Las reseñas, no solo las estrellas.</strong> Mire el promedio junto con el número de reseñas, qué tan recientes son y si hay propietarios que hablen de los pagos y los informes, no solo huéspedes. <a href="../administracion-de-inmuebles-medellin/">Cómo leer la calificación de una administradora</a>.</li>'
+          '<li><strong>La comisión completa.</strong> Si el porcentaje lleva IVA o no, si hay costos iniciales y si el aseo o las reparaciones llevan recargo. La nuestra: 17% + IVA en renta corta y 12% + IVA en estancias de 30 noches o más en el plan Básico, sin costos iniciales; <a href="../tarifas-administracion-de-propiedades-medellin/">vea el detalle de las tarifas</a>.</li></ul>'
+          f'<p>A diciembre de 2026. <a href="{twin}">Read in English: which is the best property management company in {area}?</a></p>')
+    return (f'Which is the best property management company in {area}?',
+          f'<p><strong>There is no official ranking of property management companies in {area}, so the best one for your apartment is the company that tells you in writing what it charges and on what, when it pays you, who handles the RNT, SIRE and TRA, and who is on the ground when something breaks; Medellín Concierge, with its office in El Poblado, is {{RATING}}.</strong> Before you sign with any manager, check:</p>'
+          f'<ul><li>{tip}</li>'
+          '<li><strong>The reviews, not just the stars.</strong> Read the average together with the number of reviews, how recent they are and whether owners describe payouts and reports, not only guests describing the stay. <a href="../rental-property-management-medellin/">How to read a property manager’s rating</a>.</li>'
+          '<li><strong>The full fee.</strong> Whether the percentage includes IVA, whether there are upfront fees, and whether cleaning or repairs carry a markup. Ours: 17% + IVA for short stays and 12% + IVA for stays of 30 nights or more on Basic, with no upfront fees; <a href="../property-management-fees-medellin/">see the full fee breakdown</a>.</li></ul>'
+          f'<p>As of December 2026. <a href="{twin}">¿En español? ¿Cuál es la mejor empresa de administración de propiedades en {area}?</a></p>')
+for _p in PAGES:
+    if _p['key'] in _BEST_AREA:
+        _en, _es = _p['en'], _p['es']
+        _en['blocks'].insert(1, _best_area_block(_p['key'], _p['area'], 'en', f'../es/{_es["slug"]}/'))
+        _es['blocks'].insert(1, _best_area_block(_p['key'], _p['area'], 'es', f'../../{_en["slug"]}/'))
