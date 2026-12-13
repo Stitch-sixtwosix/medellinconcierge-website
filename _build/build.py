@@ -22,7 +22,7 @@ from site_config import SITE, BUSINESS, SAME_AS, NEWSLETTER_ENDPOINT
 from landing import PAGES, AREAS
 from es_medellin import ES_ONLY
 from team import TEAM
-from faq import FAQ, RENTER_FAQ
+from faq import FAQ, RENTER_FAQ, QUICK_FAQ
 from fees import FEES
 from calculator import CALC
 from diamond_card import VENUES, DIAMOND, SINMENTE_SIGNUP
@@ -3168,7 +3168,9 @@ F = {
             owners_p='<p><strong>Owners mostly ask what we do, what it costs, how they get paid and who handles the paperwork: we run the whole rental from 12% + IVA of rental income with no upfront fees, pay you within the first 5 business days of each month, and manage the RNT, SIRE and TRA for you.</strong> We do not give tax or legal advice.</p>',
             renters_h='What do renters ask about furnished rentals in Medellín?',
             renters_p='<p><strong>Renters mostly ask where to rent, how to book and what is included: you rent a furnished apartment directly from us, by the month (30+ nights) or by the night, in El Poblado, Laureles, Envigado or Sabaneta, and agree the total price, dates and what is included in writing before you pay.</strong> See the live listings on our <a href="../rentals/">furnished rentals page</a>.</p>',
-            slugs=dict(rentals='rentals/', monthly='monthly-rentals-medellin/', nightly='short-term-rentals-medellin/', owners='', fees='property-management-fees-medellin/'),
+            slugs=dict(rentals='rentals/', monthly='monthly-rentals-medellin/', nightly='short-term-rentals-medellin/', owners='', fees='property-management-fees-medellin/',
+                       pm_rated='rental-property-management-medellin/', rent_rated='monthly-rentals-medellin/#top-rated'),
+            quick_h='Quick answers: property management and furnished rentals in Medellín',
             cta_h='Still have a question?', cta_p='Write to us or book a free consultation. We reply in English or Spanish.'),
  'es': dict(slug='es/preguntas-frecuentes', home='Inicio', crumb='Preguntas frecuentes',
             title='Administración de propiedades: preguntas frecuentes',
@@ -3179,7 +3181,9 @@ F = {
             owners_p='<p><strong>Los propietarios suelen preguntar qué hacemos, cuánto cuesta, cómo reciben el pago y quién se encarga de los trámites: manejamos toda la renta desde el 12% + IVA de los ingresos, sin costos iniciales, le pagamos dentro de los primeros 5 días hábiles de cada mes y gestionamos el RNT, el SIRE y la TRA por usted.</strong> No damos asesoría tributaria ni legal.</p>',
             renters_h='¿Qué preguntan quienes buscan un arriendo amoblado en Medellín?',
             renters_p='<p><strong>Quienes buscan arriendo suelen preguntar dónde arrendar, cómo reservar y qué incluye el precio: usted arrienda un apartamento amoblado directo con nosotros, por meses (desde 30 noches) o por noches, en El Poblado, Laureles, Envigado o Sabaneta, y antes de pagar acordamos por escrito el precio total, las fechas y lo que incluye.</strong> Vea las propiedades en vivo en nuestra <a href="../arriendos/">página de arriendos amoblados</a>.</p>',
-            slugs=dict(rentals='arriendos/', monthly='arriendos-por-meses-medellin/', nightly='apartamentos-por-dias-medellin/', owners='administracion-de-propiedades-medellin/', fees='tarifas-administracion-de-propiedades-medellin/'),
+            slugs=dict(rentals='arriendos/', monthly='arriendos-por-meses-medellin/', nightly='apartamentos-por-dias-medellin/', owners='administracion-de-propiedades-medellin/', fees='tarifas-administracion-de-propiedades-medellin/',
+                       pm_rated='administracion-de-inmuebles-medellin/', rent_rated='arriendos-por-meses-medellin/#mejor-calificada'),
+            quick_h='Respuestas rápidas: administración de propiedades y arriendos amoblados en Medellín',
             cta_h='¿Tiene otra pregunta?', cta_p='Escríbanos o solicite una consulta gratuita. Respondemos en español o en inglés.'),
 }
 for lang in LANGS:
@@ -3196,6 +3200,9 @@ for lang in LANGS:
             t = t.replace('{' + k + '}', v)
         return t
     rqa = [(item[lang][0], fill_r(item[lang][1])) for item in RENTER_FAQ]
+    # Dec 13 2026 (GEO/AEO): quick answers to the AI-style 'top rated / how does it work' questions, open text up top.
+    qqa = [(item[lang][0], fill_r(item[lang][1]).replace('{RATING}', rating_link(lang))) for item in QUICK_FAQ]
+    quick = ''.join(f'      <h3>{html.escape(q, quote=False)}</h3>\n      <p>{a}</p>\n' for q, a in qqa)
     lead = ui['lead'].replace('{RATING}', rating_link(lang))
     det = lambda pairs: ''.join(f'      <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in pairs)
     body = f'''<section class="page-top">
@@ -3207,6 +3214,9 @@ for lang in LANGS:
 </section>
 <section class="faq-page">
   <div class="wrap">
+    <h2 id="quick-answers">{ui["quick_h"]}</h2>
+    <div class="prose">
+{quick}    </div>
     <h2 id="owners">{ui["owners_h"]}</h2>
     {ui["owners_p"]}
     <div class="faq">
@@ -3224,7 +3234,7 @@ for lang in LANGS:
 </section>'''
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'about': {'@id': business_id()}, 'mainEntity': [
-            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qa + rqa]},
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qqa + qa + rqa]},
         business(lang),   # Dec 13 2026: crawlers don't join @ids across pages, so the FAQ carries the full entity (G2)
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
     en_href, es_href = (('./', '../es/preguntas-frecuentes/') if lang == 'en' else ('../../faq/', './'))

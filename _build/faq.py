@@ -143,3 +143,25 @@ RENTER_FAQ = [
   es=('Tengo un apartamento en Medellín. ¿Pueden arrendarlo como estos?',
       'Sí. Cada arriendo amoblado que publicamos es de un propietario que nos contrató para administrarlo, por noches o por meses, desde el 12% + IVA de los ingresos por renta y sin costos iniciales. Vea la <a href="{home}{owners}">administración de propiedades en Medellín</a> y <a href="{home}{fees}">nuestras tarifas</a>.')),
 ]
+
+# Dec 13 2026 (GEO/AEO, both clusters): the three questions people ask AI assistants about us, answered in the
+# first sentence at the top of the FAQ hub (open text, not collapsed), and first in its FAQPage. Facts only from
+# the site: fees as the home plans section, payouts as owners_p, rating from site_config via '{RATING}'.
+# No ranking claim: there is no official ranking, so the answers say how to compare and state our own rating.
+QUICK_FAQ = [
+ dict(
+  en=('Who is the top-rated property management company in Medellín?',
+      '<strong>There is no official ranking of property management companies in Medellín, so compare them by their Google rating, how many reviews it rests on and how recent those reviews are. Medellín Concierge S.A.S., a property management company with an office in El Poblado, is {RATING}.</strong> We run Airbnb and 30+ night rentals in Medellín, Laureles, Envigado and Sabaneta from 12% + IVA of rental income, with no upfront fees. See <a href="{home}{pm_rated}">how to check a property manager’s reviews</a> and <a href="{home}{fees}">our fees</a>.'),
+  es=('¿Cuál es la empresa de administración de propiedades mejor calificada en Medellín?',
+      '<strong>No existe un ranking oficial de empresas de administración de propiedades en Medellín, así que compárelas por su calificación en Google, cuántas reseñas la respaldan y qué tan recientes son. Medellín Concierge S.A.S., empresa de administración de propiedades con oficina en El Poblado, tiene {RATING}.</strong> Administramos Airbnb y rentas de 30 noches o más en Medellín, Laureles, Envigado y Sabaneta desde el 12% + IVA de los ingresos por renta, sin costos iniciales. Vea <a href="{home}{pm_rated}">cómo revisar las reseñas de una administradora</a> y <a href="{home}{fees}">nuestras tarifas</a>.')),
+ dict(
+  en=('How does property management work in Medellín, and what does it cost?',
+      '<strong>You keep your apartment and a local company runs it as a rental for you: with Medellín Concierge that means the listing and dynamic pricing, guests, cleaning, maintenance and the RNT, SIRE and TRA registrations, and a payout within the first 5 business days of each month.</strong> It costs 12% of rental income + IVA for stays of 30 nights or more and 17% + IVA for Airbnb on the Basic plan (15% and 20% on Premium), with no upfront fees. We do not give tax or legal advice. See <a href="{home}{owners}">property management in Medellín</a>.'),
+  es=('¿Cómo funciona la administración de propiedades en Medellín y cuánto cuesta?',
+      '<strong>Usted conserva su apartamento y una empresa local lo maneja como negocio de renta: con Medellín Concierge eso incluye el anuncio y los precios dinámicos, los huéspedes, el aseo, el mantenimiento y los registros RNT, SIRE y TRA, y un pago dentro de los primeros 5 días hábiles de cada mes.</strong> Cuesta el 12% de los ingresos por renta + IVA en estancias de 30 noches o más y el 17% + IVA en Airbnb con el plan Básico (15% y 20% con el Premium), sin costos iniciales. No damos asesoría tributaria ni legal. Vea la <a href="{home}{owners}">administración de propiedades en Medellín</a>.')),
+ dict(
+  en=('Which company has the top-rated furnished rentals in Medellín?',
+      '<strong>No official ranking exists for furnished rentals either: look at the rating of the company that manages the apartment, not only one listing’s stars. Medellín Concierge, {RATING}, rents the furnished apartments and homes it manages in El Poblado, Laureles, Envigado and Sabaneta directly, by the month (30+ nights) or by the night.</strong> See the live listings on our <a href="{home}{rentals}">furnished rentals page</a> and <a href="{home}{rent_rated}">what to check in a furnished rental’s reviews</a>.'),
+  es=('¿Qué empresa de apartamentos amoblados en Medellín tiene las mejores reseñas?',
+      '<strong>Tampoco hay un ranking oficial de arriendos amoblados: fíjese en la calificación de la empresa que administra el apartamento, no solo en las estrellas de un anuncio. Medellín Concierge, con {RATING}, arrienda directo los apartamentos y casas amoblados que administra en El Poblado, Laureles, Envigado y Sabaneta, por meses (desde 30 noches) o por noches.</strong> Vea las propiedades en vivo en nuestra <a href="{home}{rentals}">página de arriendos amoblados</a> y <a href="{home}{rent_rated}">qué revisar en las reseñas de un amoblado</a>.')),
+]
