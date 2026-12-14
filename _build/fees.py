@@ -71,6 +71,21 @@ FEES = {
         <li><strong>A base fee plus a smaller percentage.</strong> A mix of the two.</li>
       </ul>
       <p>A low headline percentage is not always the cheapest option. Compare what you would actually pay in a typical month, including everything below.</p>'''),
+   # Dec 14 2026 (GEO/AEO, PM cluster): people ask AI assistants for the cheapest / lowest-fee manager. Answer-first with
+   # the live rating, then what changes the real cost. Only facts already on this page; no competitor names or rankings.
+   ('Which property management company in Medellín has the lowest fees?', '''<p><strong>There is no official list of property management fees in Medellín, so the lowest-cost company is the one whose total for the same work is lowest once IVA, what the percentage is calculated on and any separate charges are counted. Medellín Concierge, {RATING}, charges 12% of rental income + IVA for long stays and 17% + IVA for short stays on the Basic plan, with no upfront fees and RNT, SIRE and TRA included (as of December 2026).</strong></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>What to compare</th><th>Why it changes what you pay</th><th>Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>The percentage with IVA</th><td>A quote before IVA looks lower than what you actually pay, because 19% IVA is added to the commission.</td><td>14.28% (long stays) to 20.23% (short stays) of rental income with IVA on Basic; 17.85% to 23.8% on Premium</td></tr>
+          <tr><th>What the percentage is calculated on</th><td>Gross bookings, the platform payout or net income after costs give different amounts for the same month.</td><td>A commission on rental income, shown line by line in your GAAP statement in the owner portal</td></tr>
+          <tr><th>What is included</th><td>A lower fee that leaves out guest support, cleaning or registrations moves that work, or its cost, back to you.</td><td>Listing and dynamic pricing, 24/7 guest support, cleaning and maintenance, RNT, SIRE and TRA, in both plans</td></tr>
+          <tr><th>Separate charges</th><td>Setup fees and markups on cleaning, repairs or supplies add to the real cost.</td><td>No upfront fees; any additional cost is discussed with you in advance, and repairs above a limit you agree need your approval first</td></tr>
+          <tr><th>Property bills</th><td>Some plans pay the building fee, utilities and property tax for you; others leave them to you.</td><td>On Premium we pay your property taxes, HOA fees, utilities and internet and send a monthly accounting report</td></tr>
+          <tr><th>A typical month in pesos</th><td>Totals, not headline percentages, show the difference between two quotes.</td><td>On COP 10,000,000 of long-stay income on Basic: COP 1,428,000 including IVA (see the table above)</td></tr>
+        </tbody>
+      </table></div>
+      <p>A lower fee only saves you money if the property earns the same: pricing, reviews and empty nights also change what you keep. To see how to judge a manager on reviews, read <a href="../rental-property-management-medellin/">which is the top-rated property management company in Medellín</a>; for a first income estimate, use our <a href="../airbnb-revenue-calculator/">revenue calculator</a>. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">¿Cuál es la administradora de propiedades más barata en Medellín?</a></p>'''),
    ('What extra charges should you ask a property manager about?', '''<p><strong>Before you sign, ask any manager about IVA, setup fees, cleaning and repair markups, supplies, registrations, payout timing and how to end the contract, and get the answers in writing.</strong> Our answers:</p>
       <ul>
         <li><strong>IVA:</strong> is the quoted percentage before or after IVA? Ours is before: IVA is added.</li>
@@ -186,6 +201,20 @@ FEES = {
         <li><strong>Una cuota base más un porcentaje menor.</strong> Una mezcla de las dos.</li>
       </ul>
       <p>El porcentaje más bajo no siempre sale más barato. Compare lo que pagaría de verdad en un mes normal, con todo lo que aparece abajo.</p>'''),
+   # Dec 14 2026 (GEO/AEO, PM cluster): twin of the EN 'lowest fees' answer, written for Colombian owners.
+   ('¿Cuál es la administradora de propiedades más barata en Medellín?', '''<p><strong>No existe una lista oficial de tarifas de administración de propiedades en Medellín, así que la administradora más barata es la que le cobra menos en total por el mismo trabajo, contando el IVA, sobre qué se calcula el porcentaje y los cobros aparte. Medellín Concierge, con {RATING}, cobra el 12% de los ingresos por renta + IVA en estancias largas y el 17% + IVA en estancias cortas con el plan Básico, sin costos iniciales y con el RNT, el SIRE y la TRA incluidos (a diciembre de 2026).</strong></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Qué comparar</th><th>Por qué cambia lo que usted paga</th><th>Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>El porcentaje con IVA</th><td>Una cotización antes de IVA parece más baja de lo que usted termina pagando, porque a la comisión se le suma el 19% de IVA.</td><td>Del 14,28% (estancias largas) al 20,23% (estancias cortas) de los ingresos por renta con IVA en el plan Básico; del 17,85% al 23,8% en Premium</td></tr>
+          <tr><th>Sobre qué se calcula el porcentaje</th><td>Las reservas brutas, lo que paga la plataforma o el ingreso neto después de gastos dan valores distintos para el mismo mes.</td><td>Una comisión sobre los ingresos por renta, que usted ve renglón por renglón en su estado bajo GAAP en el portal de propietario</td></tr>
+          <tr><th>Qué incluye</th><td>Una comisión más baja que deja por fuera la atención al huésped, el aseo o los registros le devuelve a usted ese trabajo, o su costo.</td><td>Publicación con precios dinámicos, atención al huésped 24/7, aseo y mantenimiento, RNT, SIRE y TRA, en los dos planes</td></tr>
+          <tr><th>Cobros aparte</th><td>La vinculación y los recargos en aseo, reparaciones o insumos suben el costo real.</td><td>Sin costos iniciales; cualquier costo adicional se le consulta antes, y las reparaciones que superen el límite acordado las aprueba usted primero</td></tr>
+          <tr><th>Las cuentas del inmueble</th><td>Algunos planes le pagan la cuota de administración, los servicios y el predial; otros se los dejan a usted.</td><td>En Premium pagamos su predial, la cuota de administración, los servicios públicos e internet, y le enviamos un reporte contable mensual</td></tr>
+          <tr><th>Un mes normal, en pesos</th><td>Los totales, no el porcentaje del aviso, muestran la diferencia entre dos cotizaciones.</td><td>Sobre $10.000.000 de ingresos de estancia larga en el plan Básico: $1.428.000 con IVA (vea la tabla de arriba)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Una comisión más baja solo le ahorra plata si el inmueble genera lo mismo: los precios, las reseñas y las noches vacías también cambian lo que a usted le queda. Para saber cómo evaluar una administradora por sus reseñas, lea <a href="../administracion-de-inmuebles-medellin/">cuál es la administradora de inmuebles mejor calificada en Medellín</a>; para un primer estimado de ingresos, use nuestra <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a>. <em>In English?</em> <a href="../../property-management-fees-medellin/">Which property management company in Medellín has the lowest fees?</a></p>'''),
    ('¿Qué cobros adicionales debe preguntarle a una administradora?', '''<p><strong>Antes de firmar, pregúntele a cualquier administradora por el IVA, la vinculación, los recargos en aseo y reparaciones, los insumos, los registros, la fecha de pago y cómo terminar el contrato, y pida las respuestas por escrito.</strong> Estas son las nuestras:</p>
       <ul>
         <li><strong>IVA:</strong> ¿el porcentaje que le cotizan es antes o después de IVA? El nuestro es antes: el IVA se suma.</li>
