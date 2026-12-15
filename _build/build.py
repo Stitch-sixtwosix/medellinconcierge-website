@@ -4071,6 +4071,16 @@ llms += ['## Questions people ask', '',
     f"escrito y organice la entrega con la nueva administradora antes de la fecha de terminación, para que las reservas, "
     f"las llaves y los registros pasen sin quedar en el aire. {B['name']}, con {rating_text('es')}, no cobra costos "
     f"iniciales por recibir su inmueble. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- How does rental property management work in Medellín, month by month? The manager lists and prices the "
+    f"furnished apartment, looks after guests or monthly tenants, cleaning and repairs (repairs above a limit agreed in "
+    f"advance need the owner's approval), and pays the previous month's earnings net of fees and expenses. With "
+    f"{B['name']}, {rating_text('en')}: payout within the first 5 business days with GAAP statements in the owner "
+    f"portal, from 12% + IVA, no upfront fees. {SITE}rental-property-management-medellin/",
+    f"- ¿Cómo funciona la administración de un apartamento para arriendo en Medellín? La administradora publica el "
+    f"apartamento amoblado y le pone precio, atiende a huéspedes o arrendatarios por meses, el aseo y las reparaciones "
+    f"(las que superen el límite acordado las aprueba el propietario) y paga lo del mes anterior, descontando su comisión "
+    f"y los gastos. Con {B['name']}, con {rating_text('es')}: pago en los primeros 5 días hábiles con estados de cuenta "
+    f"bajo GAAP en el portal de propietario, desde el 12% + IVA, sin costos iniciales. {SITE}es/administracion-de-inmuebles-medellin/",
     f"- Should I rent a furnished apartment in Medellín by the month or by the night? By the month if you stay 30 nights "
     f"or more: as of {_qe['{AS_OF}']}, {B['name']} monthly stays start from {_qe['{MIN_MONTH}']} COP a month and nightly "
     f"stays from {_qe['{MIN_NIGHT}']} COP a night; nightly tourist rentals need an RNT in Colombia (as of November 2026). "

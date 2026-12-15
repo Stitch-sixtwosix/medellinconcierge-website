@@ -682,3 +682,40 @@ for _p in PAGES:
         _en, _es = _p['en'], _p['es']
         _en['blocks'].insert(1, _best_area_block(_p['key'], _p['area'], 'en', f'../es/{_es["slug"]}/'))
         _es['blocks'].insert(1, _best_area_block(_p['key'], _p['area'], 'es', f'../../{_en["slug"]}/'))
+
+# ---- 'How does rental property management work, month by month?' (Lupa, Dec 15 2026, GEO/AEO) ----
+# Search Console (office report mc-2026-12-14): 'cómo funciona la administración de un apartamento para arriendo'
+# had impressions and no clicks, and Google's results for it are only listings, with no answer. The rental PM
+# pages (the Spanish one ranks #1-#2 for 'administración de apartamentos / inmuebles medellín') said what a
+# manager does and how to start, but not how a normal month runs and who does what. One answer-first H2 with a
+# stage / we do / you do / you get table, from facts already on the site; build step 5c adds it to the FAQPage.
+_HOW_IT_WORKS = dict(
+ en=('How does rental property management work in Medellín, month by month?',
+     '<p><strong>Rental property management in Medellín works as a monthly cycle: the manager lists and prices your furnished apartment, looks after every guest or monthly tenant, the cleaning and the repairs, and then pays you the previous month’s earnings net of its fees and expenses. With Medellín Concierge, {RATING}, that payout arrives within the first 5 business days, and the fee starts at 12% + IVA with no upfront fees.</strong> This is who does what, as of December 2026:</p>'
+     '<div class="table-scroll"><table class="price-table"><thead><tr><th>Stage</th><th>What we do</th><th>What you do</th><th>What you get</th></tr></thead><tbody>'
+     '<tr><th>Before launch</th><td>A free consultation; we review the building rules (reglamento) with you and manage the RNT, SIRE and TRA that short stays need.</td><td>Tell us where the property is, what it is like and what you want from it.</td><td>A plan: short stays, stays of 30 nights or more, or both, and the fee for each.</td></tr>'
+     '<tr><th>Launch</th><td>We help prepare the apartment, take the photos and publish it on Airbnb, Booking.com, Expedia and VRBO, with dynamic pricing.</td><td>Have the property furnished; our <a href="../blog/how-to-set-up-airbnb-medellin.html">setup checklist</a> goes room by room.</td><td>A listing priced for the season, local demand and the length of stay.</td></tr>'
+     '<tr><th>Every stay</th><td>Messages 24/7, check-ins and check-outs coordinated with your building, and cleaning between stays.</td><td>Nothing day to day. You can block dates for your own use.</td><td>Every booking in your owner portal.</td></tr>'
+     '<tr><th>During the month</th><td>Repairs with local providers.</td><td>Approve any repair above the limit you agreed with us in advance.</td><td>No spending above that limit without your approval.</td></tr>'
+     '<tr><th>First 5 business days of the next month</th><td>We pay you the previous month’s earnings, net of our fees and expenses.</td><td>Check the statement against the deposit.</td><td>Your payout and a statement calculated using GAAP, in your owner portal.</td></tr>'
+     '<tr><th>Premium plan only</th><td>We also pay your property tax, HOA fees, utilities and internet.</td><td>Nothing: we pay them for you.</td><td>A monthly accounting report.</td></tr>'
+     '</tbody></table></div>'
+     '<p>Our fee is 12% of rental income + IVA for stays of 30 nights or more and 17% + IVA for short stays on Basic, or 15% and 20% + IVA on Premium; the <a href="../property-management-fees-medellin/">fees page</a> works it through in pesos. We manage registrations; we do not give tax or legal advice, so confirm your obligations with a qualified professional. Renting by the month only? See <a href="../long-term-property-management-medellin/">long-term property management</a>, and the <a href="../monthly-rentals-medellin/">monthly furnished apartments in Medellín</a> we rent today. <a href="../es/administracion-de-inmuebles-medellin/">¿En español? ¿Cómo funciona la administración de un apartamento para arriendo en Medellín?</a></p>'),
+ es=('¿Cómo funciona la administración de un apartamento para arriendo en Medellín?',
+     '<p><strong>La administración de un apartamento para arriendo en Medellín funciona como un ciclo mensual: la administradora publica su apartamento amoblado y le pone precio, atiende a cada huésped o arrendatario por meses, el aseo y las reparaciones, y después le paga lo del mes anterior, descontando su comisión y los gastos. Con Medellín Concierge, empresa con {RATING}, ese pago llega dentro de los primeros 5 días hábiles, y la comisión es desde el 12% + IVA, sin costos iniciales.</strong> Así se reparten las tareas, a diciembre de 2026:</p>'
+     '<div class="table-scroll"><table class="price-table"><thead><tr><th>Momento</th><th>Qué hacemos</th><th>Qué hace usted</th><th>Qué recibe</th></tr></thead><tbody>'
+     '<tr><th>Antes de publicar</th><td>Una consulta gratuita; revisamos con usted el reglamento de propiedad horizontal y gestionamos el RNT, el SIRE y la TRA que exige la renta corta.</td><td>Contarnos dónde queda el inmueble, cómo es y qué espera de él.</td><td>Un plan: renta corta, estancias de 30 noches o más, o las dos, y la comisión de cada una.</td></tr>'
+     '<tr><th>Lanzamiento</th><td>Le ayudamos a alistar el apartamento, tomamos las fotos y lo publicamos en Airbnb, Booking.com, Expedia y VRBO, con precios dinámicos.</td><td>Tener el inmueble amoblado; nuestra <a href="../blog/how-to-set-up-airbnb-medellin.html">lista para alistar el apartamento</a> lo recorre espacio por espacio.</td><td>Un anuncio con el precio ajustado a la temporada, la demanda local y la duración de la estadía.</td></tr>'
+     '<tr><th>En cada estadía</th><td>Mensajes 24/7, llegadas y salidas coordinadas con la portería, y aseo entre estancias.</td><td>Nada en el día a día. Puede bloquear fechas para usarlo usted.</td><td>Cada reserva en su portal de propietario.</td></tr>'
+     '<tr><th>Durante el mes</th><td>Reparaciones con proveedores locales.</td><td>Aprobar las reparaciones que superen el límite que acordó con nosotros de antemano.</td><td>Ningún gasto por encima de ese límite sin su aprobación.</td></tr>'
+     '<tr><th>Primeros 5 días hábiles del mes siguiente</th><td>Le pagamos lo del mes anterior, descontando nuestra comisión y los gastos.</td><td>Revisar el estado de cuenta contra la consignación.</td><td>Su pago y un estado de cuenta bajo GAAP en su portal de propietario.</td></tr>'
+     '<tr><th>Solo en el plan Premium</th><td>Además pagamos su predial, la cuota de administración, los servicios públicos e internet.</td><td>Nada: nosotros las pagamos por usted.</td><td>Un informe contable mensual.</td></tr>'
+     '</tbody></table></div>'
+     '<p>Nuestra comisión es el 12% de los ingresos por renta + IVA en estancias de 30 noches o más y el 17% + IVA en renta corta con el plan Básico, o el 15% y el 20% + IVA con el Premium; <a href="../tarifas-administracion-de-propiedades-medellin/">la página de tarifas</a> lo explica con un ejemplo en pesos. Gestionamos los registros; no damos asesoría tributaria ni legal, así que confirme sus obligaciones con un profesional calificado. ¿Solo quiere arrendar por meses? Vea <a href="../administracion-de-rentas-largas-medellin/">administración de arriendos en Medellín</a> y los <a href="../arriendos-por-meses-medellin/">apartamentos amoblados por meses en Medellín</a> que arrendamos hoy. <a href="../../rental-property-management-medellin/">Read in English: how does rental property management work in Medellín, month by month?</a></p>'),
+)
+for _p in PAGES:
+    if _p['key'] == 'inmuebles':
+        for _lang, _what in (('en', 'What does a rental property management company do in Medellín?'),
+                             ('es', '¿Qué hace una administradora de inmuebles en Medellín?')):
+            _b = _p[_lang]['blocks']
+            _b.insert([t for t, _ in _b].index(_what) + 1, _HOW_IT_WORKS[_lang])
