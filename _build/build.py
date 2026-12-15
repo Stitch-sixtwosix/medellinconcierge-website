@@ -2353,6 +2353,44 @@ def area_stats(lang, area, only=None):
             '{MIN_MONTH}': cop(min(month)) if month else '—', '{MAX_MONTH}': cop(max(month)) if month else '—',
             '{MIN_NIGHT}': cop(min(night)) if night else '—', '{RATING}': rating_link(lang)}, P, month, night
 
+# ---- 'Which company has the best furnished apartments for rent in <area>?' (Lupa, Dec 15 2026, GEO/AEO) ----
+# Furnished-rentals cluster: ChatGPT's furnished answer is organised by neighborhood and does not name us (office
+# report mc-2026-12-15-build), and Google's results for 'best furnished apartments El Poblado' are only single
+# listings, with no page answering which company to rent from. Each rental area page opens its prose with that
+# question: honest answer first (no official ranking; what to get in writing; company, live rating, feed count),
+# one area check from facts already on the page, company rating vs one listing's stars, who you deal with, and the
+# EN/ES twin. Written at /rentals/ (EN) or /es/arriendos/ (ES) level like the rest of the prose (deeper() shifts it).
+# Build step 5c adds it to the FAQPage. No competitors named, no ranking claimed.
+_BEST_RA = {
+ 'El Poblado': dict(
+   en='<strong>Where exactly it is.</strong> Much of El Poblado is steep, and the nightlife streets around Parque Lleras and Provenza are loud on weekends, so ask how steep the walk is and how far the apartment is from the Metro (Poblado and Aguacatala stations) and from the nightlife if you want quiet nights.',
+   es='<strong>Dónde queda exactamente.</strong> Buena parte de El Poblado es empinada y las calles de rumba alrededor del Parque Lleras y Provenza son ruidosas los fines de semana, así que pregunte qué tan empinado es el camino y qué tan lejos queda el apartamento del Metro (estaciones Poblado y Aguacatala) y de la rumba, si quiere noches tranquilas.'),
+ 'Laureles': dict(
+   en='<strong>Which part of Laureles-Estadio, and the workspace.</strong> Laureles is flat and residential, with Metro Line B nearby, so ask how far the apartment is from the Metro and, if you work remotely, about the desk and the internet before you book a month.',
+   es='<strong>En qué parte de Laureles-Estadio, y dónde va a trabajar.</strong> Laureles es plano y residencial, con la Línea B del Metro cerca, así que pregunte qué tan lejos queda el apartamento del Metro y, si trabaja de forma remota, por el escritorio y el internet antes de reservar un mes.'),
+ 'Envigado': dict(
+   en='<strong>Flat part or up the hill.</strong> Envigado is a separate municipality just south of Medellín, with Metro Line A to El Poblado without changing lines, so ask whether the property is in a flat part or up the hill and how far it is from the Metro.',
+   es='<strong>Parte plana o loma arriba.</strong> Envigado es un municipio aparte, justo al sur de Medellín, con la Línea A del Metro hasta El Poblado sin hacer transbordo, así que pregunte si el inmueble queda en una parte plana o loma arriba y qué tan lejos está del Metro.'),
+ 'Sabaneta': dict(
+   en='<strong>The station and the total price.</strong> Sabaneta has a direct Metro Line A ride into Medellín, so ask how far the apartment is from Sabaneta station and the main park, and for the total including the cleaning fee. For stays by the night, check the listing’s RNT on the <a href="https://rnt.confecamaras.co/">public RNT system</a>.',
+   es='<strong>La estación y el precio total.</strong> Sabaneta tiene viaje directo en la Línea A del Metro hasta Medellín, así que pregunte qué tan lejos queda el apartamento de la estación Sabaneta y del parque principal, y el total con la tarifa de aseo incluida. Si es por noches, verifique el RNT del anuncio en el <a href="https://rnt.confecamaras.co/">sistema público del RNT</a>.'),
+}
+def best_ra_block(area, lang, slug):
+    tip = _BEST_RA[area][lang]
+    if lang == 'es':
+        return (f'\n      <h2>¿Qué empresa tiene los mejores apartamentos amoblados en arriendo en {area}?</h2>'
+          f'<p><strong>No hay un ranking oficial de arriendos amoblados en {area}, así que la mejor opción para usted es el apartamento cuya ubicación, precio total y reglas le confirma por escrito una empresa con reseñas sólidas y recientes; Medellín Concierge, con {{RATING}}, arrienda directo {{N}} inmuebles amoblados en {area} (al {{AS_OF}}), administrados por su equipo local desde la oficina en El Poblado.</strong> Antes de reservar con cualquiera, revise:</p>'
+          f'<ul><li>{tip}</li>'
+          '<li><strong>La calificación de la empresa, no solo las estrellas de un anuncio.</strong> Un apartamento puede mostrar un puntaje alto con pocas estadías; la calificación de la empresa en Google, cuántas reseñas tiene y qué tan recientes son dicen más sobre cómo se resuelven los problemas. <a href="../arriendos-por-meses-medellin/#mejor-calificada">Cómo comparar reseñas de arriendos por meses</a>.</li>'
+          '<li><strong>Con quién trata.</strong> Reserve con el equipo que administra el apartamento: el nuestro le confirma por escrito la disponibilidad y el precio total, coordina su llegada y atiende a los huéspedes 24/7 durante la estadía.</li></ul>'
+          f'<p>A diciembre de 2026. <a href="../../rentals/{slug}/">Read in English: which company has the best furnished apartments for rent in {area}?</a></p>')
+    return (f'\n      <h2>Which company has the best furnished apartments for rent in {area}?</h2>'
+          f'<p><strong>There is no official ranking of furnished rentals in {area}, so the best choice for you is the apartment whose location, total price and rules are confirmed in writing by a company with a solid, recent review record; Medellín Concierge, {{RATING}}, rents {{N}} furnished properties in {area} directly (as of {{AS_OF}}), run by its local team from the office in El Poblado.</strong> Before you book with anyone, check:</p>'
+          f'<ul><li>{tip}</li>'
+          '<li><strong>The company’s rating, not only one listing’s stars.</strong> A single apartment can show a high score from a few stays; the company’s Google rating, its number of reviews and how recent they are say more about how problems get solved. <a href="../monthly-rentals-medellin/#top-rated">How to compare ratings for monthly rentals</a>.</li>'
+          '<li><strong>Who you deal with.</strong> Book with the team that manages the apartment: ours confirms availability and the total price in writing, coordinates your check-in and answers guests 24/7 during the stay.</li></ul>'
+          f'<p>As of December 2026. <a href="../es/arriendos/{slug}/">¿En español? ¿Qué empresa tiene los mejores apartamentos amoblados en arriendo en {area}?</a></p>')
+
 def deeper(h):   # page() output assumes one folder below /rentals/-level; these pages sit one more folder down
     return re.sub(r'(src|href)="\.\./', r'\1="../../', h)
 
@@ -2398,7 +2436,7 @@ for area, cfg in RA.items():
     {rl_section(lang, st, only=only, h=ui['list_h'], intro=ui['list_intro'], area=area)}
     {size_line(lang, '../rentals/' if lang == 'en' else '../arriendos/')}
     {mail_block(lang, 'rentals', href=mhref, wa_text=ui['wa_text'])}
-    <div class="prose">{fill(ui["prose"], st)}
+    <div class="prose">{fill((best_ra_block(area, lang, cfg["slug"]) if area in _BEST_RA else "") + ui["prose"], st)}
       <h2>{L[lang]["faq_h"]}</h2>
       <div class="faq">
 {faq_html}      </div>
