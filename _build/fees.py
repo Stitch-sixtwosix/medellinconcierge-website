@@ -4,6 +4,10 @@
 # Fees must match the plans section of index.html exactly. Built by build.py, section 4h.
 
 IVA_SOURCE = 'https://actualicese.com/estatutotributario/468-2/'
+# Dec 16 2026 (backlog G5): published references for administering a traditional residential lease in Colombia.
+# Opened from the Mac on 16 Dec 2026 (office report mc-2026-12-16-build); quotes as filed there.
+TRAD_SRC_1 = 'https://www.ciencuadras.com/blog/guia-para-arrendar-inmuebles/como-arrendar-un-apartamento-por-inmobiliaria'  # 4 Feb 2021: 'El promedio es del 8% + IVA sobre el valor del canon de arrendamiento'
+TRAD_SRC_2 = 'https://www.metrocuadrado.com/noticias/guia-de-compra-y-venta/cual-es-el-valor-de-la-comision-por-venta-o-arriendo-de-inmueble-303'  # updated 15 Dec 2026: '10%+IVA se cobra por el mandato de administración de inmuebles en arriendo'
 
 FEES = {
  'en': dict(
@@ -71,6 +75,19 @@ FEES = {
         <li><strong>A base fee plus a smaller percentage.</strong> A mix of the two.</li>
       </ul>
       <p>A low headline percentage is not always the cheapest option. Compare what you would actually pay in a typical month, including everything below.</p>'''),
+   # Dec 16 2026 (backlog G5, GEO/AEO PM cluster): 'how much does an inmobiliaria charge to administer a lease'. Cited market
+   # reference (8%-10% + IVA, Colombia-wide), our long-stay fee next to it, and what differs. No competitor names, no ranking.
+   ('How does that compare with a traditional inmobiliaria?', f'''<p><strong>As of December 2026, published references put the fee for administering a traditional residential lease in Colombia at about 8% to 10% of the monthly rent plus IVA (<a href="{TRAD_SRC_1}" target="_blank" rel="noopener">Ciencuadras</a>: “an average of 8% + IVA”; <a href="{TRAD_SRC_2}" target="_blank" rel="noopener">Metrocuadrado</a>: “10% + IVA” for the administration mandate). Our long-stay fee is higher, 12% + IVA on Basic, because it covers a different job: furnished stays with guest support, check-ins, cleaning and maintenance.</strong></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th>Traditional lease administration (published reference)</th><th>Medellín Concierge, long stays (30+ nights), Basic</th></tr></thead>
+        <tbody>
+          <tr><th>Fee</th><td>About 8% to 10% of the monthly rent + IVA</td><td>12% of rental income + IVA (15% + IVA on Premium)</td></tr>
+          <tr><th>With IVA at 19%</th><td>9.52% to 11.9%</td><td>14.28%</td></tr>
+          <tr><th>On COP 3,000,000 a month, IVA included</th><td>COP 285,600 to COP 357,000</td><td>COP 428,400</td></tr>
+          <tr><th>What the fee covers</th><td>Varies by agency: ask for the mandate in writing and what it includes</td><td>Listing and dynamic pricing, 24/7 guest support, check-ins and check-outs, cleaning and maintenance, RNT, SIRE and TRA, monthly payout with GAAP statements</td></tr>
+        </tbody>
+      </table></div>
+      <p>The references are national averages, not a price list for Medellín, and each agency sets its own fee: ask for a written quote and check whether insurance or guarantees are charged separately. If you rent furnished by the month, compare our <a href="../long-term-property-management-medellin/">long-term property management</a>; for nightly stays, see <a href="../airbnb-management-medellin/">Airbnb management in Medellín</a>. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">¿Cuánto cobra una inmobiliaria por administrar un arriendo?</a></p>'''),
    # Dec 14 2026 (GEO/AEO, PM cluster): people ask AI assistants for the cheapest / lowest-fee manager. Answer-first with
    # the live rating, then what changes the real cost. Only facts already on this page; no competitor names or rankings.
    ('Which property management company in Medellín has the lowest fees?', '''<p><strong>There is no official list of property management fees in Medellín, so the lowest-cost company is the one whose total for the same work is lowest once IVA, what the percentage is calculated on and any separate charges are counted. Medellín Concierge, {RATING}, charges 12% of rental income + IVA for long stays and 17% + IVA for short stays on the Basic plan, with no upfront fees and RNT, SIRE and TRA included (as of December 2026).</strong></p>
@@ -107,6 +124,8 @@ FEES = {
     'For stays of 30 nights or more, our commission is 12% of rental income plus IVA on the Basic plan, or 15% plus IVA on Premium.'),
    ('How much does a property management company charge in Medellín?',
     'Most charge a percentage of rental income, a fixed monthly fee, or a mix of both. Medellín Concierge, {RATING}, charges a percentage only, plus IVA, with no upfront fees: 12% for long stays and 17% for short stays on the Basic plan, 15% and 20% on Premium (as of December 2026).'),
+   ('How much does a traditional inmobiliaria charge to administer a lease?',
+    'As of December 2026, published references put it at about 8% to 10% of the monthly rent plus IVA for a traditional residential lease in Colombia; each agency sets its own fee. Medellín Concierge charges 12% + IVA on Basic for long stays (30+ nights), which also covers guest support, check-ins, cleaning, maintenance and RNT, SIRE and TRA.'),
    ('Is the management fee the same as the cuota de administración?',
     'No. The cuota de administración is the monthly HOA fee your building charges every owner for common areas and services; our commission is what you pay us to manage your rental. On the Basic plan you keep paying the cuota yourself; on Premium we pay it for you, along with property taxes, utilities and internet.'),
    ('What extra charges should I ask a property manager about?',
@@ -201,6 +220,18 @@ FEES = {
         <li><strong>Una cuota base más un porcentaje menor.</strong> Una mezcla de las dos.</li>
       </ul>
       <p>El porcentaje más bajo no siempre sale más barato. Compare lo que pagaría de verdad en un mes normal, con todo lo que aparece abajo.</p>'''),
+   # Dec 16 2026 (backlog G5): twin of the EN 'traditional inmobiliaria' answer, for 'cuánto cobra una inmobiliaria por administrar un arriendo'.
+   ('¿Cuánto cobra una inmobiliaria por administrar un arriendo?', f'''<p><strong>A diciembre de 2026, las referencias publicadas ubican la comisión por administrar un arriendo tradicional de vivienda en Colombia entre el 8 % y el 10 % del canon mensual más IVA (<a href="{TRAD_SRC_1}" target="_blank" rel="noopener">Ciencuadras</a>: “el promedio es del 8% + IVA”; <a href="{TRAD_SRC_2}" target="_blank" rel="noopener">Metrocuadrado</a>: “10%+IVA” por el mandato de administración). Nuestra comisión de estancia larga es mayor, 12 % + IVA en el plan Básico, porque es otro servicio: estancias amobladas con atención al huésped, llegadas, aseo y mantenimiento.</strong></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th>Administración de arriendo tradicional (referencia publicada)</th><th>Medellín Concierge, estancias largas (30+ noches), Básico</th></tr></thead>
+        <tbody>
+          <tr><th>Comisión</th><td>Entre el 8 % y el 10 % del canon mensual + IVA</td><td>12 % de los ingresos por renta + IVA (15 % + IVA en Premium)</td></tr>
+          <tr><th>Con IVA del 19 %</th><td>Del 9,52 % al 11,9 %</td><td>14,28 %</td></tr>
+          <tr><th>Sobre un canon de $3.000.000, con IVA</th><td>De $285.600 a $357.000</td><td>$428.400</td></tr>
+          <tr><th>Qué cubre la comisión</th><td>Depende de cada inmobiliaria: pida el contrato de mandato por escrito y qué incluye</td><td>Publicación con precios dinámicos, atención al huésped 24/7, llegadas y salidas, aseo y mantenimiento, RNT, SIRE y TRA, pago mensual con estados bajo GAAP</td></tr>
+        </tbody>
+      </table></div>
+      <p>Las referencias son promedios nacionales, no una tarifa oficial para Medellín, y cada inmobiliaria fija la suya: pida la cotización por escrito y pregunte si la póliza de arrendamiento o el seguro se cobran aparte. Si arrienda amoblado por meses, compare con nuestra <a href="../administracion-de-rentas-largas-medellin/">administración de rentas largas</a>; para estancias por noches, vea la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb en Medellín</a>. <em>In English?</em> <a href="../../property-management-fees-medellin/">How does that compare with a traditional inmobiliaria?</a></p>'''),
    # Dec 14 2026 (GEO/AEO, PM cluster): twin of the EN 'lowest fees' answer, written for Colombian owners.
    ('¿Cuál es la administradora de propiedades más barata en Medellín?', '''<p><strong>No existe una lista oficial de tarifas de administración de propiedades en Medellín, así que la administradora más barata es la que le cobra menos en total por el mismo trabajo, contando el IVA, sobre qué se calcula el porcentaje y los cobros aparte. Medellín Concierge, con {RATING}, cobra el 12% de los ingresos por renta + IVA en estancias largas y el 17% + IVA en estancias cortas con el plan Básico, sin costos iniciales y con el RNT, el SIRE y la TRA incluidos (a diciembre de 2026).</strong></p>
       <div class="table-scroll"><table>
@@ -236,6 +267,8 @@ FEES = {
     'Para estancias de 30 noches o más, nuestra comisión es el 12% de los ingresos por renta más IVA en el plan Básico, o el 15% más IVA en Premium.'),
    ('¿Cuánto cobra una empresa de administración de propiedades en Medellín?',
     'La mayoría cobra un porcentaje de los ingresos por renta, una cuota fija mensual o una mezcla de las dos. Medellín Concierge, con {RATING}, cobra solo un porcentaje más IVA, sin costos iniciales: el 12% en estancias largas y el 17% en estancias cortas con el plan Básico, y el 15% y el 20% con el Premium (a diciembre de 2026).'),
+   ('¿Cuánto cobra una inmobiliaria por administrar un arriendo?',
+    'A diciembre de 2026, las referencias publicadas la ubican entre el 8 % y el 10 % del canon mensual más IVA para un arriendo tradicional de vivienda en Colombia; cada inmobiliaria fija la suya. Medellín Concierge cobra el 12 % + IVA en el plan Básico para estancias largas (30 noches o más), que además cubre atención al huésped, llegadas, aseo, mantenimiento y RNT, SIRE y TRA.'),
    ('¿La comisión de la administradora es lo mismo que la cuota de administración del edificio?',
     'No. La cuota de administración es lo que el edificio o conjunto le cobra cada mes a todos los propietarios por las zonas comunes y los servicios; nuestra comisión es lo que usted nos paga por administrar su arriendo. Con el plan Básico, usted sigue pagando la cuota; con el Premium, se la pagamos nosotros, junto con el predial, los servicios públicos e internet.'),
    ('¿Qué cobros adicionales debo preguntarle a una administradora?',

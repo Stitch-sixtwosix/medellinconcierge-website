@@ -4004,6 +4004,14 @@ llms += ['## Questions people ask', '',
     f"- ¿Cuánto cuesta la administración de un apartamento en Medellín? Con {B['name']}: plan Básico 12% + IVA de los "
     f"ingresos por renta en estadías de 30 noches o más y 17% + IVA en estadías cortas; plan Premium 15% + IVA y 20% + IVA. "
     f"Sin costos iniciales. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
+    f"- How much does a traditional inmobiliaria charge to administer a lease in Colombia? As of December 2026, published "
+    f"references put it at about 8% to 10% of the monthly rent + IVA (Ciencuadras; Metrocuadrado); each agency sets its own. "
+    f"{B['name']}'s long-stay fee is 12% + IVA on Basic and also covers guest support, check-ins, cleaning, maintenance and "
+    f"RNT, SIRE and TRA. {SITE}property-management-fees-medellin/",
+    f"- ¿Cuánto cobra una inmobiliaria por administrar un arriendo? A diciembre de 2026, las referencias publicadas la ubican "
+    f"entre el 8% y el 10% del canon mensual + IVA (Ciencuadras; Metrocuadrado); cada inmobiliaria fija la suya. En "
+    f"{B['name']}, la estancia larga cuesta 12% + IVA en el plan Básico e incluye atención al huésped, llegadas, aseo, "
+    f"mantenimiento y RNT, SIRE y TRA. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
     f"- Does {B['name']} manage buildings or residential complexes (propiedad horizontal)? No: it manages furnished "
     f"apartments and houses rented by the night or by the month; a building's common areas are run by its own propiedad "
     f"horizontal administration, a different service. {SITE}",
