@@ -4222,6 +4222,19 @@ llms += ['## Questions people ask', '',
     f"escrito y organice la entrega con la nueva administradora antes de la fecha de terminación, para que las reservas, "
     f"las llaves y los registros pasen sin quedar en el aire. {B['name']}, con {rating_text('es')}, no cobra costos "
     f"iniciales por recibir su inmueble. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- What should a property management contract in Medellín include? The fee and what it is a percentage of, plus "
+    f"IVA and any upfront cost; the services included; a fixed payout date; monthly statements; the repair amount that "
+    f"needs the owner's approval; who manages the RNT, SIRE and TRA; how guest damage is handled; and the notice period "
+    f"and handover. {B['name']}, {rating_text('en')}, charges from 12% of rental income + IVA with no upfront fees and "
+    f"pays within the first 5 business days of each month. As of December 2026; a checklist, not legal advice. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Qué debe incluir un contrato de administración de propiedades en Medellín? La comisión y sobre qué se calcula, "
+    f"el IVA y si hay costos iniciales; los servicios incluidos; un día fijo de pago; el estado de cuenta mensual; el "
+    f"tope desde el cual una reparación necesita la aprobación del propietario; quién gestiona el RNT, el SIRE y la TRA; "
+    f"cómo se manejan los daños de huéspedes, y el preaviso y la entrega. {B['name']}, con {rating_text('es')}, cobra "
+    f"desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles "
+    f"de cada mes. A diciembre de 2026; es una lista de chequeo, no asesoría legal. "
+    f"{SITE}es/administracion-de-propiedades-medellin/",
     f"- How does rental property management work in Medellín, month by month? The manager lists and prices the "
     f"furnished apartment, looks after guests or monthly tenants, cleaning and repairs (repairs above a limit agreed in "
     f"advance need the owner's approval), and pays the previous month's earnings net of fees and expenses. With "
