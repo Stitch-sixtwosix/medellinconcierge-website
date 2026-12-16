@@ -3162,15 +3162,37 @@ for path, post_html, lang in RENTER_POST_WRITES:
 T = {
  'en': dict(slug='team', home='Home', crumb='Team',
             title='Meet the Team | Medellín Concierge',
-            desc='Meet the Medellín Concierge team: the managers who look after your property, your guests and your monthly statements in Medellín, Colombia.',
+            desc='Meet the Medellín Concierge team in El Poblado and check the company yourself: legal name, NIT, office, Google rating and how to reach us.',
             h1='Meet the team',
             lead='<strong>Medellín Concierge (Medellín Concierge S.A.S.) is led by its {LEADERS}, with a team for operations, property care, guests, accounting and legal at our office in El Poblado, Medellín, {RATING}.</strong> These are the people who manage your property, look after your guests and keep your accounts in order. Together we run <a href="../">property management in Medellín</a>, from <a href="../airbnb-management-medellin/">Airbnb management</a> to <a href="../long-term-property-management-medellin/">long-term rentals</a>, and rent out the <a href="../rentals/">furnished apartments we manage</a> by the month or by the night. <em>¿En español?</em> <a href="../es/equipo/">Conozca a nuestro equipo</a>.',
+            verify_h='Is Medellín Concierge a legitimate company, and how can I check it?',
+            verify_p='<p><strong>Yes: Medellín Concierge is Medellín Concierge S.A.S. (NIT {NIT}), a Colombian company you can look up in the RUES business register, with an office at {ADDR}, {RATING}.</strong> Owners hire it for property management in Medellín and renters book the furnished apartments it manages directly. Before you sign or pay anyone, check these facts yourself:</p>{FACTS}<p>See also our <a href="../property-management-fees-medellin/">fees</a>, <a href="../rental-property-management-medellin/">how rental property management works</a>, <a href="../monthly-rentals-medellin/#avoid-scams">how to avoid rental scams</a> and the <a href="../faq/">FAQ</a>.</p>',
+            faq_h='Questions about Medellín Concierge',
+            faq=[('Is Medellín Concierge a real, legitimate company?',
+                  'Yes. Medellín Concierge S.A.S. (NIT {NIT}) is a Colombian company you can look up in the <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a> business register, with an office at {ADDR}, {RATING}. You can reach it at {TEL} (WhatsApp too) or <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+                 ('Who runs Medellín Concierge?',
+                  'Medellín Concierge is led by its {LEADERS}, with a team for operations, property care, guests, accounting and legal at the office in El Poblado. Every person and their role is listed on this page.'),
+                 ('Where is Medellín Concierge’s office?',
+                  'At {ADDR}. The team manages properties in El Poblado, Laureles, Envigado, Sabaneta and the rest of Medellín.'),
+                 ('How do I contact Medellín Concierge about managing my property or renting an apartment?',
+                  'Owners: <a href="../#contact">request a free consultation</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>; property management starts from 12% + IVA of rental income, with no upfront fees. Renters: browse the <a href="../rentals/">furnished apartments for rent in Medellín</a> and email your dates, or write on WhatsApp at {TEL}. We answer in English or Spanish.')],
             cta_h='Talk to our team', cta_p='Get a free consultation, an income estimate and a management proposal.'),
  'es': dict(slug='es/equipo', home='Inicio', crumb='Equipo',
             title='Nuestro equipo | Medellín Concierge',
-            desc='Conozca al equipo de Medellín Concierge: quienes cuidan su propiedad, atienden a sus huéspedes y preparan sus estados mensuales en Medellín.',
+            desc='Conozca al equipo de Medellín Concierge en El Poblado y verifique la empresa: razón social, NIT, oficina, calificación en Google y contacto.',
             h1='Conozca a nuestro equipo',
             lead='<strong>Medellín Concierge (Medellín Concierge S.A.S.) la dirigen {LEADERS} con un equipo de operaciones, cuidado de las propiedades, huéspedes, contabilidad y legal en nuestra oficina de El Poblado, Medellín, con {RATING}.</strong> Son las personas que administran su propiedad, atienden a sus huéspedes y llevan sus cuentas en orden. Juntos hacemos la <a href="../administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a>, desde la <a href="../administracion-de-airbnb-medellin/">administración de Airbnb</a> hasta las <a href="../administracion-de-rentas-largas-medellin/">rentas largas</a>, y arrendamos los <a href="../arriendos/">apartamentos amoblados que administramos</a> por meses o por días. <em>In English?</em> <a href="../../team/">Meet the team</a>.',
+            verify_h='¿Medellín Concierge es una empresa confiable y cómo la puedo verificar?',
+            verify_p='<p><strong>Sí: Medellín Concierge es Medellín Concierge S.A.S. (NIT {NIT}), una empresa colombiana que puede consultar en el RUES, con oficina en {ADDR}, y tiene {RATING}.</strong> Los propietarios la contratan para la administración de su propiedad en Medellín y quienes buscan arriendo reservan directo los apartamentos amoblados que administra. Antes de firmar o pagarle a alguien, verifique usted mismo estos datos:</p>{FACTS}<p>Vea también nuestras <a href="../tarifas-administracion-de-propiedades-medellin/">tarifas</a>, <a href="../administracion-de-inmuebles-medellin/">cómo funciona la administración de inmuebles</a>, <a href="../arriendos-por-meses-medellin/#evitar-estafas">cómo evitar estafas al arrendar</a> y las <a href="../preguntas-frecuentes/">preguntas frecuentes</a>.</p>',
+            faq_h='Preguntas sobre Medellín Concierge',
+            faq=[('¿Medellín Concierge es una empresa real y confiable?',
+                  'Sí. Medellín Concierge S.A.S. (NIT {NIT}) es una empresa colombiana que puede consultar en el <a href="https://ruesfront.rues.org.co/" target="_blank" rel="noopener">RUES</a>, con oficina en {ADDR}, y tiene {RATING}. La encuentra en el {TEL} (también por WhatsApp) o en <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+                 ('¿Quién dirige Medellín Concierge?',
+                  'Medellín Concierge la dirigen {LEADERS} con un equipo de operaciones, cuidado de las propiedades, huéspedes, contabilidad y legal en la oficina de El Poblado. En esta página está cada persona con su cargo.'),
+                 ('¿Dónde queda la oficina de Medellín Concierge?',
+                  'En {ADDR}. El equipo administra propiedades en El Poblado, Laureles, Envigado, Sabaneta y el resto de Medellín.'),
+                 ('¿Cómo contacto a Medellín Concierge para administrar mi propiedad o arrendar un apartamento?',
+                  'Si es propietario: <a href="../#contact">solicite una consulta gratuita</a> o escriba a <a href="mailto:{EMAIL}">{EMAIL}</a>; la administración arranca desde el 12% + IVA de los ingresos por renta, sin costos iniciales. Si busca arriendo: mire los <a href="../arriendos/">apartamentos amoblados en arriendo en Medellín</a> y escríbanos sus fechas, o por WhatsApp al {TEL}. Le atendemos en español o en inglés.')],
             cta_h='Hable con nuestro equipo', cta_p='Solicite una consulta gratuita, una estimación de ingresos y una propuesta de administración.'),
 }
 
@@ -3190,6 +3212,20 @@ for lang in LANGS:
     lead_txt = ui['lead'].replace('{RATING}', rating_link(lang)).replace('{LEADERS}', (
         ' y '.join(f"su {m['role'][lang].lower()}, {m['name']}," for m in leaders) if lang == 'es'
         else ' and '.join(f"{m['role'][lang].lower()} {m['name']}" for m in leaders)))
+    # Dec 16 2026 (GEO/AEO, entity trust): 'is Medellín Concierge legitimate / how to check' answered on the page
+    # llms.txt points to for it, with the shared facts table and a FAQPage, all from site_config + team.py.
+    B = BUSINESS
+    addr = f'{B["street"]}, {B["locality"]}'
+    tel = f'<a href="tel:{B["telephone"].replace(" ", "")}">{B["telephone"]}</a>'
+    def fill(t):
+        return (t.replace('{RATING}', rating_link(lang)).replace('{NIT}', B['tax_id']).replace('{ADDR}', addr)
+                 .replace('{TEL}', tel).replace('{EMAIL}', B['email']).replace('{FACTS}', facts_table(lang))
+                 .replace('{LEADERS}', leaders_txt))
+    leaders_txt = (' y '.join(f"su {m['role'][lang].lower()}, {m['name']}," for m in leaders) if lang == 'es'
+                   else ' and '.join(f"{m['role'][lang].lower()} {m['name']}" for m in leaders))
+    verify_html = fill(ui['verify_p'])
+    tfaq = [(q, fill(a)) for q, a in ui['faq']]
+    tfaq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in tfaq)
     cards_html = ''
     for m in TEAM:
         has_photo = os.path.exists(os.path.join(ROOT, 'assets', 'team', m['photo'] + '.webp'))
@@ -3210,6 +3246,11 @@ for lang in LANGS:
   <div class="wrap">
     <div class="team-grid">
 {cards_html}    </div>
+    <h2 id="{'verificar' if lang == 'es' else 'verify'}">{ui["verify_h"]}</h2>
+    {verify_html}
+    <h2>{ui["faq_h"]}</h2>
+    <div class="faq">
+{tfaq_html}    </div>
     <aside class="article-cta">
       <h2>{ui["cta_h"]}</h2>
       <p>{ui["cta_p"]}</p>
@@ -3227,6 +3268,8 @@ for lang in LANGS:
                             if os.path.exists(os.path.join(ROOT, 'assets', 'team', m['photo'] + '.webp')) else {})} for m in TEAM]},
         {**business(lang), **({'founder': [{'@id': pid(m)} for m in TEAM if m['role']['en'] == 'Founder']} if any(m['role']['en'] == 'Founder' for m in TEAM) else {}),
          'employee': [{'@id': pid(m)} for m in TEAM]},
+        {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'about': {'@id': business_id()}, 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in tfaq]},
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])]}
     en_href, es_href = (('./', '../es/equipo/') if lang == 'en' else ('../../team/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=ui['desc'], en_url=en_url, es_url=es_url,
