@@ -4278,7 +4278,76 @@ llms += ['## Questions people ask', '',
     f"(nombre o razón social y NIT, consultable en el RUES) y tener por escrito el precio, las fechas y lo que incluye; "
     f"desconfíe de precios muy por debajo de apartamentos parecidos y de quien le afane para pagar. {B['name']} "
     f"({B['legal_name']}, NIT {B['tax_id']}), con {rating_text('es')}, se lo confirma por escrito antes de que pague. "
-    f"{SITE}es/arriendos-por-meses-medellin/#evitar-estafas", '']
+    f"{SITE}es/arriendos-por-meses-medellin/#evitar-estafas",
+    # Dec 17 2026 (GEO/AEO, both clusters): question H2s on the main owner and renter pages that had no llms.txt
+    # answer yet, EN + ES, in the same words as the pages; rating from rating_text(), areas and dates from the feed.
+    f"- How do I choose the best property management company in Medellín? There is no official ranking, so choose the "
+    f"company that answers six questions clearly and in writing: what the fee is a percentage of, what it includes, when you "
+    f"get paid, who handles the RNT, SIRE and TRA, what real owners and guests say in reviews, and who acts on the ground "
+    f"when something breaks. {B['name']} is a property management company with an office in El Poblado, "
+    f"{rating_text('en')}. {SITE}rental-property-management-medellin/",
+    f"- ¿Cómo elegir la mejor empresa de administración de propiedades en Medellín? No existe un ranking oficial, así que "
+    f"elija la que le responda con claridad, y por escrito, seis preguntas: sobre qué se calcula la comisión, qué incluye, "
+    f"cuándo le pagan, quién gestiona el RNT, el SIRE y la TRA, qué dicen en las reseñas los propietarios y huéspedes reales, "
+    f"y quién responde en sitio cuando algo se daña. {B['name']} es una empresa de administración de propiedades con oficina "
+    f"en El Poblado, con {rating_text('es')}. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- What does a property management company do in Medellín? It runs your furnished apartment or house as a rental "
+    f"business for you: it lists and prices the property, looks after the guests, coordinates cleaning and maintenance, "
+    f"handles the registrations and pays you once a month. That is what {B['name']} includes, {rating_text('en')}. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Qué hace una empresa de administración de propiedades en Medellín? Arrienda y opera su apartamento o casa por "
+    f"usted: publica y vende el calendario, atiende a los huéspedes, coordina el aseo y las reparaciones, lleva los registros "
+    f"y le paga cada mes con un informe. No es lo mismo que el administrador del edificio, que maneja las zonas comunes. "
+    f"{B['name']} lo hace con {rating_text('es')}. {SITE}es/administracion-de-propiedades-medellin/",
+    f"- How does a property owner who lives abroad get paid? With {B['name']}, the previous month's earnings are paid "
+    f"within the first 5 business days, net of the management fee and expenses, with GAAP statements in the owner portal. "
+    f"No upfront fees: the commission is a percentage of rental income, plus IVA. {SITE}property-management-colombia/",
+    f"- ¿Cómo recibe sus pagos un propietario que vive en el exterior? Con {B['name']}, lo del mes anterior se paga en los "
+    f"primeros 5 días hábiles, descontando la comisión y los gastos, con estados financieros bajo GAAP en el portal del "
+    f"propietario. Sin cobros por adelantado: la comisión es un porcentaje de la renta, más IVA. "
+    f"{SITE}es/administracion-de-propiedades-colombia/",
+    f"- How is the nightly rate for an Airbnb in Medellín set? With dynamic pricing: {B['name']} adjusts the nightly rate "
+    f"by season, events and local demand, and tunes minimum stays and weekly or monthly discounts so the calendar fills "
+    f"without underpricing peak dates. {SITE}airbnb-management-medellin/",
+    f"- ¿Cómo se define la tarifa por noche de un Airbnb en Medellín? Con precios dinámicos: {B['name']} ajusta la tarifa "
+    f"por noche según temporada, eventos y demanda local, y calibra las estancias mínimas y los descuentos semanales o "
+    f"mensuales para llenar el calendario sin regalar las fechas de mayor demanda. {SITE}es/administracion-de-airbnb-medellin/",
+    f"- Is it better to rent a furnished apartment in Medellín directly or through a platform? Rent directly from the "
+    f"manager when you want to agree the total price, dates and rules in writing with the team that runs the apartment, who "
+    f"also answer during your stay; a booking platform suits a few nights under its own payment and cancellation rules; a "
+    f"listings portal mostly puts you in touch with an owner or a real estate agency. {B['name']} rents furnished apartments "
+    f"directly, {rating_text('en')}. {SITE}rentals/#direct-or-platform",
+    f"- ¿Conviene arrendar un apartamento amoblado en Medellín directo o por una plataforma? Directo con la administradora "
+    f"cuando quiera acordar por escrito el precio total, las fechas y las reglas con el equipo que maneja el apartamento, que "
+    f"además le responde durante la estadía; una plataforma de reservas sirve para unas pocas noches con sus propias reglas de "
+    f"pago y cancelación; un portal inmobiliario sobre todo lo pone en contacto con un propietario o una inmobiliaria. "
+    f"{B['name']} arrienda amoblados directo, con {rating_text('es')}. {SITE}es/arriendos/#directo-o-plataforma",
+    f"- Which neighborhood in Medellín is best for a one-month stay? It depends on how you want to live: El Poblado has the "
+    f"most restaurants, cafés and coworking spaces; Laureles is flat, residential and local; Envigado is quieter and good for "
+    f"everyday life. As of {_qe['{AS_OF}']}, {B['name']}'s monthly apartments are in {_qe['{MONTH_AREAS}']}. "
+    f"{SITE}monthly-rentals-medellin/#best-area",
+    f"- ¿Qué barrio de Medellín es mejor para quedarse un mes? Depende de cómo quiera vivir: El Poblado tiene la mayor oferta "
+    f"de restaurantes, cafés y espacios de coworking; Laureles es plano, residencial y de barrio; Envigado es más tranquilo y "
+    f"bueno para el día a día. Al {_qs['{AS_OF}']}, los apartamentos por meses de {B['name']} están en {_qs['{MONTH_AREAS}']}. "
+    f"{SITE}es/arriendos-por-meses-medellin/#mejor-barrio",
+    f"- What is a mid-term rental in Medellín? A furnished apartment rented for one month or several, ready to live in from "
+    f"the day you arrive; it suits remote workers, people relocating, work assignments and families on a long visit. "
+    f"{B['name']}'s monthly listings show the price per month and a one-time cleaning fee. {SITE}monthly-rentals-medellin/#mid-term",
+    f"- ¿Qué es un arriendo de mediano plazo en Medellín? Un apartamento amoblado que se arrienda por uno o varios meses, "
+    f"listo para vivir desde el día en que llega; le sirve a quien trabaja en remoto, a quien se está trasladando, a "
+    f"asignaciones de trabajo y a familias de visita larga. Los arriendos por meses de {B['name']} muestran el precio mensual "
+    f"y una tarifa de aseo única. {SITE}es/arriendos-por-meses-medellin/#mediano-plazo",
+    f"- Is it legal to rent an apartment by the night in Medellín? Yes, as a tourist rental: as of December 2026, an "
+    f"apartment rented by the night in Colombia needs a Registro Nacional de Turismo (RNT), foreign guests are reported to "
+    f"Migración Colombia through SIRE, and the building's reglamento de propiedad horizontal has to allow short stays; rules "
+    f"can change, so owners should confirm with a qualified professional. {B['name']} handles RNT and SIRE for the apartments "
+    f"it manages (compliance management, not legal advice). {SITE}short-term-rentals-medellin/#legal",
+    f"- ¿Es legal arrendar un apartamento por días en Medellín? Sí, como vivienda turística: a diciembre de 2026, un "
+    f"apartamento que se arrienda por noches en Colombia necesita el Registro Nacional de Turismo (RNT), los huéspedes "
+    f"extranjeros se reportan a Migración Colombia por SIRE y el reglamento de propiedad horizontal tiene que permitir la "
+    f"renta corta; las normas pueden cambiar, así que el propietario debe confirmarlo con un profesional calificado. "
+    f"{B['name']} gestiona el RNT y el SIRE de los apartamentos que administra (gestión de registros, no asesoría legal). "
+    f"{SITE}es/apartamentos-por-dias-medellin/#legal", '']
 # Renters get their own section (backlog R10): a dated summary from the HostFlow feed, then each rentals page with its
 # Spanish twin and one factual line (counts and prices as of the feed date), then the renter guides.
 RENT_TOP = {SITE + 'rentals/', SITE + 'monthly-rentals-medellin/', SITE + 'short-term-rentals-medellin/', SITE + f'rentals/{BR2_SLUG["en"]}/', SITE + f'rentals/{BR3_SLUG["en"]}/', SITE + f'rentals/{BR1_SLUG["en"]}/', SITE + f'rentals/{AC_SLUG["en"]}/', SITE + f'rentals/{PK_SLUG["en"]}/'}
