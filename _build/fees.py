@@ -4,6 +4,8 @@
 # Fees must match the plans section of index.html exactly. Built by build.py, section 4h.
 
 IVA_SOURCE = 'https://actualicese.com/estatutotributario/468-2/'
+# Dec 17 2026: Ley 675 de 2001 (propiedad horizontal; owners pay the expensas comunes), same copy the site already cites.
+LEY_675_SOURCE = 'https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/ley_0675_2001.pdf'
 # Dec 16 2026 (backlog G5): published references for administering a traditional residential lease in Colombia.
 # Opened from the Mac on 16 Dec 2026 (office report mc-2026-12-16-build); quotes as filed there.
 TRAD_SRC_1 = 'https://www.ciencuadras.com/blog/guia-para-arrendar-inmuebles/como-arrendar-un-apartamento-por-inmobiliaria'  # 4 Feb 2021: 'El promedio es del 8% + IVA sobre el valor del canon de arrendamiento'
@@ -103,6 +105,22 @@ FEES = {
         </tbody>
       </table></div>
       <p>A lower fee only saves you money if the property earns the same: pricing, reviews and empty nights also change what you keep. To see how to judge a manager on reviews, read <a href="../rental-property-management-medellin/">which is the top-rated property management company in Medellín</a>; for a first income estimate, use our <a href="../airbnb-revenue-calculator/">revenue calculator</a>. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">¿Cuál es la administradora de propiedades más barata en Medellín?</a></p>'''),
+   ('Besides the management fee, what does it cost to rent out an apartment in Medellín?', '''<p><strong>Besides the management fee, an owner renting out an apartment in Medellín budgets for the booking platform’s fees, cleaning supplies and linens, repairs, the building’s cuota de administración, property tax (predial), utilities, internet and income tax on the rent. With Medellín Concierge, {RATING}, the fee is 12% to 20% + IVA with no upfront fees, and on Premium we pay the property bills for you.</strong> Who pays what, as of December 2026:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Cost</th><th>What it is</th><th>With Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>Management fee</th><td>A commission on rental income</td><td>12% (30+ nights) or 17% (short stays) on Basic, 15% or 20% on Premium, taken from the monthly payout; no setup fee</td></tr>
+          <tr><th>IVA on the fee</th><td>Colombian VAT, 19% on the commission, not on the rent (<a href="''' + IVA_SOURCE + '''" target="_blank" rel="noopener">Estatuto Tributario, art. 468</a>)</td><td>Added to our commission and shown in your GAAP statement</td></tr>
+          <tr><th>Booking platform fees</th><td>What Airbnb, Booking.com, Expedia or VRBO charge on each booking</td><td>Set by each platform, not by us</td></tr>
+          <tr><th>Cleaning, toiletries and linens</th><td>Turnovers between stays and the supplies guests use</td><td>We coordinate and supervise the cleaning; any additional cost, such as a deep clean or new supplies, is discussed with you in advance</td></tr>
+          <tr><th>Repairs and maintenance</th><td>Fixes with local providers</td><td>Repairs above a limit you agree with us need your approval first</td></tr>
+          <tr><th>Cuota de administración (HOA fee)</th><td>What your building charges every owner each month for common areas and services (<a href="''' + LEY_675_SOURCE + '''" target="_blank" rel="noopener">Ley 675 de 2001</a>)</td><td>Basic: you pay it. Premium: we pay it for you</td></tr>
+          <tr><th>Property tax (predial)</th><td>The municipal tax on the property</td><td>Basic: you pay it. Premium: we pay it for you</td></tr>
+          <tr><th>Utilities and internet</th><td>Water, power, gas and Wi-Fi for guests</td><td>Basic: you pay them. Premium: we pay them for you, with a monthly accounting report</td></tr>
+          <tr><th>Income tax on the rent</th><td>Tax on what the property earns</td><td>Your own obligation: we do not give tax advice, so confirm it with a qualified accountant</td></tr>
+        </tbody>
+      </table></div>
+      <p>To see how much of the income is left after our fee and its IVA, read <a href="../airbnb-revenue-calculator/">how much of my Airbnb income do I keep</a>; to start from what the property could earn, the same page has our revenue calculator. Tax rules can change: this is how things stand as of December 2026, so confirm your own obligations with a qualified professional. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">Además de la comisión, ¿qué gastos tiene arrendar un apartamento en Medellín?</a></p>'''),
    ('What extra charges should you ask a property manager about?', '''<p><strong>Before you sign, ask any manager about IVA, setup fees, cleaning and repair markups, supplies, registrations, payout timing and how to end the contract, and get the answers in writing.</strong> Our answers:</p>
       <ul>
         <li><strong>IVA:</strong> is the quoted percentage before or after IVA? Ours is before: IVA is added.</li>
@@ -128,6 +146,8 @@ FEES = {
     'As of December 2026, published references put it at about 8% to 10% of the monthly rent plus IVA for a traditional residential lease in Colombia; each agency sets its own fee. Medellín Concierge charges 12% + IVA on Basic for long stays (30+ nights), which also covers guest support, check-ins, cleaning, maintenance and RNT, SIRE and TRA.'),
    ('Is the management fee the same as the cuota de administración?',
     'No. The cuota de administración is the monthly HOA fee your building charges every owner for common areas and services; our commission is what you pay us to manage your rental. On the Basic plan you keep paying the cuota yourself; on Premium we pay it for you, along with property taxes, utilities and internet.'),
+   ('Besides the management fee, what costs does an owner pay to rent out an apartment in Medellín?',
+    'The booking platform’s fees, cleaning supplies and linens, repairs, the building’s cuota de administración, property tax (predial), utilities, internet and income tax on the rent. With Medellín Concierge, {RATING}, the fee is 12% to 20% of rental income + IVA with no upfront fees; on Premium we pay the cuota, predial, utilities and internet for you. As of December 2026; confirm tax with a qualified accountant.'),
    ('What extra charges should I ask a property manager about?',
     'Ask whether IVA is included, whether there are setup fees, markups on cleaning or repairs, who pays for supplies and deep cleans, whether RNT, SIRE and TRA are included, how often you are paid and how to end the contract. With us IVA is added, there are no upfront fees, extra costs are agreed with you in advance and registrations are included in both plans.'),
    ('Is IVA included in your percentages?',
@@ -246,6 +266,22 @@ FEES = {
         </tbody>
       </table></div>
       <p>Una comisión más baja solo le ahorra plata si el inmueble genera lo mismo: los precios, las reseñas y las noches vacías también cambian lo que a usted le queda. Para saber cómo evaluar una administradora por sus reseñas, lea <a href="../administracion-de-inmuebles-medellin/">cuál es la administradora de inmuebles mejor calificada en Medellín</a>; para un primer estimado de ingresos, use nuestra <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a>. <em>In English?</em> <a href="../../property-management-fees-medellin/">Which property management company in Medellín has the lowest fees?</a></p>'''),
+   ('Además de la comisión, ¿qué gastos tiene arrendar un apartamento en Medellín?', '''<p><strong>Además de la comisión de la administradora, quien arrienda un apartamento en Medellín debe contar con las comisiones de la plataforma de reservas, los artículos de aseo y la lencería, las reparaciones, la cuota de administración del edificio, el predial, los servicios públicos, el internet y el impuesto de renta. Con Medellín Concierge, con {RATING}, la comisión va del 12% al 20% + IVA, sin costos iniciales, y en Premium le pagamos las cuentas del inmueble.</strong> Quién paga qué, a diciembre de 2026:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Gasto</th><th>Qué es</th><th>Con Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>Comisión de administración</th><td>Un porcentaje de los ingresos por renta</td><td>12% (30+ noches) o 17% (renta corta) en el plan Básico, 15% o 20% en Premium, descontado del pago mensual; sin cobro de vinculación</td></tr>
+          <tr><th>IVA de la comisión</th><td>El 19% sobre la comisión, no sobre el arriendo (<a href="''' + IVA_SOURCE + '''" target="_blank" rel="noopener">Estatuto Tributario, art. 468</a>)</td><td>Se suma a nuestra comisión y aparece en su estado bajo GAAP</td></tr>
+          <tr><th>Comisiones de la plataforma</th><td>Lo que cobran Airbnb, Booking.com, Expedia o VRBO por cada reserva</td><td>Las fija cada plataforma, no nosotros</td></tr>
+          <tr><th>Aseo, artículos de aseo y lencería</th><td>La limpieza entre estadías y los insumos que usan los huéspedes</td><td>Coordinamos y supervisamos el aseo; cualquier costo adicional, como una limpieza profunda o la reposición de insumos, se le consulta con anticipación</td></tr>
+          <tr><th>Reparaciones y mantenimiento</th><td>Arreglos con proveedores locales</td><td>Las reparaciones que superen el límite acordado con usted las aprueba usted primero</td></tr>
+          <tr><th>Cuota de administración</th><td>Lo que el edificio o conjunto le cobra cada mes a todos los propietarios por las zonas comunes y los servicios (<a href="''' + LEY_675_SOURCE + '''" target="_blank" rel="noopener">Ley 675 de 2001</a>)</td><td>Básico: la paga usted. Premium: se la pagamos nosotros</td></tr>
+          <tr><th>Predial</th><td>El impuesto municipal sobre el inmueble</td><td>Básico: lo paga usted. Premium: se lo pagamos nosotros</td></tr>
+          <tr><th>Servicios públicos e internet</th><td>Agua, energía, gas y wifi para los huéspedes</td><td>Básico: los paga usted. Premium: se los pagamos nosotros, con un reporte contable mensual</td></tr>
+          <tr><th>Impuesto de renta</th><td>El impuesto sobre lo que produce el inmueble</td><td>Es una obligación suya: no damos asesoría tributaria, así que confírmela con un contador</td></tr>
+        </tbody>
+      </table></div>
+      <p>Para ver cuánto le queda de los ingresos después de nuestra comisión y su IVA, lea <a href="../calculadora-ingresos-airbnb-medellin/">cuánto me queda de lo que gana mi Airbnb</a>; en esa misma página está la calculadora para estimar lo que podría generar su inmueble. Las normas tributarias cambian: así están las cosas a diciembre de 2026, de modo que confirme sus obligaciones con un profesional calificado. <em>In English?</em> <a href="../../property-management-fees-medellin/">Besides the management fee, what does it cost to rent out an apartment in Medellín?</a></p>'''),
    ('¿Qué cobros adicionales debe preguntarle a una administradora?', '''<p><strong>Antes de firmar, pregúntele a cualquier administradora por el IVA, la vinculación, los recargos en aseo y reparaciones, los insumos, los registros, la fecha de pago y cómo terminar el contrato, y pida las respuestas por escrito.</strong> Estas son las nuestras:</p>
       <ul>
         <li><strong>IVA:</strong> ¿el porcentaje que le cotizan es antes o después de IVA? El nuestro es antes: el IVA se suma.</li>
@@ -271,6 +307,8 @@ FEES = {
     'A diciembre de 2026, las referencias publicadas la ubican entre el 8 % y el 10 % del canon mensual más IVA para un arriendo tradicional de vivienda en Colombia; cada inmobiliaria fija la suya. Medellín Concierge cobra el 12 % + IVA en el plan Básico para estancias largas (30 noches o más), que además cubre atención al huésped, llegadas, aseo, mantenimiento y RNT, SIRE y TRA.'),
    ('¿La comisión de la administradora es lo mismo que la cuota de administración del edificio?',
     'No. La cuota de administración es lo que el edificio o conjunto le cobra cada mes a todos los propietarios por las zonas comunes y los servicios; nuestra comisión es lo que usted nos paga por administrar su arriendo. Con el plan Básico, usted sigue pagando la cuota; con el Premium, se la pagamos nosotros, junto con el predial, los servicios públicos e internet.'),
+   ('Además de la comisión, ¿qué gastos paga el propietario al arrendar un apartamento en Medellín?',
+    'Las comisiones de la plataforma de reservas, los artículos de aseo y la lencería, las reparaciones, la cuota de administración del edificio, el predial, los servicios públicos, el internet y el impuesto de renta. Con Medellín Concierge, con {RATING}, la comisión va del 12% al 20% de los ingresos por renta + IVA, sin costos iniciales; en Premium le pagamos la cuota, el predial, los servicios e internet. A diciembre de 2026; confirme lo tributario con un contador.'),
    ('¿Qué cobros adicionales debo preguntarle a una administradora?',
     'Pregunte si el IVA está incluido, si hay cobro de vinculación, si hay recargos en aseo o reparaciones, quién paga los insumos y las limpiezas profundas, si el RNT, el SIRE y la TRA están incluidos, cada cuánto le pagan y cómo se termina el contrato. Con nosotros el IVA se suma, no hay costos iniciales, los gastos adicionales se le consultan antes y los registros van incluidos en los dos planes.'),
    ('¿Sus porcentajes incluyen IVA?',
