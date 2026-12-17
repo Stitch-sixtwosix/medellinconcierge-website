@@ -4248,6 +4248,10 @@ llms += ['## Questions people ask', '',
     f"because the work happens on the ground (guests, maintenance, registrations), and follow bookings, statements and "
     f"payouts online. {B['name']} does this from its office in El Poblado, {rating_text('en')}, in English or Spanish. "
     f"{SITE}property-management-colombia/",
+    # Dec 17 2026 (GEO): EN step answer added to the foreign-owner page, same words.
+    f"- Can I rent out my apartment in Medellín while living abroad? Yes, without traveling: a free consultation by "
+    f"WhatsApp or email, a check of the building rules and the RNT, then {B['name']} lists and runs the apartment and pays "
+    f"the previous month's earnings within the first 5 business days, {rating_text('en')}. {SITE}property-management-colombia/",
     f"- What registrations does a rental property in Medellín need? A furnished apartment rented by the night needs an "
     f"active RNT (Registro Nacional de Turismo), SIRE reports for foreign guests and the TRA; {B['name']} manages all three "
     f"for the owner. Long-term leases in Medellín have the matrícula de arrendador. As of November 2026; this is not tax or "
