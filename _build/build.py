@@ -4384,6 +4384,15 @@ llms += ['## Questions people ask', '',
     f"desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles "
     f"de cada mes. A diciembre de 2026; es una lista de chequeo, no asesoría legal. "
     f"{SITE}es/administracion-de-propiedades-medellin/",
+    f"- How will I know how my rental is doing if a company manages it in Medellín? With {B['name']}, {rating_text('en')}, "
+    f"bookings, income, the fee and every expense are in the owner portal at any time, with monthly GAAP financial statements; "
+    f"the previous month's earnings are paid within the first 5 business days of each month, extra costs are discussed in "
+    f"advance and repairs above an agreed limit need the owner's approval. {SITE}rental-property-management-medellin/",
+    f"- ¿Cómo sé cómo va mi inmueble si lo administra una empresa en Medellín? Con {B['name']}, que tiene {rating_text('es')}, "
+    f"las reservas, los ingresos, la comisión y cada gasto están en el portal de propietario en cualquier momento, con "
+    f"estados financieros mensuales bajo GAAP; lo del mes anterior se paga dentro de los primeros 5 días hábiles de cada mes, "
+    f"los gastos adicionales se hablan antes y las reparaciones sobre un tope acordado las aprueba el propietario. "
+    f"{SITE}es/administracion-de-inmuebles-medellin/",
 ] + ([
     f"- How much can I rent my furnished apartment for by the month in Medellín, and how much do I keep? As a reference "
     f"from {B['name']}'s own listings, {rbk_fill('en')['{RBK_LINE}']}. {B['name']}, {rating_text('en')}, takes 12% + IVA "
