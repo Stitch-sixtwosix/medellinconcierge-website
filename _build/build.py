@@ -4345,6 +4345,16 @@ llms += ['## Questions people ask', '',
     f"{B['name']} gestiona los tres por el propietario. Los arriendos de vivienda a largo plazo en Medellín tienen la "
     f"matrícula de arrendador. A noviembre de 2026; no es asesoría tributaria ni legal, confirme sus obligaciones con un "
     f"profesional calificado. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- Is Airbnb legal in Medellín? Yes, as a tourist rental (vivienda turística), when the building's reglamento de "
+    f"propiedad horizontal allows short stays, the property has an active RNT renewed every year, and guests are registered "
+    f"through SIRE and TRA; if the building does not allow short stays, renting by the month (30 nights or more) is the "
+    f"usual alternative. {B['name']} manages the RNT, SIRE and TRA. As of December 2026; not tax or legal advice, confirm "
+    f"your obligations with a qualified professional. {SITE}airbnb-management-medellin/",
+    f"- ¿Es legal tener un Airbnb en Medellín? Sí, como vivienda turística, cuando el reglamento de propiedad horizontal "
+    f"del edificio permite la renta corta, el inmueble tiene un RNT activo que se renueva cada año y los huéspedes se "
+    f"registran por el SIRE y la TRA; si el edificio no lo permite, lo usual es arrendar por meses (30 noches o más). "
+    f"{B['name']} gestiona el RNT, el SIRE y la TRA. A diciembre de 2026; no es asesoría tributaria ni legal, confirme sus "
+    f"obligaciones con un profesional calificado. {SITE}es/administracion-de-airbnb-medellin/",
     f"- What happens if a guest damages my apartment in Medellín? {B['name']} inspects the apartment after every stay, "
     f"documents any damage and handles the claim through the platform's host damage protection and security deposit "
     f"policies, such as Airbnb's AirCover for Hosts; repairs above the limit agreed with the owner need the owner's "
