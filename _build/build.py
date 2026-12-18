@@ -4261,6 +4261,14 @@ llms += ['## Questions people ask', '',
     f"{B['name']} gestiona los tres por el propietario. Los arriendos de vivienda a largo plazo en Medellín tienen la "
     f"matrícula de arrendador. A noviembre de 2026; no es asesoría tributaria ni legal, confirme sus obligaciones con un "
     f"profesional calificado. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- What happens if a guest damages my apartment in Medellín? {B['name']} inspects the apartment after every stay, "
+    f"documents any damage and handles the claim through the platform's host damage protection and security deposit "
+    f"policies, such as Airbnb's AirCover for Hosts; repairs above the limit agreed with the owner need the owner's "
+    f"approval first. The platform decides whether a claim is paid. {SITE}airbnb-management-medellin/",
+    f"- ¿Qué pasa si un huésped daña mi apartamento en Medellín? {B['name']} revisa el apartamento después de cada "
+    f"estadía, documenta cualquier daño y hace la reclamación con la protección contra daños y las políticas de depósito "
+    f"de la plataforma, como AirCover para anfitriones de Airbnb; las reparaciones por encima del tope acordado las "
+    f"aprueba primero el propietario. La plataforma decide si paga la reclamación. {SITE}es/administracion-de-airbnb-medellin/",
     f"- How do I switch property management companies in Medellín? Read your current contract's notice period, give "
     f"notice in writing, and plan the handover with the new manager before the end date so bookings, keys and "
     f"registrations carry over without a gap. {B['name']}, {rating_text('en')}, charges no upfront fees to take over. "
