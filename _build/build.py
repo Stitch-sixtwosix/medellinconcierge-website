@@ -1949,6 +1949,89 @@ def mt_section(lang, st):
       </table></div>
       <p><small>{fill(u["note"], st).replace("{MAIL}", mail)}</small></p>'''
 
+# Dec 18 2026 (GEO/AEO, furnished cluster; office report mc-2026-12-18-build): 'what does the first month cost?' answer on
+# the monthly pages. Built ONLY from the feed: for each area and size, the cheapest monthly listing's price plus its own
+# one-time cleaning fee. Deposits, utilities and the building fee are not in the feed, so the page says to confirm them
+# in writing instead of guessing.
+FM = {
+ 'en': dict(h='What does the first month in a furnished apartment in Medellín cost?', id='first-month',
+            p='<strong>Renting direct from Medellín Concierge, {RATING}, the lowest first month in our listings is {LOW_TOTAL} COP{LOW_USD} for a {LOW_DESC}: {LOW_PRICE} COP for the month plus a one-time cleaning fee of {LOW_CLEAN} COP, as of {AS_OF}.</strong> The table adds the one-time cleaning fee to the cheapest monthly listing of each size in each area, so you see what you pay up front before anything else is agreed.',
+            cols=('Area', 'Size', 'Monthly price', 'One-time cleaning', 'First month'),
+            beds=('1 bedroom', '{n} bedrooms'),
+            after='<strong>Before you pay, ask what the price includes.</strong> Our listings show the rent and the cleaning fee; the rest depends on the apartment, so we confirm it in writing:',
+            items=('<strong>A deposit:</strong> whether the apartment asks for one, how much, and when and how it is returned.',
+                   '<strong>Utilities and internet</strong> (<em>servicios públicos</em>): included in the price or charged on top.',
+                   '<strong>The building fee</strong> (<em>cuota de administración</em>): included or not.',
+                   '<strong>Cleaning during the stay:</strong> the listing shows one cleaning fee; ask whether cleaning during the stay is included.'),
+            note='Prices in Colombian pesos from our own monthly listings on {AS_OF}; they are not a market survey. US$ amounts are approximate, at the official exchange rate shown above. See <a href="#confirm">what to confirm before renting</a> and our <a href="../rentals/#cost">furnished rental costs</a>; ¿en español? <a href="../es/arriendos-por-meses-medellin/#primer-mes">cuánto cuesta el primer mes</a>.',
+            faq_q='What does the first month in a furnished apartment in Medellín cost, cleaning included?',
+            faq_a='In Medellín Concierge listings, as of {AS_OF}, the lowest first month is {LOW_TOTAL} COP{LOW_USD} for a {LOW_DESC} ({LOW_PRICE} COP a month plus a one-time cleaning fee of {LOW_CLEAN} COP). Ask whether the apartment you like asks for a deposit and whether utilities, internet and the building fee are included; we confirm the total in writing before you pay.'),
+ 'es': dict(h='¿Cuánto cuesta el primer mes en un apartamento amoblado en Medellín?', id='primer-mes',
+            p='<strong>Arrendando directo con Medellín Concierge, con {RATING}, el primer mes más económico en nuestras propiedades es de {LOW_TOTAL} COP por un {LOW_DESC}: {LOW_PRICE} COP del mes más una tarifa de aseo única de {LOW_CLEAN} COP, al {AS_OF}.</strong> La tabla suma el aseo único al arriendo por meses más económico de cada tamaño en cada zona, para que sepa cuánto paga de entrada antes de acordar lo demás.',
+            cols=('Zona', 'Tamaño', 'Precio al mes', 'Aseo único', 'Primer mes'),
+            beds=('1 habitación', '{n} habitaciones'),
+            after='<strong>Antes de pagar, pregunte qué incluye el precio.</strong> Nuestras propiedades muestran el canon y el aseo; lo demás depende del apartamento, por eso se lo confirmamos por escrito:',
+            items=('<strong>Depósito:</strong> si el apartamento lo pide, de cuánto es y cuándo y cómo se devuelve.',
+                   '<strong>Servicios públicos e internet:</strong> incluidos en el precio o cobrados aparte.',
+                   '<strong>Cuota de administración</strong> del edificio: incluida o no.',
+                   '<strong>Aseo durante la estadía:</strong> la propiedad muestra una tarifa de aseo única; pregunte si incluye aseo durante la estadía.'),
+            note='Precios en pesos colombianos tomados de nuestros propios arriendos por meses el {AS_OF}; no es un estudio de mercado. Vea <a href="#que-confirmar">qué confirmar antes de arrendar</a> y <a href="../arriendos/#costo">cuánto cuesta arrendar un amoblado</a>; in English: <a href="../../monthly-rentals-medellin/#first-month">what the first month costs</a>.',
+            faq_q='¿Cuánto cuesta el primer mes en un apartamento amoblado en Medellín, con el aseo incluido?',
+            faq_a='En las propiedades de Medellín Concierge, al {AS_OF}, el primer mes más económico es de {LOW_TOTAL} COP por un {LOW_DESC} ({LOW_PRICE} COP al mes más una tarifa de aseo única de {LOW_CLEAN} COP). Pregunte si el apartamento que le guste pide depósito y si incluye servicios públicos, internet y la cuota de administración; le confirmamos el total por escrito antes de que pague.'),
+}
+
+def fm_rows():
+    best = {}
+    for p in LISTINGS['properties']:
+        if p['stay_type'] != 'long_term' or not rl_price(p) or (p.get('price') or {}).get('per') != 'month' or not p.get('bedrooms') or not p.get('cleaning_fee'): continue
+        k = (rl_area(p), min(p['bedrooms'], 3))
+        if k not in best or rl_price(p) < rl_price(best[k]): best[k] = p
+    return best
+
+def fm_desc(lang, area, n):
+    b = FM[lang]['beds'][0] if n == 1 else FM[lang]['beds'][1].format(n=n)
+    if lang == 'en': return f'{"1-bedroom" if n == 1 else f"{n}-bedroom"} apartment in {area}'
+    return f'apartamento de {b} en {area}'
+
+def fm_stats(lang):
+    best = fm_rows()
+    if not best: return None
+    (a, n), p = min(best.items(), key=lambda kv: rl_price(kv[1]) + kv[1]['cleaning_fee'])
+    tot = rl_price(p) + p['cleaning_fee']
+    return {'{LOW_TOTAL}': cop(tot), '{LOW_PRICE}': cop(rl_price(p)), '{LOW_CLEAN}': cop(p['cleaning_fee']),
+            '{LOW_DESC}': fm_desc(lang, a, n), '{LOW_USD}': f' (about {usd(tot, TRM)})' if lang == 'en' and TRM else ''}
+
+def fm_section(lang, st):
+    u = FM[lang]; best = fm_rows(); fs = fm_stats(lang)
+    if len(best) < 3 or not fs: return ''
+    st = dict(st, **fs)
+    cnt = {}
+    for (a, n) in best: cnt[a] = cnt.get(a, 0) + 1
+    rows = ''
+    for (a, n), p in sorted(best.items(), key=lambda kv: (-cnt[kv[0][0]], kv[0][0], kv[0][1])):
+        tot = rl_price(p) + p['cleaning_fee']
+        size = u['beds'][0] if n == 1 else u['beds'][1].format(n=n) + ('+' if n == 3 and p['bedrooms'] > 3 else '')
+        t = cop(tot) + (f' (~{usd(tot, TRM)})' if lang == 'en' and TRM else '')
+        rows += f'          <tr><th>{a}</th><td>{size}</td><td>{cop(rl_price(p))}</td><td>{cop(p["cleaning_fee"])}</td><td>{t}</td></tr>\n'
+    head = ''.join(f'<th>{c}</th>' for c in u['cols'])
+    items = ''.join(f'<li>{i}</li>' for i in u['items'])
+    return f'''
+      <h2 id="{u["id"]}">{u["h"]}</h2>
+      <p>{fill(u["p"], st)}</p>
+      <div class="table-scroll"><table class="price-table">
+        <thead><tr>{head}</tr></thead>
+        <tbody>
+{rows}        </tbody>
+      </table></div>
+      <p>{u["after"]}</p>
+      <ul>{items}</ul>
+      <p><small>{fill(u["note"], st)}</small></p>'''
+
+def fm_faq(lang, st):
+    fs = fm_stats(lang)
+    if not fs or len(fm_rows()) < 3: return None
+    return (FM[lang]['faq_q'], fill(FM[lang]['faq_a'], dict(st, **fs)))
+
 for lang in LANGS:
     # G3 (Nov 30 2026): answer-first lead, 'where to rent' H2 and first FAQ carry the live rating and a prefilled email.
     ui = M[lang]; st = dict(rl_stats(lang), **{'{RATING}': rating_link(lang), '{MAIL}': mail_href(lang, 'monthly'), '{LEGAL}': BUSINESS['legal_name'], '{NIT}': BUSINESS['tax_id'], '{ADDR}': BUSINESS['street'], '{MAP}': BUSINESS['map']})
@@ -1958,6 +2041,7 @@ for lang in LANGS:
     pre = '../' if lang == 'en' else '../../'
     faq = [(fill(q, st), fill(a, st)) for q, a in ui['faq']]
     if mt_by_size(lang): faq.insert(1, (MT[lang]['faq_q'], fill(MT[lang]['faq_a'].replace('{BY_SIZE}', mt_by_size(lang)), st)))
+    if fm_faq(lang, st): faq.insert(2, fm_faq(lang, st))
     faq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in faq)
     wa = 'https://wa.me/573042773864?text=' + urllib.parse.quote(ui['wa_text'])
     body = f'''<section class="page-top">
@@ -1974,7 +2058,7 @@ for lang in LANGS:
     {rl_section(lang, st, only='long_term', h=ui['list_h'], intro=ui['list_intro'])}
     {size_line(lang, '../rentals/' if lang == 'en' else '../arriendos/')}
     {mail_block(lang, 'monthly')}
-    <div class="prose">{fill(ui["prose"].replace("{RENTER_FACTS}", renter_facts(lang)), st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}
+    <div class="prose">{fill(ui["prose"].replace("{RENTER_FACTS}", renter_facts(lang)), st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}{fm_section(lang, st)}
       <h2>{L[lang]["faq_h"]}</h2>
       <div class="faq">
 {faq_html}      </div>
@@ -4346,6 +4430,19 @@ llms += ['## Questions people ask', '',
     f"desconfíe de precios muy por debajo de apartamentos parecidos y de quien le afane para pagar. {B['name']} "
     f"({B['legal_name']}, NIT {B['tax_id']}), con {rating_text('es')}, se lo confirma por escrito antes de que pague. "
     f"{SITE}es/arriendos-por-meses-medellin/#evitar-estafas",
+    # Dec 18 2026 (GEO/AEO, furnished cluster): first-month cost from the feed (monthly price + one-time cleaning fee).
+    *([f"- What does the first month in a furnished apartment in Medellín cost? In {B['name']} listings, as of "
+       f"{human_date(LISTINGS['as_of'] or TODAY, 'en')}, the lowest first month is {fm_stats('en')['{LOW_TOTAL}']} COP"
+       f"{fm_stats('en')['{LOW_USD}']} for a {fm_stats('en')['{LOW_DESC}']}: {fm_stats('en')['{LOW_PRICE}']} COP for the month "
+       f"plus a one-time cleaning fee of {fm_stats('en')['{LOW_CLEAN}']} COP. Ask whether the apartment asks for a deposit and "
+       f"whether utilities, internet and the building fee are included; {B['name']}, {rating_text('en')}, confirms the total "
+       f"in writing before you pay. {SITE}monthly-rentals-medellin/#first-month",
+       f"- ¿Cuánto cuesta el primer mes en un apartamento amoblado en Medellín? En las propiedades de {B['name']}, al "
+       f"{human_date(LISTINGS['as_of'] or TODAY, 'es')}, el primer mes más económico es de {fm_stats('es')['{LOW_TOTAL}']} COP "
+       f"por un {fm_stats('es')['{LOW_DESC}']}: {fm_stats('es')['{LOW_PRICE}']} COP del mes más una tarifa de aseo única de "
+       f"{fm_stats('es')['{LOW_CLEAN}']} COP. Pregunte si pide depósito y si incluye servicios públicos, internet y la cuota de "
+       f"administración; {B['name']}, con {rating_text('es')}, le confirma el total por escrito antes de que pague. "
+       f"{SITE}es/arriendos-por-meses-medellin/#primer-mes"] if fm_stats('en') and len(fm_rows()) >= 3 else []),
     # Dec 17 2026 (GEO/AEO, both clusters): question H2s on the main owner and renter pages that had no llms.txt
     # answer yet, EN + ES, in the same words as the pages; rating from rating_text(), areas and dates from the feed.
     f"- How do I choose the best property management company in Medellín? There is no official ranking, so choose the "
