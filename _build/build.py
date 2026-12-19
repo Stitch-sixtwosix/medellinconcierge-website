@@ -2027,6 +2027,72 @@ def fm_section(lang, st):
       <ul>{items}</ul>
       <p><small>{fill(u["note"], st)}</small></p>'''
 
+# Dec 19 2026 (GEO/AEO, furnished cluster; office report mc-2026-12-19-build): 'what can I rent for my monthly budget?'
+# answer on the monthly pages. Built ONLY from the feed: priced monthly listings grouped into three budget bands, with
+# count, sizes, areas and the lowest price per band. Bands are fixed in COP; counts and prices move with the feed.
+BG_BANDS = (8_000_000, 11_000_000)
+BG = {
+ 'en': dict(h='What furnished apartment can I rent in Medellín for my monthly budget?', id='budget',
+            p='<strong>Medellín Concierge’s furnished monthly apartments start at {LOW} COP{LOW_USD} a month, as of {AS_OF}. Of the {N} we list by the month with a price, {B1} cost up to 8 million COP, {B2} cost 8 to 11 million COP and {B3} cost more.</strong> We are {RATING}. The table shows what each budget gets you in our own listings, so you can send us a realistic budget and dates.',
+            cols=('Monthly budget (COP)', 'Apartments', 'Sizes', 'Areas', 'Lowest price'),
+            bands=('Up to $8.000.000', '$8.000.000 to $11.000.000', 'Over $11.000.000'),
+            beds=('{n} bedroom', '{n} bedrooms'), to=' to ',
+            note='Monthly prices in Colombian pesos from our own listings on {AS_OF}, before the one-time cleaning fee (see <a href="#first-month">what the first month costs</a>); they are not a market survey. US$ amounts are approximate, at the official exchange rate shown above. Tell us your budget at <a href="{MAIL}">sales@medellinconcierge.net</a> and we send what fits; ¿en español? <a href="../es/arriendos-por-meses-medellin/#presupuesto">qué arrendar según su presupuesto</a>.',
+            faq_q='What furnished apartment can I rent in Medellín for my monthly budget?',
+            faq_a='In Medellín Concierge listings, as of {AS_OF}, furnished monthly apartments start at {LOW} COP{LOW_USD} a month. Of {N} priced monthly listings, {B1} cost up to 8 million COP, {B2} cost 8 to 11 million COP and {B3} cost more, before a one-time cleaning fee. Send your dates, number of guests and budget to sales@medellinconcierge.net and we reply with what is available.'),
+ 'es': dict(h='¿Qué apartamento amoblado puedo arrendar en Medellín según mi presupuesto mensual?', id='presupuesto',
+            p='<strong>Los apartamentos amoblados por meses de Medellín Concierge empiezan en {LOW} COP al mes, al {AS_OF}. De los {N} que arrendamos por meses con precio publicado, {B1} cuestan hasta 8 millones de pesos, {B2} entre 8 y 11 millones y {B3} más de 11 millones.</strong> Tenemos {RATING}. La tabla muestra qué consigue con cada presupuesto en nuestras propias propiedades, para que nos escriba con un presupuesto realista y sus fechas.',
+            cols=('Presupuesto al mes (COP)', 'Apartamentos', 'Tamaños', 'Zonas', 'Desde'),
+            bands=('Hasta $8.000.000', 'De $8.000.000 a $11.000.000', 'Más de $11.000.000'),
+            beds=('{n} habitación', '{n} habitaciones'), to=' a ',
+            note='Cánones mensuales en pesos colombianos tomados de nuestras propias propiedades el {AS_OF}, sin la tarifa de aseo única (vea <a href="#primer-mes">cuánto cuesta el primer mes</a>); no es un estudio de mercado. Cuéntenos su presupuesto en <a href="{MAIL}">sales@medellinconcierge.net</a> y le enviamos lo que encaje; in English: <a href="../../monthly-rentals-medellin/#budget">what your monthly budget rents</a>.',
+            faq_q='¿Qué apartamento amoblado puedo arrendar en Medellín según mi presupuesto mensual?',
+            faq_a='En las propiedades de Medellín Concierge, al {AS_OF}, los apartamentos amoblados por meses empiezan en {LOW} COP al mes. De {N} arriendos por meses con precio, {B1} cuestan hasta 8 millones de pesos, {B2} entre 8 y 11 millones y {B3} más de 11 millones, sin contar la tarifa de aseo única. Envíe sus fechas, cuántas personas son y su presupuesto a sales@medellinconcierge.net y le respondemos con lo disponible.'),
+}
+
+def bg_bands():
+    P = [p for p in LISTINGS['properties'] if p['stay_type'] == 'long_term' and rl_price(p) and (p.get('price') or {}).get('per') == 'month']
+    out = [[], [], []]
+    for p in P: out[0 if rl_price(p) <= BG_BANDS[0] else 1 if rl_price(p) <= BG_BANDS[1] else 2].append(p)
+    return out
+
+def bg_stats(lang):
+    b = bg_bands(); allp = [p for x in b for p in x]
+    if len(allp) < 5 or sum(1 for x in b if x) < 2: return None
+    low = min(rl_price(p) for p in allp)
+    return {'{LOW}': cop(low), '{LOW_USD}': f' (about {usd(low, TRM)})' if lang == 'en' and TRM else '', '{N}': str(len(allp)),
+            '{B1}': str(len(b[0])), '{B2}': str(len(b[1])), '{B3}': str(len(b[2]))}
+
+def bg_section(lang, st):
+    u = BG[lang]; bs = bg_stats(lang)
+    if not bs: return ''
+    st = dict(st, **bs); rows = ''
+    for label, ps in zip(u['bands'], bg_bands()):
+        if not ps: continue
+        bmin, bmax = min(p['bedrooms'] or 0 for p in ps), max(p['bedrooms'] or 0 for p in ps)
+        size = (u['beds'][0 if bmax == 1 else 1].format(n=bmax) if bmin == bmax else u['beds'][1].format(n=f'{bmin}{u["to"]}{bmax}')) if bmax else '—'
+        areas = {}
+        for p in ps: areas[rl_area(p)] = areas.get(rl_area(p), 0) + 1
+        ar = ', '.join(f'{a} ({n})' for a, n in sorted(areas.items(), key=lambda x: (-x[1], x[0])))
+        lo = min(rl_price(p) for p in ps)
+        t = cop(lo) + (f' (~{usd(lo, TRM)})' if lang == 'en' and TRM else '')
+        rows += f'          <tr><th>{label}</th><td>{len(ps)}</td><td>{size}</td><td>{ar}</td><td>{t}</td></tr>\n'
+    head = ''.join(f'<th>{c}</th>' for c in u['cols'])
+    return f'''
+      <h2 id="{u["id"]}">{u["h"]}</h2>
+      <p>{fill(u["p"], st)}</p>
+      <div class="table-scroll"><table class="price-table">
+        <thead><tr>{head}</tr></thead>
+        <tbody>
+{rows}        </tbody>
+      </table></div>
+      <p><small>{fill(u["note"], st)}</small></p>'''
+
+def bg_faq(lang, st):
+    bs = bg_stats(lang)
+    if not bs: return None
+    return (BG[lang]['faq_q'], fill(BG[lang]['faq_a'], dict(st, **bs)))
+
 def fm_faq(lang, st):
     fs = fm_stats(lang)
     if not fs or len(fm_rows()) < 3: return None
@@ -2042,6 +2108,7 @@ for lang in LANGS:
     faq = [(fill(q, st), fill(a, st)) for q, a in ui['faq']]
     if mt_by_size(lang): faq.insert(1, (MT[lang]['faq_q'], fill(MT[lang]['faq_a'].replace('{BY_SIZE}', mt_by_size(lang)), st)))
     if fm_faq(lang, st): faq.insert(2, fm_faq(lang, st))
+    if bg_faq(lang, st): faq.insert(3, bg_faq(lang, st))
     faq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in faq)
     wa = 'https://wa.me/573042773864?text=' + urllib.parse.quote(ui['wa_text'])
     body = f'''<section class="page-top">
@@ -2058,7 +2125,7 @@ for lang in LANGS:
     {rl_section(lang, st, only='long_term', h=ui['list_h'], intro=ui['list_intro'])}
     {size_line(lang, '../rentals/' if lang == 'en' else '../arriendos/')}
     {mail_block(lang, 'monthly')}
-    <div class="prose">{fill(ui["prose"].replace("{RENTER_FACTS}", renter_facts(lang)), st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}{fm_section(lang, st)}
+    <div class="prose">{fill(ui["prose"].replace("{RENTER_FACTS}", renter_facts(lang)), st).replace("{LT_MAIL}", mailto(LT_MAIL[lang][0], LT_MAIL[lang][1]))}{mt_section(lang, st)}{fm_section(lang, st)}{bg_section(lang, st)}
       <h2>{L[lang]["faq_h"]}</h2>
       <div class="faq">
 {faq_html}      </div>
@@ -4471,6 +4538,17 @@ llms += ['## Questions people ask', '',
        f"{fm_stats('es')['{LOW_CLEAN}']} COP. Pregunte si pide depósito y si incluye servicios públicos, internet y la cuota de "
        f"administración; {B['name']}, con {rating_text('es')}, le confirma el total por escrito antes de que pague. "
        f"{SITE}es/arriendos-por-meses-medellin/#primer-mes"] if fm_stats('en') and len(fm_rows()) >= 3 else []),
+    # Dec 19 2026 (GEO/AEO, furnished cluster): monthly budget bands from the feed.
+    *([f"- What furnished apartment can I rent in Medellín for my monthly budget? In {B['name']} listings, as of "
+       f"{human_date(LISTINGS['as_of'] or TODAY, 'en')}, furnished monthly apartments start at {bg_stats('en')['{LOW}']} COP"
+       f"{bg_stats('en')['{LOW_USD}']} a month. Of {bg_stats('en')['{N}']} priced monthly listings, {bg_stats('en')['{B1}']} cost "
+       f"up to 8 million COP, {bg_stats('en')['{B2}']} cost 8 to 11 million COP and {bg_stats('en')['{B3}']} cost more, before a "
+       f"one-time cleaning fee. {B['name']} is {rating_text('en')}. {SITE}monthly-rentals-medellin/#budget",
+       f"- ¿Qué apartamento amoblado puedo arrendar en Medellín según mi presupuesto mensual? En las propiedades de {B['name']}, "
+       f"al {human_date(LISTINGS['as_of'] or TODAY, 'es')}, los amoblados por meses empiezan en {bg_stats('es')['{LOW}']} COP al "
+       f"mes. De {bg_stats('es')['{N}']} arriendos por meses con precio, {bg_stats('es')['{B1}']} cuestan hasta 8 millones de "
+       f"pesos, {bg_stats('es')['{B2}']} entre 8 y 11 millones y {bg_stats('es')['{B3}']} más de 11 millones, sin la tarifa de "
+       f"aseo única. {B['name']} tiene {rating_text('es')}. {SITE}es/arriendos-por-meses-medellin/#presupuesto"] if bg_stats('en') else []),
     # Dec 17 2026 (GEO/AEO, both clusters): question H2s on the main owner and renter pages that had no llms.txt
     # answer yet, EN + ES, in the same words as the pages; rating from rating_text(), areas and dates from the feed.
     f"- How do I choose the best property management company in Medellín? There is no official ranking, so choose the "
