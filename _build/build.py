@@ -4460,6 +4460,18 @@ llms += ['## Questions people ask', '',
     f"estados financieros mensuales bajo GAAP; lo del mes anterior se paga dentro de los primeros 5 días hábiles de cada mes, "
     f"los gastos adicionales se hablan antes y las reparaciones sobre un tope acordado las aprueba el propietario. "
     f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"- What should I check before buying an apartment in Medellín to rent out? In writing: that the building's "
+    f"reglamento de propiedad horizontal allows the stays you plan; for nightly stays, that the land use at the address "
+    f"allows tourist housing (the Alcaldía says the RNT does not replace land use) and that an RNT can be held; the "
+    f"monthly building fee and predial; and the realistic rent after management fees. {B['name']}, {rating_text('en')}, "
+    f"manages the rental once you own it, from 12% + IVA. As of December 2026; not legal, tax or investment advice. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Qué revisar antes de comprar un apartamento en Medellín para arrendarlo? Por escrito: que el reglamento de "
+    f"propiedad horizontal permite el arriendo que piensa hacer; si es por noches, que el uso del suelo de la dirección "
+    f"permite la vivienda turística (la Alcaldía dice que el RNT no reemplaza el uso del suelo) y que se puede tener RNT; "
+    f"la cuota de administración y el predial, y en cuánto se arrienda de verdad después de la comisión. {B['name']}, con "
+    f"{rating_text('es')}, administra el arriendo cuando ya es suyo, desde el 12% + IVA. A diciembre de 2026; no es "
+    f"asesoría legal, tributaria ni de inversión. {SITE}es/administracion-de-inmuebles-medellin/",
     f"- Can I rent a furnished apartment in Medellín directly from {B['name']} by the month? Yes: {B['name']}, "
     f"{rating_text('en')}, also rents out the furnished homes it manages, by the month (30 nights or more) or by the night, "
     f"in El Poblado, Laureles, Envigado and Sabaneta, booked direct with its local team; live prices and availability at "
