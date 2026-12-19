@@ -4588,6 +4588,19 @@ llms += ['## Questions people ask', '',
     f"primeros 5 días hábiles, descontando la comisión y los gastos, con estados financieros bajo GAAP en el portal del "
     f"propietario. Sin cobros por adelantado: la comisión es un porcentaje de la renta, más IVA. "
     f"{SITE}es/administracion-de-propiedades-colombia/",
+    # Dec 19 2026 (GEO/AEO, PM cluster): 'How does Medellín Concierge run your property day to day?' (home H2, now also
+    # an /es/ FAQ item), EN + ES, in the home page's words.
+    f"- How does {B['name']} run a property day to day? Every property it manages runs on HostFlow, the platform it "
+    f"built with Proplexa.ai: dynamic pricing and one synced calendar across Airbnb, Booking.com, Expedia and VRBO, cleaner "
+    f"scheduling, the RNT, SIRE and TRA registrations and an owner portal with monthly GAAP financial statements. The local "
+    f"team answers guests 24/7, asks the owner before repairs above a pre-agreed limit and pays the previous month's "
+    f"earnings within the first 5 business days. {B['name']} is {rating_text('en')}. {SITE}#technology",
+    f"- ¿Cómo opera {B['name']} un inmueble en el día a día? Cada propiedad que administra opera en HostFlow, la "
+    f"plataforma que desarrolló con Proplexa.ai: precios dinámicos y un solo calendario sincronizado en Airbnb, Booking.com, "
+    f"Expedia y VRBO, la programación del aseo, los registros de RNT, SIRE y TRA y un portal de propietario con estados "
+    f"financieros mensuales bajo GAAP. El equipo local atiende a los huéspedes 24/7, pide aprobación para reparaciones que "
+    f"superen el límite acordado y paga lo del mes anterior en los primeros 5 días hábiles. Tiene {rating_text('es')}. "
+    f"{SITE}es/#technology",
     f"- How is the nightly rate for an Airbnb in Medellín set? With dynamic pricing: {B['name']} adjusts the nightly rate "
     f"by season, events and local demand, and tunes minimum stays and weekly or monthly discounts so the calendar fills "
     f"without underpricing peak dates. {SITE}airbnb-management-medellin/",
