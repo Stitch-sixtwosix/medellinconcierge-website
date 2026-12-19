@@ -4393,6 +4393,15 @@ llms += ['## Questions people ask', '',
     f"estados financieros mensuales bajo GAAP; lo del mes anterior se paga dentro de los primeros 5 días hábiles de cada mes, "
     f"los gastos adicionales se hablan antes y las reparaciones sobre un tope acordado las aprueba el propietario. "
     f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"- Can I rent a furnished apartment in Medellín directly from {B['name']} by the month? Yes: {B['name']}, "
+    f"{rating_text('en')}, also rents out the furnished homes it manages, by the month (30 nights or more) or by the night, "
+    f"in El Poblado, Laureles, Envigado and Sabaneta, booked direct with its local team; live prices and availability at "
+    f"{SITE}monthly-rentals-medellin/ and {SITE}rentals/ , or email sales@medellinconcierge.net.",
+    f"- ¿Puedo arrendarle directamente a {B['name']} un apartamento amoblado por meses en Medellín? Sí: {B['name']}, "
+    f"con {rating_text('es')}, también arrienda los inmuebles amoblados que administra, por meses (30 noches o más) o por "
+    f"noches, en El Poblado, Laureles, Envigado y Sabaneta, con reserva directa con su equipo local; precios y "
+    f"disponibilidad en vivo en {SITE}es/arriendos-por-meses-medellin/ y {SITE}es/arriendos/ , o escriba a "
+    f"sales@medellinconcierge.net.",
 ] + ([
     f"- How much can I rent my furnished apartment for by the month in Medellín, and how much do I keep? As a reference "
     f"from {B['name']}'s own listings, {rbk_fill('en')['{RBK_LINE}']}. {B['name']}, {rating_text('en')}, takes 12% + IVA "

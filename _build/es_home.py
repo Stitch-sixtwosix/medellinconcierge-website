@@ -264,6 +264,9 @@ HOME_ES = [
  ('Can I end the contract if I change my mind?', '¿Puedo terminar el contrato si cambio de opinión?'),
  ('Yes. You can pause or end our services with advance notice, as set out in our agreement, and we provide a smooth handover.',
   'Sí. Puede pausar o terminar nuestros servicios con aviso previo, según lo establecido en el contrato, y le facilitamos una transición ordenada.'),
+ ('Can I rent a furnished apartment in Medellín from you by the month?', '¿Puedo arrendarles un apartamento amoblado por meses en Medellín?'),
+ ('Yes. We also rent out the furnished homes we manage, by the month (30 nights or more) or by the night, in El Poblado, Laureles, Envigado and Sabaneta, and you book direct with our local team. See <a href="monthly-rentals-medellin/">monthly furnished rentals in Medellín</a> or all <a href="rentals/">furnished apartments for rent in Medellín</a>, with live prices and availability, or email sales@medellinconcierge.net with your dates, number of guests and budget.',
+  'Sí. También arrendamos los inmuebles amoblados que administramos, por meses (30 noches o más) o por noches, en El Poblado, Laureles, Envigado y Sabaneta, y usted reserva directo con nuestro equipo local. Vea los <a href="arriendos-por-meses-medellin/">apartamentos amoblados por meses en Medellín</a> o todos los <a href="arriendos/">apartamentos amoblados en arriendo en Medellín</a>, con precios y disponibilidad en vivo, o escríbanos a sales@medellinconcierge.net con sus fechas, cuántas personas son y su presupuesto.'),
 
  # ---- blog teaser (card titles and excerpts come from posts_*.py) ----
 
