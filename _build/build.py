@@ -4451,6 +4451,17 @@ llms += ['## Questions people ask', '',
     f"desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles "
     f"de cada mes. A diciembre de 2026; es una lista de chequeo, no asesoría legal. "
     f"{SITE}es/administracion-de-propiedades-medellin/",
+    f"- What rules apply if I rent my apartment by the month in Medellín? The building's reglamento de propiedad horizontal "
+    f"must allow the stays, the apartment needs an active RNT if it also takes stays under 30 nights, and long-term leases "
+    f"in Medellín have a landlord registration (matrícula de arrendador). {B['name']}, {rating_text('en')}, runs monthly "
+    f"rentals for 12% + IVA on Basic or 15% + IVA on Premium and manages the RNT, SIRE and TRA. As of December 2026; "
+    f"registrations, not tax or legal advice. {SITE}long-term-property-management-medellin/",
+    f"- ¿Qué normas aplican si arriendo mi apartamento por meses en Medellín? El reglamento de propiedad horizontal debe "
+    f"permitir esas estancias, el apartamento necesita un RNT activo si también recibe estancias de menos de 30 noches, y "
+    f"para los arriendos a largo plazo Medellín tiene la matrícula de arrendador. {B['name']}, con {rating_text('es')}, "
+    f"administra arriendos por meses por el 12% + IVA en el plan Básico o el 15% + IVA en el Premium y gestiona el RNT, "
+    f"el SIRE y la TRA. A diciembre de 2026; gestionamos registros, no damos asesoría tributaria ni legal. "
+    f"{SITE}es/administracion-de-rentas-largas-medellin/",
     f"- How will I know how my rental is doing if a company manages it in Medellín? With {B['name']}, {rating_text('en')}, "
     f"bookings, income, the fee and every expense are in the owner portal at any time, with monthly GAAP financial statements; "
     f"the previous month's earnings are paid within the first 5 business days of each month, extra costs are discussed in "
