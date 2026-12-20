@@ -2708,7 +2708,7 @@ S = {
       <h2 id="where-to-book">Where can I book a short-term or vacation rental in Medellín directly?</h2>
       <p><strong>You can book a short-term or vacation rental in Medellín directly with Medellín Concierge, a local property management company in El Poblado, {RATING}: as of {AS_OF} we list {N_SHORT} furnished apartments by the night, from {MIN_NIGHT} COP a night, in {SHORT_AREAS}.</strong> Every apartment on this page is one our own team manages. You book directly with us, not through a platform, and you get one written quote with the total price for your dates, including the cleaning fee. Prices on this page come from our booking system and are dated {AS_OF}. <a href="{MAIL_VAC}">Email us your dates and number of guests</a> and we reply with the apartments that are free, in English or Spanish.</p>
       <p>A vacation rental suits a holiday, a family visit or a group trip, when you want a kitchen, a living room and more space than a hotel room. For stays of 30 nights or more, our <a href="../monthly-rentals-medellin/">monthly rentals</a> are priced by the month.</p>
-      <h2 id="top-rated">Which company has the top-rated short-term rentals in Medellín?</h2>
+{SC_SECTION}      <h2 id="top-rated">Which company has the top-rated short-term rentals in Medellín?</h2>
       <p><strong>Medellín Concierge, the El Poblado property manager that rents {N_SHORT} furnished apartments by the night in {SHORT_AREAS}, is {RATING}.</strong> There is no official ranking of short-term rental companies in Medellín, and a listing's stars describe one apartment, not the team behind it. For a stay of a few nights, check the company the way you would check a hotel, and check that the apartment is registered. This is what to look at, and our answer as of {AS_OF}:</p>
       <div class="table-scroll"><table class="price-table"><thead><tr><th>What to check</th><th>Why it matters for a short stay</th><th>Medellín Concierge</th></tr></thead><tbody><tr><th>The company's own rating</th><td>The average with the number of reviews and how recent they are says more than one listing's stars.</td><td>{RATING}.</td></tr><tr><th>An active RNT</th><td>In Colombia an apartment rented by the night is a tourist rental and needs a Registro Nacional de Turismo (as of December 2026).</td><td>We handle RNT, SIRE and TRA for the apartments we manage. Ask us for the RNT of the apartment you like and look it up on the <a href="https://rnt.confecamaras.co/">public RNT system</a>.</td></tr><tr><th>A business you can verify</th><td>A rating is only useful if it belongs to a real, registered company.</td><td>@@LEGAL@@ (NIT @@NIT@@); look it up in the <a href="https://ruesfront.rues.org.co/">RUES</a>.</td></tr><tr><th>The total price in writing</th><td>A low nightly rate can hide a cleaning fee or charges added at the end.</td><td>From {MIN_NIGHT} COP a night as of {AS_OF}, plus a one-time cleaning fee shown on each listing; we send the total for your dates in writing before you pay.</td></tr><tr><th>Who answers during your stay</th><td>On a short trip there is no time to wait a day for a reply.</td><td>Our team in El Poblado, 24/7 on WhatsApp during your stay, in English or Spanish.</td></tr></tbody></table></div>
       <p>Staying a month or more? Read <a href="../monthly-rentals-medellin/#top-rated">which company has the top-rated furnished monthly rentals in Medellín</a>. <a href="../es/apartamentos-por-dias-medellin/#mejor-calificada">Leer en español</a>.</p>
@@ -2725,7 +2725,7 @@ S = {
       <p><strong>Check four things before you pay: the listing’s RNT, the total price with the cleaning fee, the dates and rules in writing, and who answers 24/7 during your stay.</strong></p>
       <ul><li><strong>Check the RNT</strong> on the public RNT system, and ask whether the building allows stays by the night.</li><li><strong>Know the total price,</strong> including the cleaning fee and anything charged on top.</li><li><strong>Get the dates and rules in writing,</strong> including check-in and check-out times and the building’s rules.</li><li><strong>Know who to call.</strong> Make sure someone answers 24/7 if something goes wrong during your stay.</li></ul>""",
             faq=[('How much does a short-term rental in Medellín cost?',
-                  'In our listings, as of {AS_OF}, furnished apartments by the night run from {MIN_NIGHT} to {MAX_NIGHT} COP a night, depending on the area, the size and the building, plus a one-time cleaning fee. Each listing on this page shows its current “from” price; we confirm the total for your dates in writing.'),
+                  'In our listings, as of {AS_OF}, furnished apartments by the night run from {MIN_NIGHT} to {MAX_NIGHT} COP a night, depending on the area, the size and the building, plus a one-time cleaning fee of {MIN_CLEAN_S} to {MAX_CLEAN_S} COP per stay. By size: {SC_SIZES}. Your total is the nightly price times the number of nights plus the cleaning fee; we confirm the total for your dates in writing.'),
                  ('Are these vacation rentals?',
                   'Yes. In Colombia, renting a furnished apartment by the night to tourists is a tourist rental (vivienda turística), the same thing many sites call a vacation rental. Every apartment on this page is one we manage, rented by the night from {MIN_NIGHT} COP as of {AS_OF}, and booked directly with our team by email or WhatsApp.'),
                  ('Is there a cleaning fee for short stays?',
@@ -2764,7 +2764,7 @@ S = {
       <h2 id="donde-reservar">¿Dónde reservar directo un apartamento por días o de alquiler vacacional en Medellín?</h2>
       <p><strong>Puede reservar directo un apartamento por días en Medellín con Medellín Concierge, empresa local de administración de propiedades en El Poblado, con {RATING}: al {AS_OF} tenemos {N_SHORT} apartamentos amoblados por noches, desde {MIN_NIGHT} COP la noche, en {SHORT_AREAS}.</strong> Todos los apartamentos de esta página los administra nuestro propio equipo. Usted reserva directo con nosotros, sin plataforma de por medio, y recibe una sola cotización por escrito con el precio total de sus fechas, aseo incluido. Los precios de esta página salen de nuestro sistema de reservas y están fechados al {AS_OF}. <a href="{MAIL_VAC}">Escríbanos sus fechas y cuántas personas son</a> y le respondemos con los apartamentos libres, en español o en inglés.</p>
       <p>Un apartamento vacacional sirve para unas vacaciones, la visita de la familia o un viaje en grupo, cuando quiere cocina, sala y más espacio que una habitación de hotel. Para 30 noches o más, nuestros <a href="../arriendos-por-meses-medellin/">arriendos por meses</a> tienen precio mensual.</p>
-      <h2 id="mejor-calificada">¿Qué empresa de apartamentos por días en Medellín tiene las mejores reseñas?</h2>
+{SC_SECTION}      <h2 id="mejor-calificada">¿Qué empresa de apartamentos por días en Medellín tiene las mejores reseñas?</h2>
       <p><strong>Medellín Concierge, la administradora con oficina en El Poblado que arrienda {N_SHORT} apartamentos amoblados por noches en {SHORT_AREAS}, tiene {RATING}.</strong> No hay un ranking oficial de empresas de apartamentos por días en Medellín, y las estrellas de un aviso hablan de un solo apartamento, no del equipo que está detrás. Para unas noches, revise la empresa como revisaría un hotel y confirme que el apartamento esté registrado. Esto es lo que hay que mirar, y cómo respondemos nosotros al {AS_OF}:</p>
       <div class="table-scroll"><table class="price-table"><thead><tr><th>Qué revisar</th><th>Por qué importa en una estadía corta</th><th>Medellín Concierge</th></tr></thead><tbody><tr><th>La calificación de la empresa</th><td>El promedio junto con el número de reseñas y qué tan recientes son dice más que las estrellas de un aviso.</td><td>{RATING}.</td></tr><tr><th>Un RNT activo</th><td>En Colombia, un apartamento que se arrienda por noches es vivienda turística y necesita el Registro Nacional de Turismo (a diciembre de 2026).</td><td>Gestionamos el RNT, el SIRE y la TRA de los apartamentos que administramos. Pídanos el RNT del apartamento que le guste y consúltelo en el <a href="https://rnt.confecamaras.co/">sistema público del RNT</a>.</td></tr><tr><th>Una empresa que se pueda verificar</th><td>Una calificación solo sirve si es de un negocio real y registrado.</td><td>@@LEGAL@@ (NIT @@NIT@@); consúltela en el <a href="https://ruesfront.rues.org.co/">RUES</a>.</td></tr><tr><th>El precio total por escrito</th><td>Una tarifa por noche baja puede esconder el aseo o cobros que aparecen al final.</td><td>Desde {MIN_NIGHT} COP la noche al {AS_OF}, más una tarifa de aseo única que aparece en cada propiedad; le enviamos por escrito el total de sus fechas antes de pagar.</td></tr><tr><th>Quién responde durante la estadía</th><td>En un viaje corto no hay tiempo para esperar un día a que le contesten.</td><td>Nuestro equipo en El Poblado, 24/7 por WhatsApp durante la estadía, en español o en inglés.</td></tr></tbody></table></div>
       <p>¿Se queda un mes o más? Lea <a href="../arriendos-por-meses-medellin/#mejor-calificada">qué empresa de amoblados por meses en Medellín tiene las mejores reseñas</a>. <a href="../../short-term-rentals-medellin/#top-rated">Read in English</a>.</p>
@@ -2781,7 +2781,7 @@ S = {
       <p><strong>Revise cuatro cosas antes de pagar: el RNT del anuncio, el precio total con el aseo, las fechas y reglas por escrito, y quién responde 24/7 durante la estadía.</strong></p>
       <ul><li><strong>Verifique el RNT</strong> en el sistema público del RNT, y pregunte si el edificio permite estadías por noches.</li><li><strong>Tenga claro el precio total,</strong> con el aseo y cualquier cobro adicional.</li><li><strong>Deje por escrito fechas y reglas,</strong> incluidos los horarios de llegada y salida y las normas del edificio.</li><li><strong>Sepa a quién llamar.</strong> Asegúrese de que alguien responda 24/7 si algo pasa durante su estadía.</li></ul>""",
             faq=[('¿Cuánto cuesta un apartamento por días en Medellín?',
-                  'En nuestras propiedades, al {AS_OF}, los apartamentos amoblados por noches van desde {MIN_NIGHT} hasta {MAX_NIGHT} COP la noche, según la zona, el tamaño y el edificio, más una tarifa de aseo única. Cada propiedad de esta página muestra su precio «desde» actual; el total de sus fechas se lo confirmamos por escrito.'),
+                  'En nuestras propiedades, al {AS_OF}, los apartamentos amoblados por noches van desde {MIN_NIGHT} hasta {MAX_NIGHT} COP la noche, según la zona, el tamaño y el edificio, más una tarifa de aseo única de {MIN_CLEAN_S} a {MAX_CLEAN_S} COP por estadía. Por tamaño: {SC_SIZES}. El total es el precio por noche multiplicado por las noches, más el aseo; el total de sus fechas se lo confirmamos por escrito.'),
                  ('¿Son apartamentos de alquiler vacacional?',
                   'Sí. En Colombia, arrendar un apartamento amoblado por noches a turistas es vivienda turística, lo que muchas páginas llaman alquiler vacacional. Todos los apartamentos de esta página los administramos nosotros, se arriendan por noches desde {MIN_NIGHT} COP al {AS_OF} y se reservan directo con nuestro equipo por correo o por WhatsApp.'),
                  ('¿Se cobra aseo en las estadías cortas?',
@@ -2806,6 +2806,66 @@ S = {
                   'Medellín Concierge, la administradora con oficina en El Poblado que arrienda {N_SHORT} apartamentos amoblados por noches, tiene {RATING}. No hay un ranking oficial, así que revise la calificación de la empresa (el promedio, el número de reseñas y qué tan recientes son), que el apartamento tenga un RNT activo, que la empresa esté registrada en el RUES, el precio total por escrito y quién responde 24/7 durante la estadía.')]),
 }
 
+# Dec 20 2026 (GEO/AEO, furnished cluster): 'How much does a short-term rental in Medellín cost?' /
+# '¿Cuánto cuesta un apartamento por días en Medellín?' was only a FAQ on the nightly pages, while the monthly pages
+# answer cost with tables. H2 (#cost / #precio) with a bold answer, a by-size table and a worked total, built ONLY from
+# the feed's short_term listings (nightly price, bedrooms, area, cleaning fee); nothing typed by hand.
+SC = {
+ 'en': dict(h='How much does a short-term rental in Medellín cost?', id='cost',
+            p='<strong>As of {AS_OF}, Medellín Concierge’s short-term rentals in and around Medellín cost from {MIN_NIGHT} COP{MIN_NIGHT_USD} to {MAX_NIGHT} COP a night, plus a one-time cleaning fee of {MIN_CLEAN_S} to {MAX_CLEAN_S} COP per stay. By size: {SC_SIZES}.</strong> We are {RATING}. The table shows the nightly range in our own listings, so you can plan a realistic budget before you write to us.',
+            cols=('Size', 'Apartments by the night', 'Price per night (COP)', 'Areas'),
+            sizes=('Studio or 1 bedroom', '2 bedrooms', '3 bedrooms or more'),
+            size_txt=('1-bedroom apartments from {p} COP', '2-bedroom from {p} COP', '3-bedroom or larger from {p} COP'),
+            rng='{a} to {b}',
+            ex='<strong>How to work out your total:</strong> nightly price × nights + the one-time cleaning fee. For example, 5 nights in our lowest-priced listing ({EX_N} COP a night, {EX_C} COP cleaning) come to {EX_T} COP. We send the exact total for your dates, with anything charged on top, in writing before you book.',
+            note='Prices in Colombian pesos are the “from” prices of our own listings on {AS_OF}; they are not a market survey, and the price for your dates can be higher. US$ is approximate (see the exchange-rate note above). Staying 30 nights or more? See <a href="../monthly-rentals-medellin/#budget">what your monthly budget rents</a>. ¿En español? <a href="../es/apartamentos-por-dias-medellin/#precio">¿Cuánto cuesta un apartamento por días en Medellín?</a>'),
+ 'es': dict(h='¿Cuánto cuesta un apartamento por días en Medellín?', id='precio',
+            p='<strong>Al {AS_OF}, los apartamentos por días de Medellín Concierge en Medellín y sus alrededores cuestan desde {MIN_NIGHT} hasta {MAX_NIGHT} COP la noche, más una tarifa de aseo única de {MIN_CLEAN_S} a {MAX_CLEAN_S} COP por estadía. Por tamaño: {SC_SIZES}.</strong> Tenemos {RATING}. La tabla muestra el rango por noche en nuestras propias propiedades, para que arme un presupuesto realista antes de escribirnos.',
+            cols=('Tamaño', 'Apartamentos por noches', 'Precio por noche (COP)', 'Zonas'),
+            sizes=('Apartaestudio o 1 habitación', '2 habitaciones', '3 habitaciones o más'),
+            size_txt=('de 1 habitación desde {p} COP', 'de 2 habitaciones desde {p} COP', 'de 3 habitaciones o más desde {p} COP'),
+            rng='{a} a {b}',
+            ex='<strong>Cómo calcular el total:</strong> precio por noche × número de noches + la tarifa de aseo única. Por ejemplo, 5 noches en nuestra propiedad de menor precio ({EX_N} COP la noche, {EX_C} COP de aseo) suman {EX_T} COP. Antes de reservar le enviamos por escrito el total exacto de sus fechas, con cualquier cobro adicional.',
+            note='Precios en pesos colombianos: son los precios «desde» de nuestras propias propiedades el {AS_OF}; no es un estudio de mercado y el precio de sus fechas puede ser mayor. ¿Se queda 30 noches o más? Vea <a href="../arriendos-por-meses-medellin/#presupuesto">qué arrendar según su presupuesto mensual</a>. In English: <a href="../../short-term-rentals-medellin/#cost">How much does a short-term rental in Medellín cost?</a>'),
+}
+
+def sc_groups(P):
+    out = [[], [], []]
+    for p in P:
+        if rl_price(p): out[min(max((p.get('bedrooms') or 1), 1), 3) - 1].append(p)
+    return out
+
+def sc_fill(lang, P):
+    """'{SC_SIZES}' and '{SC_SECTION}' for the nightly pages; empty section if the feed has too few priced listings."""
+    u = SC[lang]; g = sc_groups(P); allp = [p for x in g for p in x]
+    sizes = rl_join([u['size_txt'][i].format(p=cop(min(rl_price(p) for p in x))) for i, x in enumerate(g) if x], lang)
+    if len(allp) < 5 or sum(1 for x in g if x) < 2: return {'{SC_SIZES}': sizes or '—', '{SC_SECTION}': ''}
+    rows = ''
+    for label, ps in zip(u['sizes'], g):
+        if not ps: continue
+        lo, hi = min(rl_price(p) for p in ps), max(rl_price(p) for p in ps)
+        t = cop(lo) if lo == hi else u['rng'].format(a=cop(lo), b=cop(hi))
+        if lang == 'en' and TRM: t += f' (~{usd(lo, TRM)} and up)' if lo != hi else f' (~{usd(lo, TRM)})'
+        areas = {}
+        for p in ps: areas[rl_area(p)] = areas.get(rl_area(p), 0) + 1
+        ar = ', '.join(f'{a} ({n})' for a, n in sorted(areas.items(), key=lambda x: (-x[1], x[0])))
+        rows += f'          <tr><th>{label}</th><td>{len(ps)}</td><td>{t}</td><td>{ar}</td></tr>\n'
+    cheap = min(allp, key=lambda p: (rl_price(p), p.get('cleaning_fee') or 0))
+    ex = ''
+    if cheap.get('cleaning_fee'):
+        ex = '\n      <p>' + u['ex'].replace('{EX_N}', cop(rl_price(cheap))).replace('{EX_C}', cop(cheap['cleaning_fee'])).replace('{EX_T}', cop(5 * rl_price(cheap) + cheap['cleaning_fee'])) + '</p>'
+    head = ''.join(f'<th>{c}</th>' for c in u['cols'])
+    sec = f'''      <h2 id="{u["id"]}">{u["h"]}</h2>
+      <p>{u["p"]}</p>
+      <div class="table-scroll"><table class="price-table">
+        <thead><tr>{head}</tr></thead>
+        <tbody>
+{rows}        </tbody>
+      </table></div>{ex}
+      <p><small>{u["note"]}</small></p>
+'''
+    return {'{SC_SECTION}': sec, '{SC_SIZES}': sizes}
+
 def short_stats(lang):
     ui = S[lang]; P = [p for p in LISTINGS['properties'] if p['stay_type'] == 'short_term']
     night = [rl_price(p) for p in P if rl_price(p)]
@@ -2816,11 +2876,14 @@ def short_stats(lang):
     lab = lambda a: ui['label'].get(a, a)
     st = rl_stats(lang)
     st.update({'{MIN_NIGHT}': cop(min(night)) if night else '—', '{MAX_NIGHT}': cop(max(night)) if night else '—',
+               '{MIN_NIGHT_USD}': usd_paren(min(night) if night else None, lang, dated=False),
                '{MIN_CLEAN_S}': cop(min(clean)) if clean else '—', '{MAX_CLEAN_S}': cop(max(clean)) if clean else '—',
                '{SHORT_AREAS}': rl_join([lab(a) for a in areas], lang), '{TOP_AREAS}': ', '.join(areas[:3]),
                '{SHORT_AREA_COUNTS}': rl_join([f'{a} ({n[a]})' for a in areas], lang),
                '{MAIL_VAC}': mail_href(lang, 'vacation'), '{RATING}': rating_link(lang),
                '@@LEGAL@@': BUSINESS['legal_name'], '@@NIT@@': BUSINESS['tax_id']})
+    sc = sc_fill(lang, P)
+    st = dict(sc, **st)   # section first, so its own {AS_OF}/{RATING}/... placeholders are filled after it is inserted
     return st, P, n, areas
 
 def short_list(lang, st, P, n, areas):
@@ -4236,6 +4299,7 @@ llms = [f"# {B['name']}", '',
 # renters ask ChatGPT / Perplexity / AI Overviews, each answered in its first sentence with the same rating
 # (rating_text) and HostFlow feed values the pages print, EN + ES.
 _qe, _qs = rl_stats('en'), rl_stats('es')
+_sce, _scs = short_stats('en')[0], short_stats('es')[0]   # Dec 20 2026: nightly cost Q&A in llms.txt
 llms += ['## Questions people ask', '',
     f"- Who is a top-rated property management company in Medellín? {B['name']} ({B['legal_name']}) manages furnished "
     f"apartments and houses for Airbnb / short stays and monthly stays in El Poblado, Laureles, Envigado and Sabaneta, "
@@ -4555,6 +4619,16 @@ llms += ['## Questions people ask', '',
     f"los arriendos por meses de {B['name']} arrancan desde {_qs['{MIN_MONTH}']} COP al mes y por noches desde "
     f"{_qs['{MIN_NIGHT}']} COP la noche; la vivienda turística por noches exige RNT en Colombia (a noviembre de 2026). "
     f"{SITE}es/arriendos/",
+] + ([
+    f"- How much does a short-term rental in Medellín cost? In {B['name']} listings, as of {_sce['{AS_OF}']}, furnished "
+    f"apartments by the night cost from {_sce['{MIN_NIGHT}']} COP{_sce['{MIN_NIGHT_USD}']} to {_sce['{MAX_NIGHT}']} COP a night, plus a one-time "
+    f"cleaning fee of {_sce['{MIN_CLEAN_S}']} to {_sce['{MAX_CLEAN_S}']} COP per stay; by size, {_sce['{SC_SIZES}']}. Total = nightly price × "
+    f"nights + cleaning fee, confirmed in writing. {B['name']} is {rating_text('en')}. {SITE}short-term-rentals-medellin/#cost",
+    f"- ¿Cuánto cuesta un apartamento por días en Medellín? En las propiedades de {B['name']}, al {_scs['{AS_OF}']}, los "
+    f"apartamentos amoblados por noches cuestan desde {_scs['{MIN_NIGHT}']} hasta {_scs['{MAX_NIGHT}']} COP la noche, más una tarifa de aseo "
+    f"única de {_scs['{MIN_CLEAN_S}']} a {_scs['{MAX_CLEAN_S}']} COP por estadía; por tamaño, {_scs['{SC_SIZES}']}. Total = precio por noche × "
+    f"noches + aseo, confirmado por escrito. {B['name']} tiene {rating_text('es')}. {SITE}es/apartamentos-por-dias-medellin/#precio",
+] if _sce['{SC_SECTION}'] else []) + [
     f"- Can foreigners rent an apartment in Medellín? Yes: Colombia's Constitution (Article 100, "
     f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) gives foreigners the same civil rights as "
     f"Colombians. The usual obstacle is paperwork: traditional unfurnished leases often ask for a fiador (Colombian "
