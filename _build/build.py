@@ -942,7 +942,7 @@ R = {
             title='Furnished Apartments for Rent in Medellín | Book Direct',
             desc='Furnished apartments for rent in Medellín: monthly and short-term rentals in El Poblado, Laureles, Envigado and Sabaneta. Live prices; book direct.',
             h1='Furnished apartments for rent in Medellín',
-            lead='<strong>Furnished apartments for rent in Medellín, booked direct: Medellín Concierge, {RATING}, lists {N_AVAIL} furnished apartments and homes as of {AS_OF}, by the month (30 nights or more) from {MIN_MONTH} COP a month or by the night from {MIN_NIGHT} COP a night, all managed by our local team in El Poblado.</strong> The listings below show live photos, prices and availability from our booking system. Tap “I’m interested” and we’ll answer you on WhatsApp, or email us your dates, in English or Spanish.',
+            lead='<strong>Furnished apartments for rent in Medellín, booked direct: Medellín Concierge, {RATING}, lists {N_AVAIL} furnished apartments and homes as of {AS_OF}, by the month (30 nights or more) from {MIN_MONTH} COP{MIN_MONTH_USD} a month or by the night from {MIN_NIGHT} COP{MIN_NIGHT_USD} a night, all managed by our local team in El Poblado.</strong> The listings below show live photos, prices and availability from our booking system. Tap “I’m interested” and we’ll answer you on WhatsApp, or email us your dates, in English or Spanish.',
             prose='''
       <h2 id="best-furnished">Where can I find the best furnished apartments in Medellín?</h2>
       <p><strong>Medellín Concierge rents furnished apartments in Medellín by the month or by the night, direct with the local team that manages them, and is {RATING}: as of {AS_OF} it lists {N_AVAIL} furnished apartments and homes, run from its office in El Poblado.</strong> There is no official ranking of furnished rentals in Medellín, so the best apartment is one whose total price, dates and rules you get in writing, with an RNT for short stays and a local team that answers 24/7. Wherever you search, on a booking platform, a listings portal or with us, check these points:</p>
@@ -1038,7 +1038,7 @@ R = {
             title='Apartamentos amoblados en arriendo en Medellín, directo',
             desc='Apartamentos amoblados en arriendo en Medellín por meses o por noches en El Poblado, Laureles, Envigado y Sabaneta. Precios en vivo; reserve directo.',
             h1='Apartamentos amoblados en arriendo en Medellín',
-            lead='<strong>Apartamentos amoblados en arriendo en Medellín, con reserva directa: Medellín Concierge, con {RATING}, tiene publicados {N_AVAIL} apartamentos y casas amoblados (al {AS_OF}), por meses (desde 30 noches) desde {MIN_MONTH} COP al mes o por noches desde {MIN_NIGHT} COP la noche, todos administrados por nuestro equipo local en El Poblado.</strong> Las propiedades de abajo muestran fotos, precios y disponibilidad en vivo desde nuestro sistema de reservas. Toque «Me interesa» y le respondemos por WhatsApp, o escríbanos sus fechas por correo, en español o en inglés.',
+            lead='<strong>Apartamentos amoblados en arriendo en Medellín, con reserva directa: Medellín Concierge, con {RATING}, tiene publicados {N_AVAIL} apartamentos y casas amoblados (al {AS_OF}), por meses (desde 30 noches) desde {MIN_MONTH} COP{MIN_MONTH_USD} al mes o por noches desde {MIN_NIGHT} COP{MIN_NIGHT_USD} la noche, todos administrados por nuestro equipo local en El Poblado.</strong> Las propiedades de abajo muestran fotos, precios y disponibilidad en vivo desde nuestro sistema de reservas. Toque «Me interesa» y le respondemos por WhatsApp, o escríbanos sus fechas por correo, en español o en inglés.',
             prose='''
       <h2 id="best-furnished">¿Dónde encontrar los mejores apartamentos amoblados en Medellín?</h2>
       <p><strong>Medellín Concierge arrienda apartamentos amoblados en Medellín por meses o por noches, directo con el equipo local que los administra, y tiene {RATING}: al {AS_OF} tiene publicados {N_AVAIL} apartamentos y casas amoblados, manejados desde su oficina en El Poblado.</strong> No existe un ranking oficial de arriendos amoblados en Medellín, así que el mejor apartamento es aquel en el que le dan por escrito el precio total, las fechas y las reglas, que tiene RNT si es por noches y cuenta con un equipo local que responde 24/7. Busque donde busque, en una plataforma de reservas, en un portal inmobiliario o con nosotros, revise esto:</p>
@@ -1200,7 +1200,18 @@ def rl_stats(lang):
     return {'{MIN_CLEAN}': cop(min(clean)) if clean else '—', '{MAX_CLEAN}': cop(max(clean)) if clean else '—', '{MONTH_AREA_COUNTS}': mcounts, '{AS_OF}': human_date(LISTINGS['as_of'] or TODAY, lang), '{TOTAL}': str(LISTINGS['total']), '{N_AVAIL}': str(len(P)),
             '{N_MONTH}': str(sum(p['stay_type'] == 'long_term' for p in P)), '{N_SHORT}': str(sum(p['stay_type'] == 'short_term' for p in P)),
             '{MIN_MONTH}': cop(min(month)) if month else '—', '{MAX_MONTH}': cop(max(month)) if month else '—',
-            '{MIN_NIGHT}': cop(min(night)) if night else '—', '{MONTH_AREAS}': rl_join(month_areas[:6], lang), '{AREA_COUNTS}': counts}
+            '{MIN_NIGHT}': cop(min(night)) if night else '—', '{MONTH_AREAS}': rl_join(month_areas[:6], lang), '{AREA_COUNTS}': counts,
+            '{MIN_MONTH_USD}': usd_paren(min(month) if month else None, lang), '{MIN_NIGHT_USD}': usd_paren(min(night) if night else None, lang, dated=False)}
+
+def usd_paren(amount, lang, dated=True):
+    # ' (about US$1,730)' after a 'from' price in the answer-first leads and llms.txt (office report
+    # mc-2026-12-20-build: AI answers that leave us out quote USD prices). Spanish carries the TRM date, since the
+    # Spanish pages have no exchange-rate note; empty when there is no rate or no price.
+    if not TRM or not amount: return ''
+    if lang == 'es':   # the nightly figure always follows the monthly one, which already carries the date
+        when = f' a la TRM del {human_date(TRM["date"], "es")}' if dated else ''
+        return f' (unos {usd(amount, TRM).replace(",", ".")}{when})'
+    return f' (about {usd(amount, TRM)})'
 
 def fill(t, st):
     for k, v in st.items(): t = t.replace(k, v)
@@ -1744,7 +1755,7 @@ M = {
             title='Monthly Furnished Rentals in Medellín | 30+ Nights, Direct',
             desc='Furnished apartments for rent by the month in Medellín for remote work, relocation and long stays. From {MIN_MONTH} COP a month. Email or WhatsApp us.',
             h1='Monthly furnished apartment rentals in Medellín',
-            lead='<strong>Medellín Concierge, {RATING}, rents furnished apartments by the month in Medellín, from 30 nights, direct with the local team that manages them: {N_MONTH} furnished homes from {MIN_MONTH} COP a month as of {AS_OF}.</strong> The other ways to rent for a month are booking platforms and listings portals. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and we confirm availability and the total price in writing, in English or Spanish.',
+            lead='<strong>Medellín Concierge, {RATING}, rents furnished apartments by the month in Medellín, from 30 nights, direct with the local team that manages them: {N_MONTH} furnished homes from {MIN_MONTH} COP{MIN_MONTH_USD} a month as of {AS_OF}.</strong> The other ways to rent for a month are booking platforms and listings portals. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates and we confirm availability and the total price in writing, in English or Spanish.',
             cta_wa='Ask about a monthly rental', wa_text='Hi! I’m looking for a furnished apartment in Medellín by the month.', cta_all='See all rentals with live availability',
             list_h='Monthly rentals available now',
             list_intro='As of {AS_OF}, prices in Colombian pesos per month, plus a one-time cleaning fee. Tap “Ask about” and tell us your dates; for live availability, see <a href="../rentals/">all our furnished rentals</a>.',
@@ -1819,7 +1830,7 @@ M = {
             title='Apartamentos amoblados por meses en Medellín | Directo',
             desc='Apartamentos amoblados por meses en Medellín para trabajo remoto, traslados y estadías largas. Desde {MIN_MONTH} COP al mes. Escríbanos por correo.',
             h1='Apartamentos amoblados en arriendo por meses en Medellín',
-            lead='<strong>Medellín Concierge, con {RATING}, arrienda apartamentos amoblados por meses en Medellín, desde 30 noches, directo con el equipo local que los administra: {N_MONTH} inmuebles amoblados desde {MIN_MONTH} COP al mes, al {AS_OF}.</strong> Las otras formas de arrendar por un mes son las plataformas de reservas y los portales inmobiliarios. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y le confirmamos por escrito la disponibilidad y el precio total, en español o en inglés.',
+            lead='<strong>Medellín Concierge, con {RATING}, arrienda apartamentos amoblados por meses en Medellín, desde 30 noches, directo con el equipo local que los administra: {N_MONTH} inmuebles amoblados desde {MIN_MONTH} COP{MIN_MONTH_USD} al mes, al {AS_OF}.</strong> Las otras formas de arrendar por un mes son las plataformas de reservas y los portales inmobiliarios. Escríbanos a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas y le confirmamos por escrito la disponibilidad y el precio total, en español o en inglés.',
             cta_wa='Preguntar por un arriendo por meses', wa_text='¡Hola! Busco un apartamento amoblado en Medellín por meses.', cta_all='Ver todos los arriendos con disponibilidad en vivo',
             list_h='Arriendos por meses disponibles hoy',
             list_intro='Al {AS_OF}, precios en pesos colombianos por mes, más una tarifa de aseo única. Toque «Preguntar por» y díganos sus fechas; para la disponibilidad en vivo, vea <a href="../arriendos/">todos nuestros arriendos amoblados</a>.',
@@ -4257,10 +4268,10 @@ llms += ['## Questions people ask', '',
     f"amoblados en renta por noches o por meses; las zonas comunes las maneja la administración de la propiedad "
     f"horizontal, que es otro servicio. {SITE}es/",
     f"- Where can I rent a furnished apartment in Medellín for a month? Direct from {B['name']}: {_qe['{N_MONTH}']} "
-    f"furnished homes by the month (30+ nights) from {_qe['{MIN_MONTH}']} COP a month, as of {_qe['{AS_OF}']}. Email "
+    f"furnished homes by the month (30+ nights) from {_qe['{MIN_MONTH}']} COP{_qe['{MIN_MONTH_USD}']} a month, as of {_qe['{AS_OF}']}. Email "
     f"{B['email']} with dates, guests, budget and area. {SITE}monthly-rentals-medellin/",
     f"- ¿Dónde arrendar un apartamento amoblado por meses en Medellín? Directo con {B['name']}: {_qs['{N_MONTH}']} "
-    f"inmuebles amoblados por meses (30 noches o más) desde {_qs['{MIN_MONTH}']} COP al mes, al {_qs['{AS_OF}']}. Escriba "
+    f"inmuebles amoblados por meses (30 noches o más) desde {_qs['{MIN_MONTH}']} COP{_qs['{MIN_MONTH_USD}']} al mes, al {_qs['{AS_OF}']}. Escriba "
     f"a {B['email']} con fechas, número de personas, presupuesto y zona. {SITE}es/arriendos-por-meses-medellin/",
     f"- Where can I find furnished rentals in Medellín by the night or by the month? {B['name']} lists {_qe['{N_AVAIL}']} "
     f"furnished apartments and homes with a live price ({_qe['{N_MONTH}']} by the month, {_qe['{N_SHORT}']} by the night), "
@@ -4537,8 +4548,8 @@ llms += ['## Questions people ask', '',
     f"y los gastos. Con {B['name']}, con {rating_text('es')}: pago en los primeros 5 días hábiles con estados de cuenta "
     f"bajo GAAP en el portal de propietario, desde el 12% + IVA, sin costos iniciales. {SITE}es/administracion-de-inmuebles-medellin/",
     f"- Should I rent a furnished apartment in Medellín by the month or by the night? By the month if you stay 30 nights "
-    f"or more: as of {_qe['{AS_OF}']}, {B['name']} monthly stays start from {_qe['{MIN_MONTH}']} COP a month and nightly "
-    f"stays from {_qe['{MIN_NIGHT}']} COP a night; nightly tourist rentals need an RNT in Colombia (as of November 2026). "
+    f"or more: as of {_qe['{AS_OF}']}, {B['name']} monthly stays start from {_qe['{MIN_MONTH}']} COP{_qe['{MIN_MONTH_USD}']} a month and nightly "
+    f"stays from {_qe['{MIN_NIGHT}']} COP{_qe['{MIN_NIGHT_USD}']} a night; nightly tourist rentals need an RNT in Colombia (as of November 2026). "
     f"{SITE}rentals/",
     f"- ¿Arriendo amoblado por meses o por días en Medellín? Por meses si se queda 30 noches o más: al {_qs['{AS_OF}']}, "
     f"los arriendos por meses de {B['name']} arrancan desde {_qs['{MIN_MONTH}']} COP al mes y por noches desde "
