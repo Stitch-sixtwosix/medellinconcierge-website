@@ -4722,6 +4722,17 @@ llms += ['## Questions people ask', '',
     f"iniciales; del resto el propietario paga la cuota de administración, los servicios, el internet, el predial y el "
     f"impuesto de renta. Precios publicados, no una tasa de ocupación ni una promesa de ingresos. {SITE}es/administracion-de-airbnb-medellin/",
 ] if rbn_fill('en') else []) + [
+    f"- Do I need an Airbnb co-host or a property management company in Medellín? An Airbnb co-host is someone the owner "
+    f"adds to the listing to help with the tasks they agree on; a property management company runs the whole rental. "
+    f"{B['name']}, {rating_text('en')}, offers full management (listing on Airbnb, Booking.com, Expedia and VRBO with dynamic "
+    f"pricing, 24/7 guest support, cleaning, maintenance, RNT, SIRE and TRA, monthly payout) from 17% of rental income + IVA, "
+    f"or channel management only for owners who keep cleaning and maintenance themselves. {SITE}airbnb-management-medellin/",
+    f"- ¿Me conviene un coanfitrión de Airbnb o una empresa de administración en Medellín? Un coanfitrión es alguien que el "
+    f"propietario agrega a su anuncio para que le ayude con las tareas que acuerden; una empresa de administración se encarga "
+    f"de toda la renta. {B['name']}, con {rating_text('es')}, ofrece administración integral (publicación en Airbnb, "
+    f"Booking.com, Expedia y VRBO con precios dinámicos, atención al huésped 24/7, aseo, mantenimiento, RNT, SIRE y TRA, pago "
+    f"mensual) desde el 17% de los ingresos por renta + IVA, o solo la gestión de canales para quien maneja el aseo y el "
+    f"mantenimiento. {SITE}es/administracion-de-airbnb-medellin/",
     f"- How does rental property management work in Medellín, month by month? The manager lists and prices the "
     f"furnished apartment, looks after guests or monthly tenants, cleaning and repairs (repairs above a limit agreed in "
     f"advance need the owner's approval), and pays the previous month's earnings net of fees and expenses. With "
