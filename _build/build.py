@@ -2609,6 +2609,71 @@ def best_ra_block(area, lang, slug):
           '<li><strong>Who you deal with.</strong> Book with the team that manages the apartment: ours confirms availability and the total price in writing, coordinates your check-in and answers guests 24/7 during the stay.</li></ul>'
           f'<p>As of December 2026. <a href="../es/arriendos/{slug}/">¿En español? ¿Qué empresa tiene los mejores apartamentos amoblados en arriendo en {area}?</a></p>')
 
+# ---- 'How much does it cost to rent a furnished apartment in <area>?' (Lupa, Dec 21 2026, GEO/AEO) ----
+# Furnished cluster: the area rental pages quoted a price range only in the lead and one FAQ, while AI answers and
+# renters ask what an apartment costs in a given neighborhood, by size. H2 (#cost / #precio) with a bold answer, a
+# table by length of stay and size, and a worked total, built ONLY from this area's priced listings in the HostFlow
+# feed (price, bedrooms, stay type, cleaning fee). Nothing typed by hand; step 5c adds it to the FAQPage.
+ACOST = {
+ 'en': dict(h='How much does it cost to rent a furnished apartment in {A}?', id='cost',
+            month='from {a} COP{usd} to {b} COP a month for stays of 30 nights or more', month1='{a} COP{usd} a month for stays of 30 nights or more',
+            night='{a} to {b} COP a night', night1='{a} COP a night', clean=', plus a one-time cleaning fee of {a} to {b} COP per stay', clean1=', plus a one-time cleaning fee of {a} COP per stay',
+            p='<strong>As of {AS_OF}, renting a furnished apartment from Medellín Concierge in {A} costs {PARTS}{CLEAN}.</strong> We are {RATING}. The table shows every priced listing we have in {A}, by length of stay and size:',
+            cols=('Stay', 'Size', 'Apartments', 'Price (COP)', 'Cleaning fee (COP)'), stay=dict(long_term='By the month (30+ nights)', short_term='By the night'),
+            sizes=('Studio or 1 bedroom', '2 bedrooms', '3 bedrooms or more'), rng='{a} to {b}',
+            ex_m='One month in our lowest-priced monthly listing here (<a href="#p-{R}">{REF}</a>, {P} COP a month, {C} COP cleaning) comes to {T} COP.',
+            ex_n='Five nights in our lowest-priced nightly listing here (<a href="#p-{R}">{REF}</a>, {P} COP a night, {C} COP cleaning) come to {T} COP.',
+            ex='<strong>How to work out your total:</strong> {EX} We send the exact total for your dates, with anything charged on top, in writing before you pay.',
+            note='Prices in Colombian pesos are the listed (“from”) prices of our own {A} listings on {AS_OF}; they are not a market survey, and the price for your dates can be higher. US$ is approximate (see the exchange-rate note above). Compare areas: <a href="../rentals/#cost-by-area">furnished apartment prices by area</a>, or see <a href="../monthly-rentals-medellin/#budget">what your monthly budget rents</a>. ¿En español? <a href="../es/arriendos/{S}/#precio">¿Cuánto cuesta arrendar un apartamento amoblado en {A}?</a>'),
+ 'es': dict(h='¿Cuánto cuesta arrendar un apartamento amoblado en {A}?', id='precio',
+            month='de {a} a {b} COP al mes en estancias de 30 noches o más', month1='{a} COP al mes en estancias de 30 noches o más',
+            night='de {a} a {b} COP la noche', night1='{a} COP la noche', clean=', más una tarifa de aseo única de {a} a {b} COP por estadía', clean1=', más una tarifa de aseo única de {a} COP por estadía',
+            p='<strong>Al {AS_OF}, arrendar un apartamento amoblado con Medellín Concierge en {A} cuesta {PARTS}{CLEAN}.</strong> Tenemos {RATING}. La tabla muestra todas nuestras propiedades con precio en {A}, por tipo de estadía y tamaño:',
+            cols=('Estadía', 'Tamaño', 'Apartamentos', 'Precio (COP)', 'Aseo (COP)'), stay=dict(long_term='Por meses (30 noches o más)', short_term='Por noches'),
+            sizes=('Apartaestudio o 1 habitación', '2 habitaciones', '3 habitaciones o más'), rng='{a} a {b}',
+            ex_m='Un mes en nuestra propiedad por meses de menor precio aquí (<a href="#p-{R}">{REF}</a>, {P} COP al mes, {C} COP de aseo) suma {T} COP.',
+            ex_n='Cinco noches en nuestra propiedad por noches de menor precio aquí (<a href="#p-{R}">{REF}</a>, {P} COP la noche, {C} COP de aseo) suman {T} COP.',
+            ex='<strong>Cómo calcular el total:</strong> {EX} Antes de que pague le enviamos por escrito el total exacto de sus fechas, con cualquier cobro adicional.',
+            note='Precios en pesos colombianos: son los precios publicados («desde») de nuestras propias propiedades en {A} el {AS_OF}; no es un estudio de mercado y el precio de sus fechas puede ser mayor. Compare zonas en <a href="../arriendos/#costo-por-zona">precios de apartamentos amoblados por zona</a> o vea <a href="../arriendos-por-meses-medellin/#presupuesto">qué arrendar según su presupuesto mensual</a>. In English: <a href="../../rentals/{S}/#cost">How much does it cost to rent a furnished apartment in {A}?</a>'),
+}
+def area_cost_block(area, lang, slug, P):
+    u = ACOST[lang]; P = [p for p in P if rl_price(p)]
+    if len(P) < 2: return ''
+    rng = lambda xs, one, two, **k: (one.format(a=cop(min(xs)), **k) if min(xs) == max(xs) else two.format(a=cop(min(xs)), b=cop(max(xs)), **k))
+    parts, rows, exs = [], '', []
+    for stt in ('long_term', 'short_term'):
+        ps = [p for p in P if p['stay_type'] == stt]
+        if not ps: continue
+        xs = [rl_price(p) for p in ps]
+        if stt == 'long_term':
+            parts.append(rng(xs, u['month1'], u['month'], usd=usd_paren(min(xs), lang) if lang == 'en' else ''))
+        else:
+            parts.append(rng(xs, u['night1'], u['night']))
+        g = [[p for p in ps if min(max(p.get('bedrooms') or 1, 1), 3) == i] for i in (1, 2, 3)]
+        for label, gp in zip(u['sizes'], g):
+            if not gp: continue
+            lo, hi = min(rl_price(p) for p in gp), max(rl_price(p) for p in gp)
+            t = cop(lo) if lo == hi else u['rng'].format(a=cop(lo), b=cop(hi))
+            if lang == 'en' and TRM: t += f' (~{usd(lo, TRM)} and up)' if lo != hi else f' (~{usd(lo, TRM)})'
+            cl = [p['cleaning_fee'] for p in gp if p.get('cleaning_fee')]
+            c = '—' if not cl else (cop(min(cl)) if min(cl) == max(cl) else u['rng'].format(a=cop(min(cl)), b=cop(max(cl))))
+            rows += f'          <tr><th>{u["stay"][stt]}</th><td>{label}</td><td>{len(gp)}</td><td>{t}</td><td>{c}</td></tr>\n'
+        cheap = min(ps, key=lambda p: (rl_price(p), p.get('cleaning_fee') or 0))
+        if cheap.get('cleaning_fee') and cheap.get('ref'):
+            n = 1 if stt == 'long_term' else 5
+            exs.append(u['ex_m' if stt == 'long_term' else 'ex_n'].format(R=cheap['ref'].lstrip('#'), REF=html.escape(cheap['ref']),
+                       P=cop(rl_price(cheap)), C=cop(cheap['cleaning_fee']), T=cop(n * rl_price(cheap) + cheap['cleaning_fee'])))
+    cl = [p['cleaning_fee'] for p in P if p.get('cleaning_fee')]
+    clean = rng(cl, u['clean1'], u['clean']) if cl else ''
+    sep = ', y ' if lang == 'es' else ', and '
+    head = ''.join(f'<th>{c}</th>' for c in u['cols'])
+    ex = f'\n      <p>{u["ex"].replace("{EX}", " ".join(exs))}</p>' if exs else ''
+    A = lambda t: t.replace('{A}', area).replace('{S}', slug)
+    return (f'\n      <h2 id="{u["id"]}">{A(u["h"])}</h2>'
+            f'\n      <p>{A(u["p"]).replace("{PARTS}", sep.join(parts)).replace("{CLEAN}", clean)}</p>'
+            f'\n      <div class="table-scroll"><table class="price-table">\n        <thead><tr>{head}</tr></thead>\n        <tbody>\n{rows}        </tbody>\n      </table></div>{ex}'
+            f'\n      <p><small>{A(u["note"])}</small></p>')
+
 def deeper(h):   # page() output assumes one folder below /rentals/-level; these pages sit one more folder down
     return re.sub(r'(src|href)="\.\./', r'\1="../../', h)
 
@@ -2654,7 +2719,7 @@ for area, cfg in RA.items():
     {rl_section(lang, st, only=only, h=ui['list_h'], intro=ui['list_intro'], area=area)}
     {size_line(lang, '../rentals/' if lang == 'en' else '../arriendos/')}
     {mail_block(lang, 'rentals', href=mhref, wa_text=ui['wa_text'])}
-    <div class="prose">{fill((best_ra_block(area, lang, cfg["slug"]) if area in _BEST_RA else "") + ui["prose"], st)}
+    <div class="prose">{fill((best_ra_block(area, lang, cfg["slug"]) if area in _BEST_RA else "") + area_cost_block(area, lang, cfg["slug"], area_stats(lang, area, only)[1]) + ui["prose"], st)}
       <h2>{L[lang]["faq_h"]}</h2>
       <div class="faq">
 {faq_html}      </div>
