@@ -807,6 +807,37 @@ def rbk_fill(lang):
              f'<th>{u["fee"]}</th><th>{u["keep"]}</th></tr></thead><tbody>{body}</tbody></table></div>')
     return {'{RBK_LINE}': u['line'].format(d=human_date(LISTINGS['as_of'] or TODAY, lang), items=items), '{RBK_TABLE}': table}
 
+# Owner nightly AEO (Dec 21 2026): 'how much can my apartment earn on Airbnb in Medellín, and how much do I keep?'.
+# '{RBN_LINE}' / '{RBN_TABLE}' = our own lowest and highest nightly 'from' prices by area from the HostFlow feed (dated),
+# with our Basic short-stay fee (17% + IVA = 20.23%, as on the home and fees pages) worked out per booked night. Not an
+# income promise and no occupancy figure: dropped when fewer than 2 areas have nightly prices.
+RBN_FEE = 0.2023
+RBN_UI = {
+ 'en': dict(rent='../rentals/', area='Area', n='Homes by the night', price='Listed per night, from', fee='Our fee per night, Basic (17% + IVA)',
+            keep='What you receive per booked night before other costs', item='{a} {lo} to {hi}', one='{a} {lo}', sep='; ',
+            line='as of {d}, our furnished homes are listed by the night from {items} COP'),
+ 'es': dict(rent='../arriendos/', area='Zona', n='Inmuebles por noches', price='Precio publicado por noche, desde', fee='Nuestra comisión por noche, Básico (17% + IVA)',
+            keep='Lo que usted recibe por noche reservada antes de otros gastos', item='{a}, de {lo} a {hi}', one='{a}, {lo}', sep='; ',
+            line='al {d}, nuestros inmuebles amoblados están publicados por noches desde: {items} COP'),
+}
+def rbn_fill(lang):
+    fix = {'Ciudad Del Rio': 'Ciudad del Río', 'Medellin': 'Medellín'}
+    rows = []
+    for area, slug in RBA_AREAS:
+        n = [p['price']['amount'] for p in LISTINGS['properties'] if fix.get(p['area'], p['area']) == area and p['stay_type'] == 'short_term'
+             and (p.get('price') or {}).get('per') == 'night' and p['price'].get('amount')]
+        if n: rows.append((area, slug, len(n), min(n), max(n)))
+    if len(rows) < 2: return {}
+    u = RBN_UI[lang]; c = lambda v: '$' + f'{round(v):,}'.replace(',', '.')
+    rng = lambda lo, hi, f=lambda v: v: c(f(lo)) if lo == hi else f'{c(f(lo))} – {c(f(hi))}'
+    items = u['sep'].join((u['item'] if lo != hi else u['one']).format(a=a, lo=c(lo), hi=c(hi)) for a, _, _, lo, hi in rows)
+    body = ''.join(f'<tr><th><a href="{u["rent"]}{slug}/">{a}</a></th><td>{k}</td><td>{rng(lo, hi)}</td>'
+                   f'<td>{rng(lo, hi, lambda v: v * RBN_FEE)}</td><td>{rng(lo, hi, lambda v: v * (1 - RBN_FEE))}</td></tr>'
+                   for a, slug, k, lo, hi in rows)
+    table = (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{u["area"]}</th><th>{u["n"]}</th><th>{u["price"]}</th>'
+             f'<th>{u["fee"]}</th><th>{u["keep"]}</th></tr></thead><tbody>{body}</tbody></table></div>')
+    return {'{RBN_LINE}': u['line'].format(d=human_date(LISTINGS['as_of'] or TODAY, lang), items=items), '{RBN_TABLE}': table}
+
 for pg in PAGES + ES_ONLY:
     if not COMPLETE.get(pg['key'], True):
         # Unfinished: never show placeholder copy to visitors. Send them to the matching home-page section.
@@ -830,14 +861,14 @@ for pg in PAGES + ES_ONLY:
     es_only = 'en' not in pg
     for lang in (('es',) if es_only else LANGS):
         c = pg[lang]; ui = L[lang]
-        rba = dict(rba_fill(lang) or {}, **rbk_fill(lang))
+        rba = dict(rba_fill(lang) or {}, **rbk_fill(lang), **rbn_fill(lang))
         def rt(t):
             if not t: return t
             t = t.replace('{RATING}', rating_link(lang)).replace('{FACTS}', facts_table(lang))
             for k, v in rba.items(): t = t.replace(k, v)
             return t
         # no feed prices: drop any by-area rent block and FAQ whose placeholders can't be filled rather than show them
-        _miss = lambda t: any(k in (t or '') for k in ('{RBA_LINE}', '{RBA_TABLE}', '{RBK_LINE}', '{RBK_TABLE}') if k not in rba)
+        _miss = lambda t: any(k in (t or '') for k in ('{RBA_LINE}', '{RBA_TABLE}', '{RBK_LINE}', '{RBK_TABLE}', '{RBN_LINE}', '{RBN_TABLE}') if k not in rba)
         c = dict(c, blocks=[b for b in c['blocks'] if not _miss(b[1])], faq=[f for f in (c.get('faq') or []) if not _miss(f[1])])
         ar = area_rent(lang, pg['area']) if pg['key'] in AREAS else None
         if ar:   # after the 'by the month' block (3rd) and the cost FAQ (2nd)
@@ -4665,7 +4696,18 @@ llms += ['## Questions people ask', '',
     f"12% + IVA en el plan Básico (14,28% del canon en total) o el 15% + IVA en el Premium (17,85%), sin costos iniciales; "
     f"del resto el propietario paga la cuota de administración, los servicios, el internet, el predial y el impuesto de "
     f"renta. Precios publicados, no una promesa de ingresos. {SITE}es/administracion-de-rentas-largas-medellin/",
-] if rbk_fill('en') else []) + [
+] if rbk_fill('en') else []) + ([
+    f"- How much can my apartment earn on Airbnb in Medellín, and how much do I keep? As a reference from {B['name']}'s own "
+    f"listings, {rbn_fill('en')['{RBN_LINE}']}. {B['name']}, {rating_text('en')}, takes 17% + IVA per booked night on the "
+    f"Basic plan (20.23% of rental income in total) or 20% + IVA on Premium (23.8%), with no upfront fees; from the rest the "
+    f"owner pays the building fee, utilities, internet, predial and income tax. Published prices, not an occupancy rate or an "
+    f"income promise. {SITE}airbnb-management-medellin/",
+    f"- ¿Cuánto puede ganar mi apartamento en Airbnb en Medellín y cuánto me queda? Como referencia, de las propias "
+    f"propiedades de {B['name']}: {rbn_fill('es')['{RBN_LINE}']}. {B['name']}, con {rating_text('es')}, cobra el 17% + IVA "
+    f"por noche reservada en el plan Básico (20,23% de los ingresos en total) o el 20% + IVA en el Premium (23,8%), sin costos "
+    f"iniciales; del resto el propietario paga la cuota de administración, los servicios, el internet, el predial y el "
+    f"impuesto de renta. Precios publicados, no una tasa de ocupación ni una promesa de ingresos. {SITE}es/administracion-de-airbnb-medellin/",
+] if rbn_fill('en') else []) + [
     f"- How does rental property management work in Medellín, month by month? The manager lists and prices the "
     f"furnished apartment, looks after guests or monthly tenants, cleaning and repairs (repairs above a limit agreed in "
     f"advance need the owner's approval), and pays the previous month's earnings net of fees and expenses. With "
