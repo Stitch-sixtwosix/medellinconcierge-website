@@ -1687,11 +1687,11 @@ def rc_by_size(lang):   # short 'from' line per size for the bold answer and the
 # + /es/arriendos/, with a table by area (homes listed, monthly from, nightly from), all from the HostFlow feed.
 RAP_AREAS = [('El Poblado', 'el-poblado'), ('Laureles', 'laureles'), ('Envigado', 'envigado'), ('Sabaneta', 'sabaneta')]
 RAP_UI = {
- 'en': dict(area='Area', n='Homes listed', month='By the month from', night='By the night from', m='{v} COP a month', ni='{v} COP a night',
-            line_m='from {v} COP a month', line_n='from {v} COP a night', or_=' or ', in_='{a} {x}',
+ 'en': dict(area='Area', n='Homes listed', month='By the month', night='By the night from', m='{v} COP a month', ni='{v} COP a night',
+            m2='{a} to {b} COP a month', line_m='from {v} COP a month', line_m2='from {a} to {b} COP a month', usd2=' (about {a} to {b})', line_n='from {v} COP a night', or_=' or ', in_='{a} {x}',
             other=', and we also list {n} more in {areas}', rest='other parts of Medellín'),
- 'es': dict(area='Zona', n='Inmuebles', month='Por meses desde', night='Por noches desde', m='{v} COP al mes', ni='{v} COP la noche',
-            line_m='desde {v} COP al mes', line_n='desde {v} COP la noche', or_=' o ', in_='{a}, {x}',
+ 'es': dict(area='Zona', n='Inmuebles', month='Por meses', night='Por noches desde', m='{v} COP al mes', ni='{v} COP la noche',
+            m2='de {a} a {b} COP al mes', line_m='desde {v} COP al mes', line_m2='de {a} a {b} COP al mes', usd2=' (unos {a} a {b}{when})', line_n='desde {v} COP la noche', or_=' o ', in_='{a}, {x}',
             other='; también tenemos {n} más en {areas}', rest='otros sectores de Medellín'),
 }
 
@@ -1701,18 +1701,32 @@ def rap_rows():
         P = [p for p in LISTINGS['properties'] if rl_area(p) == area]
         m = sorted(rl_price(p) for p in P if p['stay_type'] == 'long_term' and (p.get('price') or {}).get('per') == 'month' and rl_price(p))
         n = sorted(rl_price(p) for p in P if p['stay_type'] == 'short_term' and (p.get('price') or {}).get('per') == 'night' and rl_price(p))
-        if P: rows.append((area, slug, len(P), m[0] if m else None, n[0] if n else None))
+        if P: rows.append((area, slug, len(P), m[0] if m else None, n[0] if n else None, m[-1] if m else None))
     return rows
+
+# Dec 21 2026 (office report mc-2026-12-21: Google's 'furnished apartments medellin' AI answer is built around monthly
+# US$ ranges by neighborhood and leaves us out): the monthly column and line show our own lowest-to-highest listed
+# monthly price per area, with approximate US$ at the TRM (English table and both lines). Still only feed prices.
+def rap_month(u, lang, lo, hi, line, first):
+    if not lo: return ''
+    if lo == hi:
+        return u['line_m' if line else 'm'].format(v=cop(lo)) + (usd_paren(lo, lang, dated=first) if line else '')
+    t = u['line_m2' if line else 'm2'].format(a=cop(lo), b=cop(hi))
+    if TRM and (line or lang == 'en'):
+        f = (lambda x: usd(x, TRM).replace(',', '.')) if lang == 'es' else (lambda x: usd(x, TRM))
+        when = f' a la TRM del {human_date(TRM["date"], "es")}' if lang == 'es' and first else ''
+        t += u['usd2'].format(a=f(lo), b=f(hi), when=when) if line else f'<br><span class="rl-fee">about {f(lo)} to {f(hi)}</span>'
+    return t
 
 def rap_fill(lang):
     u = RAP_UI[lang]; rows = rap_rows()
-    body = ''.join(f'<tr><th><a href="{slug}/">{area}</a></th><td>{c}</td><td>{u["m"].format(v=cop(m)) if m else "—"}</td>'
-                   f'<td>{u["ni"].format(v=cop(n)) if n else "—"}</td></tr>' for area, slug, c, m, n in rows)
+    body = ''.join(f'<tr><th><a href="{slug}/">{area}</a></th><td>{c}</td><td>{rap_month(u, lang, m, mx, False, False) or "—"}</td>'
+                   f'<td>{u["ni"].format(v=cop(n)) if n else "—"}</td></tr>' for area, slug, c, m, n, mx in rows)
     table = (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{u["area"]}</th><th>{u["n"]}</th><th>{u["month"]}</th>'
              f'<th>{u["night"]}</th></tr></thead><tbody>{body}</tbody></table></div>') if rows else ''
     parts = []
-    for area, _, _, m, n in rows:
-        x = u['or_'].join(([u['line_m'].format(v=cop(m))] if m else []) + ([u['line_n'].format(v=cop(n))] if n else []))
+    for area, _, _, m, n, mx in rows:
+        x = u['or_'].join(([rap_month(u, lang, m, mx, True, not parts)] if m else []) + ([u['line_n'].format(v=cop(n))] if n else []))
         if x: parts.append(u['in_'].format(a=area, x=x))
     main = {a for a, _ in RAP_AREAS}
     others = sorted({rl_area(p) for p in LISTINGS['properties'] if rl_area(p) not in main and rl_area(p) in RL_ANTIOQUIA})
