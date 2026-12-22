@@ -742,6 +742,68 @@ def area_rent(lang, area):
     h = u['h'].format(a=area)
     return h, f'<p><strong>{lead}</strong></p>' + u['body'].format(a=area, slug=slug, RATING='{RATING}'), h, u['faq_a'].format(lead=lead, a=area, slug=slug)
 
+# Area owner-cost AEO (Lupa, Dec 22 2026): 'how much does property management cost in <area>, and how much do I keep?'.
+# Our fees are the same in every area (home page: Basic 12% / 17% + IVA, Premium 15% / 20% + IVA); the block works them
+# out on our own lowest listed monthly and nightly price in that area from the HostFlow feed (dated). Not an income
+# promise and no occupancy figure. Dropped with area_rent() when the area has fewer than 2 priced homes.
+AREA_FEE = {'long_term': (0.1428, 0.1785), 'short_term': (0.2023, 0.238)}
+AREA_FEE_UI = {
+ 'en': dict(h='How much does property management cost in {a}, and how much do I keep?',
+            lead=('Property management in {a} with Medellín Concierge costs the same as in every area we cover: on the Basic plan, 12% + IVA '
+                  '(14.28%) of rental income for stays of 30 nights or more and 17% + IVA (20.23%) for short stays; on Premium, 15% + IVA '
+                  '(17.85%) and 20% + IVA (23.8%), with no upfront fees. On our lowest {a} prices as of {d}, {x}.'),
+            m='a home listed at {v} COP a month leaves you {k} COP a month on Basic', n='a night booked at {v} COP leaves you {k} COP on Basic',
+            and_=', and ', th=('Rented', 'Our lowest listed price in {a}', 'Basic fee', 'You receive (Basic)', 'Premium fee', 'You receive (Premium)'),
+            rm='By the month (30+ nights)', rn='By the night', pm='{v} a month', pn='{v} a night',
+            body=('<p>What you receive is before your own costs: the building&rsquo;s cuota de administraci&oacute;n (paid to the building, '
+                  'separate from our commission), utilities, property tax and maintenance. These are our own asking prices, not a market average '
+                  'or an income promise: what your apartment earns depends on how many nights or months are booked. Fees and examples as of '
+                  'December 2026; confirm your tax obligations with a qualified professional, since we manage RNT, SIRE and TRA but do not give '
+                  'tax or legal advice.</p><p>See what each plan includes and a worked example on COP 10 million on '
+                  '<a href="../property-management-fees-medellin/">property management fees in Medellín</a>, or get a figure for your own apartment '
+                  'with the <a href="../airbnb-revenue-calculator/">revenue calculator</a>. Renting by the night? See '
+                  '<a href="../airbnb-management-medellin/">Airbnb management in Medellín</a>; by the month, '
+                  '<a href="../long-term-property-management-medellin/">long-term property management</a>. Medellín Concierge is {RATING}. '
+                  '<a href="../es/administracion-de-propiedades-{slug}/">Leer en español</a>.</p>')),
+ 'es': dict(h='¿Cuánto cuesta administrar un apartamento en {a} y cuánto le queda al propietario?',
+            lead=('Administrar su apartamento en {a} con Medellín Concierge cuesta lo mismo que en todas las zonas donde trabajamos: en el plan '
+                  'Básico, el 12% + IVA (14,28%) de los ingresos por renta en estadías de 30 noches o más y el 17% + IVA (20,23%) en renta corta; '
+                  'en Premium, el 15% + IVA (17,85%) y el 20% + IVA (23,8%), sin cobros por adelantado. Con nuestros precios más bajos en {a} al {d}, {x}.'),
+            m='un inmueble publicado en {v} COP al mes le deja {k} COP al mes en el plan Básico', n='una noche reservada en {v} COP le deja {k} COP en el plan Básico',
+            and_=', y ', th=('Modalidad', 'Nuestro precio más bajo en {a}', 'Comisión Básico', 'Usted recibe (Básico)', 'Comisión Premium', 'Usted recibe (Premium)'),
+            rm='Por meses (30 noches o más)', rn='Por noches', pm='{v} al mes', pn='{v} la noche',
+            body=('<p>Lo que usted recibe es antes de sus propios gastos: la cuota de administración del edificio (se le paga a la copropiedad y es '
+                  'distinta de nuestra comisión), los servicios públicos, el predial y el mantenimiento. Son nuestros precios publicados, no un promedio '
+                  'del mercado ni una promesa de ingresos: lo que gana su apartamento depende de cuántas noches o meses se ocupe. Tarifas y ejemplos a '
+                  'diciembre de 2026; confirme sus obligaciones tributarias con un profesional, porque gestionamos el RNT, el SIRE y la TRA pero no damos '
+                  'asesoría tributaria ni legal.</p><p>Vea qué incluye cada plan y un ejemplo sobre $10 millones en '
+                  '<a href="../tarifas-administracion-de-propiedades-medellin/">tarifas de administración de propiedades en Medellín</a>, o calcule una '
+                  'cifra para su apartamento con la <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a>. ¿Renta por noches? Vea '
+                  '<a href="../administracion-de-airbnb-medellin/">administración de Airbnb en Medellín</a>; por meses, '
+                  '<a href="../administracion-de-rentas-largas-medellin/">administración de arriendos por meses</a>. Medellín Concierge tiene {RATING}. '
+                  '<a href="../../property-management-{slug}/">Read in English</a>.</p>')),
+}
+def area_fee(lang, area):
+    """(h2, block html, faq q, faq a) worked fee example for an area page, or None (same threshold as area_rent)."""
+    P = [p for p in LISTINGS['properties'] if p['area'] == area and (p.get('price') or {}).get('amount')]
+    m = [p['price']['amount'] for p in P if p['stay_type'] == 'long_term' and p['price'].get('per') == 'month']
+    n = [p['price']['amount'] for p in P if p['stay_type'] == 'short_term' and p['price'].get('per') == 'night']
+    if len(m) + len(n) < 2: return None
+    u = AREA_FEE_UI[lang]; c = lambda v: '$' + f'{round(v):,}'.replace(',', '.')
+    rows, xs = [], []
+    for vals, st, lab, per, key in ((m, 'long_term', u['rm'], u['pm'], 'm'), (n, 'short_term', u['rn'], u['pn'], 'n')):
+        if not vals: continue
+        v = min(vals); b, pr = AREA_FEE[st]
+        xs.append(u[key].format(v=c(v), k=c(v * (1 - b))))
+        rows.append(f'<tr><th>{lab}</th><td>{per.format(v=c(v))}</td><td>{c(v * b)}</td><td>{c(v * (1 - b))}</td>'
+                    f'<td>{c(v * pr)}</td><td>{c(v * (1 - pr))}</td></tr>')
+    lead = u['lead'].format(a=area, d=human_date(LISTINGS['as_of'] or TODAY, lang), x=u['and_'].join(xs))
+    head = ''.join(f'<th>{t.format(a=area)}</th>' for t in u['th'])
+    table = f'<div class="table-scroll"><table class="price-table"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    slug = area.lower().replace(' ', '-')
+    h = u['h'].format(a=area)
+    return h, f'<p><strong>{lead}</strong></p>' + table + u['body'].format(slug=slug, RATING='{RATING}'), h, lead
+
 # Cross-cluster GEO/AEO (Dec 11 2026): owners ask AI 'how much does a furnished apartment rent for in Medellín?' before
 # hiring a manager. '{RBA_LINE}' / '{RBA_TABLE}' in landing copy = our own asking prices by area from the live HostFlow
 # feed (dated, linked to the furnished-rental area pages), never a market average or an income promise. A block or FAQ
@@ -873,6 +935,9 @@ for pg in PAGES + ES_ONLY:
         ar = area_rent(lang, pg['area']) if pg['key'] in AREAS else None
         if ar:   # after the 'by the month' block (3rd) and the cost FAQ (2nd)
             c = dict(c, blocks=c['blocks'][:3] + [(ar[0], ar[1])] + c['blocks'][3:], faq=(c.get('faq') or [])[:2] + [(ar[2], ar[3])] + (c.get('faq') or [])[2:])
+        af = area_fee(lang, pg['area']) if ar else None
+        if af:   # right after the area rent block and its FAQ
+            c = dict(c, blocks=c['blocks'][:4] + [(af[0], af[1])] + c['blocks'][4:], faq=(c.get('faq') or [])[:3] + [(af[2], af[3])] + (c.get('faq') or [])[3:])
         c = dict(c, intro=rt(c['intro']), blocks=[(h, rt(b)) for h, b in c['blocks']], faq=[(q, rt(a)) for q, a in (c.get('faq') or [])])
         incomplete = False
         intro = f'<div class="lead">{c["intro"]}</div>' if c['intro'] else placeholder(lang, pg['key'], 'intro', dark=True)
