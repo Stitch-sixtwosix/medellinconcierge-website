@@ -39,6 +39,21 @@ SITEMAP = []   # (en_url, es_url, lastmod) for every indexable page pair
 SITEMAP_ES = []   # (es_url, lastmod) for Spanish pages without an English twin (es_medellin.py)
 
 
+def owner_links(lang, root='../'):
+    """One line in the renters' 'Own a property?' box linking the owner cluster (Lupa, Dec 22 2026: the rentals
+    pages did not link the fees pages, and no page linked the main Spanish owner page from the other language).
+    root is the relative path to the page's language home (../ or ../../)."""
+    if lang == 'en':
+        return (f'<p>See how our <a href="{root}rental-property-management-medellin/">rental property management in Medellín</a> '
+                f'works and our <a href="{root}property-management-fees-medellin/">property management fees in Medellín</a>, '
+                f'from 12% + IVA of rental income with no upfront fees. <em>En español:</em> '
+                f'<a href="{root}es/administracion-de-propiedades-medellin/" hreflang="es" lang="es">administración de propiedades en Medellín</a>.</p>')
+    return (f'<p>Vea cómo funciona nuestra <a href="{root}administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a> '
+            f'y <a href="{root}tarifas-administracion-de-propiedades-medellin/">cuánto cobra una administradora de propiedades en Medellín</a>: '
+            f'desde el 12% de los ingresos por renta + IVA, sin costos iniciales. <em>In English:</em> '
+            f'<a href="{root}../rental-property-management-medellin/" hreflang="en" lang="en">rental property management in Medellín</a>.</p>')
+
+
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
 # Cache busting: every page links site.css / nav.js as "?v=<fingerprint of the file>", so after a style or script
@@ -946,6 +961,10 @@ for pg in PAGES + ES_ONLY:
         inc = ''.join(f'<li>{CHECK}{x}</li>' for x in ui['inc'])
         more = ''.join(f'<a href="../{o[lang]["slug"]}/">{o[lang]["h1"]}</a>'
                        for o in (ES_ONLY if lang == 'es' else []) + PAGES if o is not pg and COMPLETE.get(o['key'], True))
+        # Cross-language link to the main Spanish owner page (Lupa, Dec 22 2026: no English page linked it).
+        if lang == 'en' and ES_ONLY:
+            more += (f'<a href="../es/{ES_ONLY[0]["es"]["slug"]}/" hreflang="es" lang="es">'
+                     f'En español: {ES_ONLY[0]["es"]["h1"]}</a>')
         # Spanish area pages sit under the Medellín page in the breadcrumb (visible and JSON-LD).
         parent = ES_ONLY[0] if lang == 'es' and pg['key'] in AREAS else None
         crumb = f'<a href="../{parent["es"]["slug"]}/">{parent["es"]["h1"]}</a> / ' if parent else ''
@@ -1880,6 +1899,7 @@ for lang in LANGS:
     <aside class="article-cta">
       <h2>{ui["owners_h"]}</h2>
       <p>{ui["owners_p"]}</p>
+      {owner_links(lang)}
       <div class="ref-ctas"><a class="btn btn-primary" href="../#plans">{ui["owners_cta"]}</a><a class="btn btn-outline" href="../#contact">{L[lang]["cta_1"]}</a></div>
     </aside>
   </div>
@@ -2309,6 +2329,7 @@ for lang in LANGS:
     <aside class="article-cta">
       <h2>{R[lang]["owners_h"]}</h2>
       <p>{R[lang]["owners_p"]}</p>
+      {owner_links(lang)}
       <div class="ref-ctas"><a class="btn btn-primary" href="../#plans">{R[lang]["owners_cta"]}</a><a class="btn btn-outline" href="../#contact">{L[lang]["cta_1"]}</a></div>
     </aside>
   </div>
@@ -2882,6 +2903,7 @@ for area, cfg in RA.items():
     <aside class="article-cta">
       <h2>{R[lang]["owners_h"]}</h2>
       <p>{R[lang]["owners_p"]}</p>
+      {owner_links(lang)}
       <div class="ref-ctas"><a class="btn btn-primary" href="../#plans">{R[lang]["owners_cta"]}</a><a class="btn btn-outline" href="../#contact">{L[lang]["cta_1"]}</a></div>
     </aside>
   </div>
@@ -3161,6 +3183,7 @@ if sum(p['stay_type'] == 'short_term' and bool(rl_price(p)) for p in LISTINGS['p
     <aside class="article-cta">
       <h2>{R[lang]["owners_h"]}</h2>
       <p>{R[lang]["owners_p"]}</p>
+      {owner_links(lang)}
       <div class="ref-ctas"><a class="btn btn-primary" href="../#plans">{R[lang]["owners_cta"]}</a><a class="btn btn-outline" href="../#contact">{L[lang]["cta_1"]}</a></div>
     </aside>
   </div>
@@ -3572,6 +3595,7 @@ def size_page(N, CFG, SLUG, P, smaller, larger):
     <aside class="article-cta">
       <h2>{R[lang]["owners_h"]}</h2>
       <p>{R[lang]["owners_p"]}</p>
+      {owner_links(lang)}
       <div class="ref-ctas"><a class="btn btn-primary" href="../#plans">{R[lang]["owners_cta"]}</a><a class="btn btn-outline" href="../#contact">{L[lang]["cta_1"]}</a></div>
     </aside>
   </div>
