@@ -1697,6 +1697,47 @@ def rl_schema(lang, url, only=None, name=None, area=None):
         items.append({'@type': 'ListItem', 'position': i, 'item': it})
     return {'@type': 'ItemList', 'name': name or RL_UI[lang]['h'], 'numberOfItems': len(items), 'itemListElement': items}
 
+# GEO/AEO entity pass (Lupa, Dec 22 2026, furnished-rentals cluster): every property management page carries a Service
+# node (serviceType, provider, areaServed, fee offers); the rentals pages only had CollectionPage + ItemList, so AI
+# engines had no 'furnished rentals in Medellín' service tied to the business entity. rental_service() adds it, built
+# from the same feed slice the page lists: areaServed = the areas with listings, offers = 'from' price per month and
+# per night (lowPrice only, never a made-up high price) with the listing count. No rating or review markup.
+RSV_UI = {
+ 'en': {None: 'Furnished apartment rentals', 'long_term': 'Monthly furnished apartment rentals (30+ nights)',
+        'short_term': 'Short-term furnished apartment rentals (by the night)',
+        'month': 'Furnished rentals by the month', 'night': 'Furnished rentals by the night'},
+ 'es': {None: 'Arriendo de apartamentos amoblados', 'long_term': 'Arriendo de apartamentos amoblados por meses (30 noches o más)',
+        'short_term': 'Arriendo de apartamentos amoblados por días',
+        'month': 'Amoblados en arriendo por meses', 'night': 'Amoblados en arriendo por noches'},
+}
+def rental_service(lang, url, name, only=None, area=None):
+    P = [p for p in LISTINGS['properties'] if (not only or p['stay_type'] == only) and (not area or rl_area(p) == area)]
+    if not P: return None
+    places = []
+    for p in P:
+        a = rl_area(p)
+        if a not in places: places.append(a)
+    offers = []
+    for per in ('month', 'night'):
+        amts = [p['price']['amount'] for p in P if (p.get('price') or {}).get('per') == per and (p['price'] or {}).get('amount')]
+        if not amts: continue
+        text, code = RL_UNIT[per]
+        offers.append({'@type': 'AggregateOffer', 'name': RSV_UI[lang][per], 'priceCurrency': 'COP', 'lowPrice': min(amts),
+                       'offerCount': len(amts), 'businessFunction': 'http://purl.org/goodrelations/v1#LeaseOut',
+                       'priceSpecification': {'@type': 'UnitPriceSpecification', 'priceCurrency': 'COP', 'minPrice': min(amts),
+                                              'unitText': text, 'unitCode': code},
+                       'validFrom': LISTINGS['as_of'], 'url': url})
+    svc = {'@type': 'Service', '@id': url + '#service', 'name': name, 'serviceType': RSV_UI[lang][only], 'url': url,
+           'inLanguage': lang, 'provider': {'@id': business_id(), 'name': BUSINESS['name'], 'legalName': BUSINESS['legal_name'],
+                                            'url': SITE, 'telephone': BUSINESS['telephone'], 'email': BUSINESS['email']},
+           'areaServed': [{'@type': 'Place', 'name': a, 'address': {'@type': 'PostalAddress', 'addressLocality': a,
+                           **({'addressRegion': 'Antioquia'} if a in RL_ANTIOQUIA else {}), 'addressCountry': 'CO'}} for a in places],
+           'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': url, 'availableLanguage': ['en', 'es'],
+                                'servicePhone': {'@type': 'ContactPoint', 'telephone': BUSINESS['telephone'], 'email': BUSINESS['email'],
+                                                 'contactType': 'reservations'}}}
+    if offers: svc['offers'] = offers
+    return svc
+
 # GEO/AEO (Dec 5 2026, furnished-rentals cluster): 'How much does it cost to rent a furnished apartment in Medellín?'
 # as a question H2 on /rentals/ + /es/arriendos/ with a cost table by size and stay type, all from the HostFlow feed
 # (counts, monthly range, nightly 'from', cleaning-fee range), dated "as of" the feed. Never hard-coded prices.
@@ -1850,6 +1891,8 @@ for lang in LANGS:
         {'@type': 'FAQPage', 'url': url, 'inLanguage': lang, 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in ui['faq']]},
         breadcrumbs([(ui['home'], home_url), (ui['crumb'], url)])] + ([rl_schema(lang, url)] if LISTINGS['properties'] else [])}
+    _svc = rental_service(lang, url, ui['h1'])
+    if _svc: schema['@graph'][0]['about'] = {'@id': _svc['@id']}; schema['@graph'].append(_svc)
     en_href, es_href = (('./', '../es/arriendos/') if lang == 'en' else ('../../rentals/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=ui['desc'], en_url=en_url, es_url=es_url,
           en_href=en_href, es_href=es_href, body=body, schema=schema))
@@ -2277,6 +2320,8 @@ for lang in LANGS:
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in faq]},
         breadcrumbs([(ui['home'], home_url), (ui['rentals'], SITE + ui['rentals_url']), (ui['crumb'], url)])]
         + ([rl_schema(lang, url, only='long_term', name=ui['list_h'])] if LISTINGS['properties'] else [])}
+    _svc = rental_service(lang, url, ui['h1'], only='long_term')
+    if _svc: schema['@graph'][0]['about'] = {'@id': _svc['@id']}; schema['@graph'].append(_svc)
     en_href, es_href = (('./', '../es/arriendos-por-meses-medellin/') if lang == 'en' else ('../../monthly-rentals-medellin/', './'))
     write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=fill(ui['desc'], st), en_url=en_url, es_url=es_url,
           en_href=en_href, es_href=es_href, body=body, schema=schema))
@@ -2849,6 +2894,8 @@ for area, cfg in RA.items():
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in faq]},
             breadcrumbs([(R[lang]['home'], home_url), (rentals_name, rentals_url), (ui['crumb'], url)]),
             rl_schema(lang, url, only=only, name=ui['list_h'], area=area)]}
+        _svc = rental_service(lang, url, ui['h1'], only=only, area=area)
+        if _svc: schema['@graph'][0]['mainEntity'] = {'@id': _svc['@id']}; schema['@graph'].append(_svc)
         en_href, es_href = ((f'./', f'../es/arriendos/{cfg["slug"]}/') if lang == 'en' else (f'../../rentals/{cfg["slug"]}/', './'))
         folder = f'rentals/{cfg["slug"]}' if lang == 'en' else f'es/arriendos/{cfg["slug"]}'
         write(f'{folder}/index.html', deeper(page(lang, title=ui['title'], desc=desc, en_url=en_url, es_url=es_url,
@@ -3125,6 +3172,8 @@ if sum(p['stay_type'] == 'short_term' and bool(rl_price(p)) for p in LISTINGS['p
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in faq]},
             breadcrumbs([(ui['home'], home_url), (ui['rentals'], SITE + ui['rentals_url']), (ui['crumb'], url)]),
             rl_schema(lang, url, only='short_term', name=ui['list_h'])]}
+        _svc = rental_service(lang, url, ui['h1'], only='short_term')
+        if _svc: schema['@graph'][0]['about'] = {'@id': _svc['@id']}; schema['@graph'].append(_svc)
         en_href, es_href = (('./', '../es/apartamentos-por-dias-medellin/') if lang == 'en' else ('../../short-term-rentals-medellin/', './'))
         write(f'{ui["slug"]}/index.html', page(lang, title=ui['title'], desc=desc, en_url=en_url, es_url=es_url,
               en_href=en_href, es_href=es_href, body=body, schema=schema))

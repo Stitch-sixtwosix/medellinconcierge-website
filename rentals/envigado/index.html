@@ -116,6 +116,9 @@
      "areaServed": "CO"
     }
    },
+   "mainEntity": {
+    "@id": "https://www.medellinconcierge.net/rentals/envigado/#service"
+   },
    "dateModified": "2026-12-21"
   },
   {
@@ -453,6 +456,84 @@
        }
       }
      }
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.medellinconcierge.net/rentals/envigado/#service",
+   "name": "Furnished apartments for rent in Envigado",
+   "serviceType": "Furnished apartment rentals",
+   "url": "https://www.medellinconcierge.net/rentals/envigado/",
+   "inLanguage": "en",
+   "provider": {
+    "@id": "https://www.medellinconcierge.net/#business",
+    "name": "Medellín Concierge",
+    "legalName": "Medellín Concierge S.A.S.",
+    "url": "https://www.medellinconcierge.net/",
+    "telephone": "+57 304 277 3864",
+    "email": "sales@medellinconcierge.net"
+   },
+   "areaServed": [
+    {
+     "@type": "Place",
+     "name": "Envigado",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Envigado",
+      "addressRegion": "Antioquia",
+      "addressCountry": "CO"
+     }
+    }
+   ],
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://www.medellinconcierge.net/rentals/envigado/",
+    "availableLanguage": [
+     "en",
+     "es"
+    ],
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+57 304 277 3864",
+     "email": "sales@medellinconcierge.net",
+     "contactType": "reservations"
+    }
+   },
+   "offers": [
+    {
+     "@type": "AggregateOffer",
+     "name": "Furnished rentals by the month",
+     "priceCurrency": "COP",
+     "lowPrice": 8250000,
+     "offerCount": 2,
+     "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "priceCurrency": "COP",
+      "minPrice": 8250000,
+      "unitText": "MONTH",
+      "unitCode": "MON"
+     },
+     "validFrom": "2026-11-30",
+     "url": "https://www.medellinconcierge.net/rentals/envigado/"
+    },
+    {
+     "@type": "AggregateOffer",
+     "name": "Furnished rentals by the night",
+     "priceCurrency": "COP",
+     "lowPrice": 183000,
+     "offerCount": 2,
+     "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "priceCurrency": "COP",
+      "minPrice": 183000,
+      "unitText": "NIGHT",
+      "unitCode": "DAY"
+     },
+     "validFrom": "2026-11-30",
+     "url": "https://www.medellinconcierge.net/rentals/envigado/"
     }
    ]
   }
