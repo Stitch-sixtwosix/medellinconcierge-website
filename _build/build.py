@@ -5006,7 +5006,59 @@ llms += ['## Questions people ask', '',
     f"extranjeros se reportan a Migración Colombia por SIRE y el reglamento de propiedad horizontal tiene que permitir la "
     f"renta corta; las normas pueden cambiar, así que el propietario debe confirmarlo con un profesional calificado. "
     f"{B['name']} gestiona el RNT y el SIRE de los apartamentos que administra (gestión de registros, no asesoría legal). "
-    f"{SITE}es/apartamentos-por-dias-medellin/#legal", '']
+    f"{SITE}es/apartamentos-por-dias-medellin/#legal",
+    # Dec 22 2026 (GEO/AEO, both clusters): question H2s shipped Dec 12-22 that had no llms.txt answer yet, EN + ES, in
+    # the same words as the pages; fees as the home page states them, rating from rating_text().
+    f"- Basic or Premium: which property management plan do you need? Choose Basic if you want {B['name']} to run the "
+    f"rental while you keep paying the property's own bills: 12% + IVA of rental income for stays of 30 nights or more, "
+    f"17% + IVA for short stays. Choose Premium for a completely hands-off experience in which it also pays your property "
+    f"taxes, HOA fees, utilities and internet and sends you a monthly accounting report: 15% + IVA or 20% + IVA. No upfront "
+    f"fees. {SITE}#plans",
+    f"- ¿Plan Básico o Premium: cuál necesita para administrar su propiedad en Medellín? Elija el Básico si quiere que "
+    f"{B['name']} maneje el arriendo y usted sigue pagando las cuentas del inmueble: 12% + IVA de los ingresos por renta en "
+    f"estancias de 30 noches o más y 17% + IVA en estancias cortas. Elija el Premium si no quiere ocuparse de nada: además "
+    f"paga por usted el impuesto predial, la cuota de administración, los servicios públicos y el internet, y le envía un "
+    f"reporte contable mensual: 15% + IVA o 20% + IVA. Sin costos iniciales. {SITE}es/#plans",
+    f"- Real estate agency, building administration or rental manager: which do you need in Medellín? If your apartment "
+    f"or house is furnished and you want to rent it by the night or by the month, you need a rental property manager; an "
+    f"unfurnished home on a traditional long lease usually goes to a real estate agency (inmobiliaria), and the building's "
+    f"common areas belong to its own propiedad horizontal administration. {B['name']} is the first kind, with an office in "
+    f"El Poblado, {rating_text('en')}, from 12% of rental income + IVA. {SITE}rental-property-management-medellin/",
+    f"- ¿Inmobiliaria, administración del edificio o administradora de inmuebles: cuál necesita en Medellín? Si su "
+    f"apartamento o su casa está amoblado y lo quiere arrendar por noches o por meses, necesita una administradora de "
+    f"inmuebles; una vivienda sin amoblar con contrato de arrendamiento tradicional normalmente la maneja una inmobiliaria, "
+    f"y las zonas comunes del edificio son asunto de su administración de propiedad horizontal. {B['name']} es lo primero, "
+    f"con oficina en El Poblado, con {rating_text('es')}, desde el 12% de los ingresos por renta + IVA. "
+    f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"- Should I rent my Medellín property by the night or by the month? Rent by the night if your building's rules allow "
+    f"short stays and you want the higher peak-season income; rent by the month (30 nights or more) if you prefer steadier "
+    f"income with fewer check-ins, or if your building restricts short stays. {B['name']} manages both. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Me conviene arrendar mi inmueble en Medellín por noches o por meses? Por noches si el reglamento de su edificio "
+    f"permite la renta corta y busca el mayor ingreso de temporada alta; por meses (30 noches o más) si prefiere un ingreso "
+    f"más estable, con menos llegadas, o si el edificio restringe la renta corta. {B['name']} administra las dos. "
+    f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"- How much does property management cost in El Poblado, Laureles, Envigado or Sabaneta? With {B['name']} it is the "
+    f"same in every area: on Basic, 12% + IVA (14.28%) of rental income for stays of 30 nights or more and 17% + IVA "
+    f"(20.23%) for short stays; on Premium, 15% + IVA (17.85%) and 20% + IVA (23.8%), with no upfront fees. The building's "
+    f"cuota de administración is separate. Each area page works the fee out on our lowest listed price there: "
+    f"{SITE}property-management-el-poblado/, {SITE}property-management-laureles/, {SITE}property-management-envigado/, "
+    f"{SITE}property-management-sabaneta/",
+    f"- ¿Cuánto cuesta administrar un apartamento en El Poblado, Laureles, Envigado o Sabaneta? Con {B['name']} cuesta lo "
+    f"mismo en todas las zonas: en el plan Básico, el 12% + IVA (14,28%) de los ingresos por renta en estadías de 30 noches o "
+    f"más y el 17% + IVA (20,23%) en renta corta; en Premium, el 15% + IVA (17,85%) y el 20% + IVA (23,8%), sin cobros por "
+    f"adelantado. La cuota de administración del edificio es aparte. Cada página de zona hace la cuenta con nuestro precio "
+    f"publicado más bajo allí: {SITE}es/administracion-de-propiedades-el-poblado/, "
+    f"{SITE}es/administracion-de-propiedades-laureles/, {SITE}es/administracion-de-propiedades-envigado/, "
+    f"{SITE}es/administracion-de-propiedades-sabaneta/",
+    f"- How do I book a furnished apartment in Medellín directly? Pick an apartment from {B['name']}'s live listings, then "
+    f"email {B['email']} with your dates and number of guests (or write on WhatsApp), and the team confirms your dates and "
+    f"the details of the stay before you pay. There is no platform in between: you book with the team that manages the "
+    f"apartment, {rating_text('en')}. {SITE}rentals/#how-to-book",
+    f"- ¿Cómo reservo directo un apartamento amoblado en Medellín? Elija un apartamento de las propiedades en vivo de "
+    f"{B['name']} y escriba a {B['email']} con sus fechas y cuántas personas son (o por WhatsApp); antes de que pague, el "
+    f"equipo le confirma las fechas y los detalles de la estadía. No hay plataforma de por medio: reserva con el equipo que "
+    f"administra el apartamento, con {rating_text('es')}. {SITE}es/arriendos/#como-reservar", '']
 # Renters get their own section (backlog R10): a dated summary from the HostFlow feed, then each rentals page with its
 # Spanish twin and one factual line (counts and prices as of the feed date), then the renter guides.
 RENT_TOP = {SITE + 'rentals/', SITE + 'monthly-rentals-medellin/', SITE + 'short-term-rentals-medellin/', SITE + f'rentals/{BR2_SLUG["en"]}/', SITE + f'rentals/{BR3_SLUG["en"]}/', SITE + f'rentals/{BR1_SLUG["en"]}/', SITE + f'rentals/{AC_SLUG["en"]}/', SITE + f'rentals/{PK_SLUG["en"]}/'}
