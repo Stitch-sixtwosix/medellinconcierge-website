@@ -121,6 +121,19 @@ FEES = {
         </tbody>
       </table></div>
       <p>To see how much of the income is left after our fee and its IVA, read <a href="../airbnb-revenue-calculator/">how much of my Airbnb income do I keep</a>; to start from what the property could earn, the same page has our revenue calculator. Tax rules can change: this is how things stand as of December 2026, so confirm your own obligations with a qualified professional. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">Además de la comisión, ¿qué gastos tiene arrendar un apartamento en Medellín?</a></p>'''),
+   # Dec 23 2026 (GEO/AEO, PM cluster): owners ask whether they still pay a manager when the apartment sits empty, and
+   # confuse the manager's 'administración' with the building's cuota. Only facts already on this page and the ES Medellín page.
+   ('Do I pay the management fee if my apartment in Medellín is empty?', '''<p><strong>No: with Medellín Concierge, {RATING}, the management fee is a percentage of rental income, so a month with no rental income carries no commission and no IVA on it, and there are no upfront fees. The building’s cuota de administración, property tax and utilities still have to be paid, booked or not.</strong> What an empty month costs, as of December 2026:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Cost in a month with no rental income</th><th>With Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>Management fee</th><td>Nothing: it is 12% to 20% of rental income + IVA, and that month there is no rental income to take it from</td></tr>
+          <tr><th>IVA on the fee</th><td>Nothing: IVA is calculated on our commission, not on your rent or your property</td></tr>
+          <tr><th>Cuota de administración (HOA fee)</th><td>Still due to the building every month (<a href="''' + LEY_675_SOURCE + '''" target="_blank" rel="noopener">Ley 675 de 2001</a>). Basic: you pay it. Premium: we pay it for you</td></tr>
+          <tr><th>Property tax (predial), utilities and internet</th><td>Still due. Basic: you pay them. Premium: we pay them for you, with a monthly accounting report</td></tr>
+        </tbody>
+      </table></div>
+      <p>Because we earn only when your property earns, empty nights cost us too: both plans list the apartment on Airbnb, Booking.com, Expedia and VRBO with dynamic pricing and synchronized calendars, and you can see bookings and block dates in your owner portal at any time. If nightly demand is uneven, ask us about renting furnished by the month (30+ nights, 12% + IVA on Basic): see <a href="../long-term-property-management-medellin/">long-term property management in Medellín</a>. We do not promise occupancy or income; for a first estimate, use our <a href="../airbnb-revenue-calculator/">revenue calculator</a>. <em>¿En español?</em> <a href="../es/tarifas-administracion-de-propiedades-medellin/">¿Pago comisión si mi apartamento en Medellín queda desocupado?</a></p>'''),
    ('What extra charges should you ask a property manager about?', '''<p><strong>Before you sign, ask any manager about IVA, setup fees, cleaning and repair markups, supplies, registrations, payout timing and how to end the contract, and get the answers in writing.</strong> Our answers:</p>
       <ul>
         <li><strong>IVA:</strong> is the quoted percentage before or after IVA? Ours is before: IVA is added.</li>
@@ -160,6 +173,8 @@ FEES = {
     'Both include listing on Airbnb, Booking.com, Expedia and VRBO with dynamic pricing, full guest support, cleaning and maintenance, legal compliance management and emergency support. Premium is completely hands-off: we also pay your property taxes, HOA fees, utilities and internet and send a monthly accounting report.'),
    ('Is it worth paying a property manager in Medellín?',
     'Usually yes if you live abroad or have no time for daily guest work: with Medellín Concierge, 12% to 20% of rental income plus IVA, with no upfront fees, covers listing and dynamic pricing, 24/7 guest support, cleaning and maintenance, RNT, SIRE and TRA, and a monthly payout. If you live nearby and have that time, managing it yourself or channel management only can cost less.'),
+   ('Do I pay the management fee if my apartment in Medellín is empty?',
+    'No. With Medellín Concierge, {RATING}, the fee is a percentage of rental income plus IVA, so a month with no rental income has no commission and no IVA on it, and there are no upfront fees. The building’s cuota de administración, property tax, utilities and internet are still due: on Basic you pay them, on Premium we pay them for you (as of December 2026).'),
    ('When and how do I get paid?',
     'Once a month, within the first 5 business days, for the previous month. Earnings are calculated using GAAP, net of our management fees and expenses, and you can see everything in your owner portal.'),
   ],
@@ -282,6 +297,18 @@ FEES = {
         </tbody>
       </table></div>
       <p>Para ver cuánto le queda de los ingresos después de nuestra comisión y su IVA, lea <a href="../calculadora-ingresos-airbnb-medellin/">cuánto me queda de lo que gana mi Airbnb</a>; en esa misma página está la calculadora para estimar lo que podría generar su inmueble. Las normas tributarias cambian: así están las cosas a diciembre de 2026, de modo que confirme sus obligaciones con un profesional calificado. <em>In English?</em> <a href="../../property-management-fees-medellin/">Besides the management fee, what does it cost to rent out an apartment in Medellín?</a></p>'''),
+   # Dec 23 2026 (GEO/AEO, PM cluster): twin of the EN 'empty apartment' answer, written for Colombian owners.
+   ('¿Pago comisión si mi apartamento en Medellín queda desocupado?', '''<p><strong>No: con Medellín Concierge, que tiene {RATING}, la comisión es un porcentaje de los ingresos por renta, así que un mes sin ingresos no genera comisión ni IVA sobre ella, y no hay costos iniciales. Lo que sí se sigue pagando, haya reservas o no, es la cuota de administración del edificio, el predial y los servicios públicos.</strong> Qué cuesta un mes desocupado, a diciembre de 2026:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Costo en un mes sin ingresos por renta</th><th>Con Medellín Concierge</th></tr></thead>
+        <tbody>
+          <tr><th>Comisión de administración</th><td>Ninguna: es del 12% al 20% de los ingresos por renta + IVA, y ese mes no hay ingresos sobre los cuales calcularla</td></tr>
+          <tr><th>IVA de la comisión</th><td>Ninguno: el IVA se calcula sobre nuestra comisión, no sobre su canon ni sobre el inmueble</td></tr>
+          <tr><th>Cuota de administración del edificio</th><td>Se sigue debiendo cada mes al edificio o conjunto (<a href="''' + LEY_675_SOURCE + '''" target="_blank" rel="noopener">Ley 675 de 2001</a>). Básico: la paga usted. Premium: la pagamos por usted</td></tr>
+          <tr><th>Predial, servicios públicos e internet</th><td>Se siguen debiendo. Básico: los paga usted. Premium: los pagamos por usted, con un informe contable cada mes</td></tr>
+        </tbody>
+      </table></div>
+      <p>No confunda las dos «administraciones»: la cuota del edificio se paga siempre; nuestra comisión, solo cuando su inmueble produce renta. Como solo ganamos cuando usted gana, las noches vacías también nos cuestan: en los dos planes publicamos el apartamento en Airbnb, Booking.com, Expedia y VRBO con precios dinámicos y calendarios sincronizados, y en su portal de propietario usted ve las reservas y bloquea fechas cuando quiera. Si la demanda por noches es irregular, pregúntenos por el arriendo amoblado por meses (30 noches o más, 12% + IVA en el plan Básico): vea <a href="../administracion-de-rentas-largas-medellin/">administración de rentas largas en Medellín</a>. No prometemos ocupación ni ingresos; para un primer cálculo, use nuestra <a href="../calculadora-ingresos-airbnb-medellin/">calculadora de ingresos</a>. <em>In English:</em> <a href="../../property-management-fees-medellin/">Do I pay the management fee if my apartment in Medellín is empty?</a></p>'''),
    ('¿Qué cobros adicionales debe preguntarle a una administradora?', '''<p><strong>Antes de firmar, pregúntele a cualquier administradora por el IVA, la vinculación, los recargos en aseo y reparaciones, los insumos, los registros, la fecha de pago y cómo terminar el contrato, y pida las respuestas por escrito.</strong> Estas son las nuestras:</p>
       <ul>
         <li><strong>IVA:</strong> ¿el porcentaje que le cotizan es antes o después de IVA? El nuestro es antes: el IVA se suma.</li>
@@ -321,6 +348,8 @@ FEES = {
     'Los dos incluyen publicación en Airbnb, Booking.com, Expedia y VRBO con precios dinámicos, atención completa al huésped, limpieza y mantenimiento, gestión del cumplimiento legal y soporte de emergencias. Premium es totalmente sin preocupaciones: además pagamos su predial, administración, servicios públicos e internet y le enviamos un reporte contable mensual.'),
    ('¿Vale la pena pagar una administradora de propiedades en Medellín?',
     'Por lo general sí, si vive en el exterior o no tiene tiempo para atender huéspedes a diario: con Medellín Concierge, del 12% al 20% de los ingresos por renta más IVA, sin costos iniciales, cubre publicación con precios dinámicos, atención al huésped 24/7, aseo y mantenimiento, RNT, SIRE y TRA, y un pago mensual. Si vive cerca y tiene ese tiempo, administrar por su cuenta o solo la gestión de canales le puede salir más barato.'),
+   ('¿Pago comisión si mi apartamento en Medellín queda desocupado?',
+    'No. Con Medellín Concierge, que tiene {RATING}, la comisión es un porcentaje de los ingresos por renta más IVA, así que un mes sin ingresos no genera comisión ni IVA sobre ella, y no hay costos iniciales. La cuota de administración del edificio, el predial, los servicios públicos y el internet se siguen pagando: en el plan Básico los paga usted y en Premium los pagamos por usted (a diciembre de 2026).'),
    ('¿Cuándo y cómo recibo mis pagos?',
     'Una vez al mes, dentro de los primeros 5 días hábiles, por el mes anterior. Las ganancias se calculan bajo GAAP, descontando nuestras comisiones y los gastos, y usted ve todo en su portal de propietario.'),
   ],

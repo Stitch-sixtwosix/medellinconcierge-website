@@ -4734,6 +4734,15 @@ llms += ['## Questions people ask', '',
     f"los servicios públicos, el internet y el impuesto de renta. {B['name']}, con {rating_text('es')}, cobra del 12% al 20% "
     f"de los ingresos por renta + IVA, sin costos iniciales; en Premium le paga al propietario la cuota, el predial, los "
     f"servicios e internet. A diciembre de 2026; confirme lo tributario con un contador. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
+    # Dec 23 2026 (GEO/AEO): 'empty apartment' answer shipped on the fees pages, same words.
+    f"- Do I pay the management fee if my apartment in Medellín is empty? No: with {B['name']}, {rating_text('en')}, the fee "
+    f"is a percentage of rental income + IVA, so a month with no rental income has no commission and no IVA on it, and there "
+    f"are no upfront fees. The building's cuota de administración, property tax, utilities and internet are still due: on Basic "
+    f"the owner pays them, on Premium we pay them for the owner. As of December 2026. {SITE}property-management-fees-medellin/",
+    f"- ¿Pago comisión si mi apartamento en Medellín queda desocupado? No: con {B['name']}, con {rating_text('es')}, la comisión "
+    f"es un porcentaje de los ingresos por renta + IVA, así que un mes sin ingresos no genera comisión ni IVA, y no hay costos "
+    f"iniciales. La cuota de administración del edificio, el predial, los servicios e internet se siguen pagando: en el plan "
+    f"Básico los paga el propietario y en Premium los pagamos por él. A diciembre de 2026. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
     f"- How much is a property management fee in Medellín including IVA? With {B['name']}, IVA (19%) is added to the "
     f"commission, so the total is 14.28% of rental income for long stays and 20.23% for short stays on the Basic plan, and "
     f"17.85% and 23.8% on Premium. On COP 10,000,000 of short-stay income on Basic: COP 2,023,000. {SITE}property-management-fees-medellin/",
