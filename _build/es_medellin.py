@@ -17,8 +17,8 @@ ES_ONLY = [
     ('¿Qué empresa administra apartamentos en renta corta y por meses en Medellín?',
      '<p><strong>Medellín Concierge S.A.S. administra apartamentos y casas amoblados en renta corta (Airbnb, Booking.com, Expedia y VRBO) y por meses en El Poblado, Laureles, Envigado, Sabaneta y el resto de Medellín, desde su oficina en El Poblado, con {RATING}, y cobra desde el 12% de los ingresos por renta + IVA, sin costos iniciales.</strong> Estos son los datos de la empresa, para que los compare y los verifique:</p>'
      '{FACTS}'),
-    ('¿Qué servicio de administración necesita su propiedad?',
-     '<p>En Medellín la palabra «administración» se usa para cosas muy distintas. Antes de pedir cotizaciones, ubique su caso:</p>'
+    ('¿Qué tipo de administración necesita su propiedad en Medellín?',
+     '<p><strong>Depende de cómo quiera arrendarla: para un apartamento o casa amoblados por noches (Airbnb) o por meses, lo que necesita es una empresa de administración de propiedades como Medellín Concierge; las zonas comunes del edificio son de la administración de propiedad horizontal, y un arriendo tradicional sin amoblar, de una inmobiliaria.</strong> En Medellín la palabra «administración» se usa para cosas muy distintas. Antes de pedir cotizaciones, ubique su caso:</p>'
      '<div class="table-scroll"><table class="price-table"><thead><tr><th>Su situación</th><th>Lo que necesita</th><th>Dónde seguir</th></tr></thead><tbody>'
      '<tr><th>Quiero administrar mi apartamento en Airbnb</th><td>Renta corta, por noches</td><td><a href="../administracion-de-airbnb-medellin/">Administración de Airbnb en Medellín</a></td></tr>'
      '<tr><th>Quiero arrendarlo amoblado por meses</th><td>Estancias de 30 noches o más</td><td><a href="../administracion-de-rentas-largas-medellin/">Administración de arriendos amoblados</a></td></tr>'
@@ -97,6 +97,8 @@ ES_ONLY = [
      '<p>A diciembre de 2026. Las condiciones cambian de una empresa a otra y esta tabla es una lista de chequeo, no asesoría legal: pida a un abogado que revise cualquier contrato antes de firmarlo. Pídanos nuestro contrato en la <a href="../#contact">consulta gratuita</a>, vea <a href="../tarifas-administracion-de-propiedades-medellin/">nuestras tarifas con un ejemplo en pesos</a> o <a href="../equipo/">conozca quiénes somos</a>. Si ya tiene administradora, vea <a href="../administracion-de-inmuebles-medellin/">cómo cambiar de administradora de inmuebles</a>. In English: <a href="../../rental-property-management-medellin/">what should a property management contract in Medellín include?</a></p>'),
    ],
    faq=[
+    ('¿Qué tipo de administración necesita su propiedad en Medellín?',
+     'Depende de cómo quiera arrendarla. Para un apartamento o casa amoblados por noches (Airbnb, Booking.com) o por meses, una empresa de administración de propiedades como Medellín Concierge, desde el 12% + IVA en estancias de 30 noches o más y el 17% + IVA en renta corta. Si vive en otro país, la misma empresa le opera todo a distancia. Las zonas comunes del edificio o conjunto son de la administración de propiedad horizontal, y un arriendo tradicional sin amoblar es trabajo de una inmobiliaria.'),
     ('¿Qué debe incluir un contrato de administración de propiedades en Medellín?',
      'La comisión y sobre qué se calcula, el IVA y si hay costos iniciales; los servicios incluidos; un día fijo de pago; el estado de cuenta mensual; el tope desde el cual una reparación necesita su aprobación; quién gestiona el RNT, el SIRE y la TRA; cómo se manejan los daños de huéspedes, y el preaviso y la entrega al terminar. Medellín Concierge, con {RATING}, cobra desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles de cada mes. Pida a un abogado que revise cualquier contrato antes de firmar.'),
     ('¿Qué incluye la administración de propiedades en Medellín?',
