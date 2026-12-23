@@ -258,6 +258,19 @@ def business_id(): return SITE + '#business'
 # entity data (home JSON-LD, provider nodes, llms.txt) names both clusters the same way everywhere (backlog G2).
 RENTALS_SERVICE = {'en': 'Furnished rentals (monthly and nightly)', 'es': 'Apartamentos amoblados en arriendo (por meses y por días)'}
 
+# Other spellings people (and AI answers) use for the brand: without the accent and with 'SAS'. One list for every
+# business node, the WebSite node (Google reads WebSite.alternateName for the site name) and llms.txt. Dec 23 2026.
+ALT_NAMES = ['Medellin Concierge', 'Medellín Concierge S.A.S.', 'Medellin Concierge SAS']
+BUSINESS_DESC = {
+    'en': 'Medellín Concierge S.A.S. is a bilingual property management company in Medellín, Colombia. It manages '
+          'furnished apartments and houses for Airbnb / short stays and monthly stays for owners in Colombia and abroad, '
+          'in El Poblado, Laureles, Envigado and Sabaneta, and rents furnished apartments direct by the month or by the night.',
+    'es': 'Medellín Concierge S.A.S. es una empresa bilingüe de administración de propiedades en Medellín, Colombia. '
+          'Administra apartamentos y casas amoblados en renta corta (Airbnb) y por meses para propietarios que viven en '
+          'Colombia o en el exterior, en El Poblado, Laureles, Envigado y Sabaneta, y arrienda apartamentos amoblados '
+          'directo por meses o por días.',
+}
+
 def area_served():
     return [{'@type': 'Country' if a == 'Colombia' else 'Place', 'name': a} for a in BUSINESS['area_served']]
 
@@ -266,7 +279,7 @@ def provider_ref():
     repeats the same entity facts as the home page (name, legal name, NAP, email, areas, sameAs). Backlog G2."""
     b = BUSINESS
     return {'@type': ['RealEstateAgent', 'LocalBusiness'], '@id': business_id(), 'name': b['name'],
-            'legalName': b['legal_name'], 'url': SITE, 'logo': SITE + 'assets/logo.png',
+            'alternateName': ALT_NAMES, 'legalName': b['legal_name'], 'url': SITE, 'logo': SITE + 'assets/logo.png',
             'telephone': b['telephone'], 'email': b['email'],
             'address': {'@type': 'PostalAddress', 'streetAddress': b['street'], 'addressLocality': b['locality'],
                         'addressRegion': b['region'], 'addressCountry': b['country']},
@@ -277,7 +290,8 @@ def business(lang):
     services = (b['services_es'] if lang == 'es' else b['services_en']) + [RENTALS_SERVICE[lang]]
     return {
         '@type': ['RealEstateAgent', 'LocalBusiness'], '@id': business_id(),
-        'name': b['name'], 'legalName': b['legal_name'], 'taxID': b['tax_id'],
+        'name': b['name'], 'alternateName': ALT_NAMES, 'legalName': b['legal_name'], 'taxID': b['tax_id'],
+        'description': BUSINESS_DESC[lang],
         'url': SITE + ('es/' if lang == 'es' else ''),
         'logo': SITE + 'assets/logo.png', 'image': SITE + 'assets/mark.png',
         'telephone': b['telephone'], 'email': b['email'],
@@ -302,7 +316,7 @@ def faq_schema(page_html):
 def set_home_jsonld(s, lang):
     graph = {'@context': 'https://schema.org', '@graph': [
         business(lang),
-        {'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': BUSINESS['name'],
+        {'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': BUSINESS['name'], 'alternateName': ALT_NAMES,
          'inLanguage': ['en', 'es'], 'publisher': {'@id': business_id()}}]}
     if '<section id="faq">' in s:   # home FAQ block (index.html) → FAQPage, text identical to the visible answers
         graph['@graph'].append(faq_schema(s[s.index('<section id="faq">'):]))
@@ -4527,7 +4541,7 @@ llms = [f"# {B['name']}", '',
         f"({SITE}es/administracion-de-propiedades-medellin/). Para arrendatarios: apartamentos amoblados que "
         f"administramos, en arriendo directo por meses o por días ({SITE}es/arriendos/).", '',
         '## Key facts', '',
-        f"- Name: {B['name']} | Legal name: {B['legal_name']}",
+        f"- Name: {B['name']} | Legal name: {B['legal_name']} | Also written: {', '.join(n for n in ALT_NAMES if n != B['legal_name'])}",
         f"- Services: {', '.join(B['services_en'] + [RENTALS_SERVICE['en']])}",
         f"- Servicios (español): {', '.join(B['services_es'] + [RENTALS_SERVICE['es']])}",
         f"- Areas served: {', '.join(B['area_served'])}",
