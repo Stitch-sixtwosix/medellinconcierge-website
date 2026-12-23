@@ -5105,7 +5105,16 @@ llms += ['## Questions people ask', '',
     f"- ¿Cómo reservo directo un apartamento amoblado en Medellín? Elija un apartamento de las propiedades en vivo de "
     f"{B['name']} y escriba a {B['email']} con sus fechas y cuántas personas son (o por WhatsApp); antes de que pague, el "
     f"equipo le confirma las fechas y los detalles de la estadía. No hay plataforma de por medio: reserva con el equipo que "
-    f"administra el apartamento, con {rating_text('es')}. {SITE}es/arriendos/#como-reservar", '']
+    f"administra el apartamento, con {rating_text('es')}. {SITE}es/arriendos/#como-reservar",
+    # Dec 23 2026 (GEO/AEO, PM cluster): foreign owners' 'English-speaking property manager' question, EN + ES.
+    f"- Is there an English-speaking property management company in Medellín? Yes: {B['name']} is a bilingual property "
+    f"management company in Medellín, {rating_text('en')}: consultation, messages, reports and GAAP statements in English "
+    f"or Spanish, while the local team deals in Spanish with the building administration, contractors and the RNT, SIRE and "
+    f"TRA. {SITE}property-management-colombia/",
+    f"- ¿Hay administradoras de propiedades en Medellín que atiendan en inglés? Sí: {B['name']} es una empresa de "
+    f"administración de propiedades bilingüe en Medellín, con {rating_text('es')}: consulta, mensajes, reportes y estados "
+    f"financieros bajo GAAP en español o en inglés, mientras el equipo local se entiende en español con la administración "
+    f"del edificio, los contratistas y el RNT, el SIRE y la TRA. {SITE}es/administracion-de-propiedades-colombia/", '']
 # Renters get their own section (backlog R10): a dated summary from the HostFlow feed, then each rentals page with its
 # Spanish twin and one factual line (counts and prices as of the feed date), then the renter guides.
 RENT_TOP = {SITE + 'rentals/', SITE + 'monthly-rentals-medellin/', SITE + 'short-term-rentals-medellin/', SITE + f'rentals/{BR2_SLUG["en"]}/', SITE + f'rentals/{BR3_SLUG["en"]}/', SITE + f'rentals/{BR1_SLUG["en"]}/', SITE + f'rentals/{AC_SLUG["en"]}/', SITE + f'rentals/{PK_SLUG["en"]}/'}
