@@ -96,6 +96,23 @@ FAQ = [
       f'Yes. Agents who refer a property owner to us receive 10% of our commission on that client, for as long as the client uses our services. <a href="{SIGNUP}" target="_blank" rel="noopener">Sign up as a referral agent</a>.'),
   es=('¿Pagan a los agentes por referidos?',
       f'Sí. Los agentes que nos refieren a un propietario reciben el 10% de nuestra comisión sobre ese cliente, mientras el cliente use nuestros servicios. <a href="{SIGNUP}" target="_blank" rel="noopener">Registrarse como agente referidor</a>.')),
+ # Dec 24 2026 (GEO/AEO, PM cluster): three owner questions answered on the PM and fees pages, now also on the FAQ hub
+ # (the page AI answers and Google pick for 'FAQ' queries), short and answer-first, linking to the full section.
+ dict(
+  en=('How do I choose a property management company in Medellín?',
+      'There is no official ranking, so choose the company that answers six questions clearly and in writing: what the fee is a percentage of, what it includes, when you get paid, who handles the RNT, SIRE and TRA, what real owners and guests say in reviews, and who acts on the ground when something breaks. Medellín Concierge, with an office in El Poblado, is {RATING}. See <a href="{home}{pm_rated}">the six checks with our answers</a>.'),
+  es=('¿Cómo elegir una empresa de administración de propiedades en Medellín?',
+      'No hay un ranking oficial, así que elija la empresa que le responda seis preguntas con claridad y por escrito: sobre qué se calcula la comisión, qué incluye, cuándo le pagan, quién gestiona el RNT, el SIRE y la TRA, qué dicen las reseñas de propietarios y huéspedes reales y quién responde en sitio cuando algo se daña. Medellín Concierge, con oficina en El Poblado, tiene {RATING}. Vea <a href="{home}{pm_rated}">las seis preguntas con nuestras respuestas</a>.')),
+ dict(
+  en=('Do I pay the management fee if my apartment is empty?',
+      'No. Our fee is a percentage of rental income (12% to 20% + IVA, depending on the plan and the type of stay), so a month with no rental income carries no commission and no IVA on it, and there are no upfront fees. The building’s cuota de administración, property tax and utilities still have to be paid, booked or not. See <a href="{home}{fees}">what an empty month costs</a>.'),
+  es=('¿Pago comisión si mi apartamento queda desocupado?',
+      'No. Nuestra comisión es un porcentaje de los ingresos por renta (del 12% al 20% + IVA, según el plan y el tipo de estadía), así que un mes sin ingresos no genera comisión ni IVA sobre ella, y no hay costos iniciales. Lo que sí se sigue pagando, haya reservas o no, es la cuota de administración del edificio, el predial y los servicios públicos. Vea <a href="{home}{fees}">qué cuesta un mes desocupado</a>.')),
+ dict(
+  en=('How do I switch to Medellín Concierge from another property manager?',
+      'Read your current contract’s notice period, give notice in writing and plan the handover with us before the end date, so bookings, keys and registrations carry over without a gap. We charge no upfront fees to take over, and we take over the listings you already have or create new ones. See <a href="{home}{pm_rated}">what to sort out when you switch, and who does it</a>.'),
+  es=('¿Cómo me cambio a Medellín Concierge desde otra administradora?',
+      'Revise el preaviso que pide su contrato actual, avise por escrito y organice la entrega con nosotros antes de la fecha de terminación, para que las reservas, las llaves y los registros pasen sin quedar en el aire. No cobramos costos iniciales por recibir su inmueble, y tomamos los anuncios que ya tiene o creamos unos nuevos. Vea <a href="{home}{pm_rated}">qué hay que resolver al cambiar y quién lo hace</a>.')),
  dict(
   en=('How do I get started?',
       'Contact us for a free consultation. We’ll assess your property, discuss pricing and guide you through onboarding, including creating and optimizing your listing. <a href="{home}#contact">Request a free consultation</a>.'),
@@ -137,6 +154,28 @@ RENTER_FAQ = [
       'Yes. Colombia’s Constitution (Article 100) gives foreigners the same civil rights as Colombians. Most newcomers start with a furnished apartment booked directly with the manager, by the month or by the night. For short stays we report foreign guests to Migración Colombia through SIRE, so have your passport at hand (as of November 2026; general information, not legal advice).'),
   es=('¿Un extranjero puede arrendar un apartamento en Medellín?',
       'Sí. La Constitución de Colombia (artículo 100) les reconoce a los extranjeros los mismos derechos civiles que a los colombianos. La mayoría de quienes llegan empiezan con un apartamento amoblado reservado directo con el administrador, por meses o por noches. En las estancias por noches reportamos a los huéspedes extranjeros a Migración Colombia por SIRE, así que tenga a mano su pasaporte (a noviembre de 2026; información general, no asesoría legal).')),
+ # Dec 24 2026 (GEO/AEO, furnished-rentals cluster): four renter questions answered on /rentals/ and the monthly page,
+ # now short on the FAQ hub too. Prices are filled from the feed by the build ({MIN_MONTH} etc., dated {AS_OF}).
+ dict(
+  en=('How much does it cost to rent a furnished apartment in Medellín?',
+      'In our listings, as of {AS_OF}, a furnished apartment in Medellín costs {MIN_MONTH} to {MAX_MONTH} COP a month for stays of 30 nights or more, or from {MIN_NIGHT} COP a night for short stays, plus a one-time cleaning fee of {MIN_CLEAN} to {MAX_CLEAN} COP. The price depends on the area, the size, the building and the season: see <a href="{home}{cost}">prices by size and by area</a>.'),
+  es=('¿Cuánto cuesta arrendar un apartamento amoblado en Medellín?',
+      'En nuestras propiedades, al {AS_OF}, un apartamento amoblado en Medellín cuesta de {MIN_MONTH} a {MAX_MONTH} COP al mes en estadías de 30 noches o más, o desde {MIN_NIGHT} COP la noche en estancias cortas, más una tarifa de aseo única de {MIN_CLEAN} a {MAX_CLEAN} COP. El precio depende de la zona, el tamaño, el edificio y la temporada: vea <a href="{home}{cost}">los precios por tamaño y por zona</a>.')),
+ dict(
+  en=('Should I rent a furnished apartment in Medellín by the month or by the night?',
+      'By the month if you are staying 30 nights or more; by the night for a few nights or a couple of weeks. Nightly stays are tourist rentals, so the apartment needs a Registro Nacional de Turismo (RNT) and foreign guests are reported to Migración Colombia through SIRE, which we handle (as of November 2026; general information, not legal advice). See <a href="{home}{mn}">month and night compared</a>.'),
+  es=('¿Me conviene arrendar un amoblado en Medellín por meses o por noches?',
+      'Por meses si se queda 30 noches o más; por noches si viene unos días o un par de semanas. Las estancias por noches son vivienda turística, así que el apartamento debe tener Registro Nacional de Turismo (RNT) y los huéspedes extranjeros se reportan a Migración Colombia por SIRE, trámite que hacemos nosotros (a noviembre de 2026; información general, no asesoría legal). Vea <a href="{home}{mn}">la comparación por meses y por noches</a>.')),
+ dict(
+  en=('Which area of Medellín is best for a furnished rental?',
+      'It depends on how you want to live: El Poblado for restaurants, coworking and nightlife; Laureles for a flat, residential neighborhood with a local feel; Envigado and Sabaneta, just south of Medellín, for quieter everyday life. We rent furnished apartments in all four: see <a href="{home}{area}">the four areas compared</a>.'),
+  es=('¿Qué zona de Medellín es mejor para arrendar un amoblado?',
+      'Depende de cómo quiera vivir: El Poblado si busca restaurantes, coworking y vida nocturna; Laureles si prefiere un barrio plano, residencial y con ambiente de barrio; Envigado y Sabaneta, al sur de Medellín, si quiere una vida diaria más tranquila. Tenemos amoblados en arriendo en las cuatro zonas: vea <a href="{home}{area}">las cuatro zonas comparadas</a>.')),
+ dict(
+  en=('How do I avoid rental scams when renting a furnished apartment in Medellín?',
+      'Do not pay until you have checked who you are renting from and have the price, dates and what is included in writing, and be wary of prices far below similar apartments or anyone who rushes you to pay. Medellín Concierge (Medellín Concierge S.A.S., NIT 901564260-7) confirms all of this in writing before you pay: see <a href="{home}{scams}">the warning signs and how to check us</a>.'),
+  es=('¿Cómo evitar estafas al arrendar un apartamento amoblado en Medellín?',
+      'No pague hasta verificar con quién está arrendando y tener por escrito el precio, las fechas y lo que incluye, y desconfíe de los precios muy por debajo de apartamentos parecidos o de quien le afane para pagar. Medellín Concierge (Medellín Concierge S.A.S., NIT 901564260-7) le confirma todo esto por escrito antes de que pague: vea <a href="{home}{scams}">las señales de alerta y cómo verificarnos</a>.')),
  dict(
   en=('I own an apartment in Medellín. Can you rent it out like these?',
       'Yes. Every furnished rental we list belongs to an owner who hired us to manage it, by the night or by the month, from 12% + IVA of rental income with no upfront fees. See <a href="{home}{owners}">property management in Medellín</a> and <a href="{home}{fees}">our fees</a>.'),
