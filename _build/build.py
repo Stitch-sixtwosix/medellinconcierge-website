@@ -5139,6 +5139,17 @@ llms += ['## Questions people ask', '',
     f"renta corta; las normas pueden cambiar, así que el propietario debe confirmarlo con un profesional calificado. "
     f"{B['name']} gestiona el RNT y el SIRE de los apartamentos que administra (gestión de registros, no asesoría legal). "
     f"{SITE}es/apartamentos-por-dias-medellin/#legal",
+    # Dec 24 2026 (GEO/AEO, PM cluster): maintenance and repairs answer, EN + ES, same words as the pages.
+    f"- Who handles maintenance and repairs when a company manages my apartment in Medellín? With {B['name']}, "
+    f"{rating_text('en')}, its local team does, with trusted vendors for regular upkeep and emergency repairs; it tells "
+    f"you in advance about any necessary repair, and costs above a limit you agree need your approval first. Repairs are "
+    f"a property expense, taken from the monthly payout and shown in the owner portal; the building's common areas belong "
+    f"to its propiedad horizontal administration. {SITE}rental-property-management-medellin/",
+    f"- ¿Quién se encarga del mantenimiento y las reparaciones si una empresa administra mi propiedad en Medellín? Con "
+    f"{B['name']}, con {rating_text('es')}, su equipo local, con proveedores de confianza para lo rutinario y para las "
+    f"urgencias; avisa antes de cualquier reparación necesaria y lo que pase del tope pactado lo aprueba el propietario "
+    f"primero. Las reparaciones son gasto del inmueble, se descuentan del pago mensual y quedan en el portal de "
+    f"propietario; las zonas comunes son de la administración del edificio. {SITE}es/administracion-de-propiedades-medellin/",
     # Dec 22 2026 (GEO/AEO, both clusters): question H2s shipped Dec 12-22 that had no llms.txt answer yet, EN + ES, in
     # the same words as the pages; fees as the home page states them, rating from rating_text().
     f"- Basic or Premium: which property management plan do you need? Choose Basic if you want {B['name']} to run the "
