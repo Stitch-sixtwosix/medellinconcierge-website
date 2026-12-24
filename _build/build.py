@@ -1103,6 +1103,10 @@ R = {
       <p><strong>In our listings, as of {AS_OF}: {AREA_PRICE_LINE}.</strong> These are live prices from the apartments Medellín Concierge manages and rents directly, {RATING}. A dash means no listing of that kind in that area right now:</p>
       {AREA_TABLE}
       <p>Prices are per apartment, before the one-time cleaning fee, and change with the size, the building and the season. Each area page lists every apartment with its current price{AREA_OTHER}.</p>
+      <h2 id="group-size">Which furnished apartment in Medellín fits 4, 6 or 8 people?</h2>
+      <p><strong>As of {AS_OF}, {GUESTS_LINE}. Medellín Concierge, {RATING}, rents them by the month or by the night, direct with the local team that manages them.</strong> By how many guests each home sleeps:</p>
+      {GUESTS_TABLE}
+      <p>“Sleeps” is the most guests the listing allows, so a home for 6 also suits 4 who want more space. Prices are per apartment, not per person, before the one-time cleaning fee. For a family or a group, see the <a href="2-bedroom-apartments-medellin/">2-bedroom</a> and <a href="3-bedroom-apartments-medellin/">3-bedroom apartments</a>, or email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates, how many adults and children, and your budget. <em>¿En español?</em> <a href="../es/arriendos/#grupos">Apartamentos amoblados para 4, 6 u 8 personas</a>.</p>
       <h2 id="best-area">Which area of Medellín is best for a furnished rental?</h2>
       <p><strong>It depends on how you want to live: El Poblado for restaurants, coworking and nightlife; Laureles for a flat, residential neighborhood with a local feel; Envigado and Sabaneta, just south of Medellín, for quieter everyday life.</strong> We rent furnished apartments in all four areas:</p>
       <ul><li><strong>El Poblado:</strong> the area with the most restaurants, cafés, coworking spaces and nightlife, and an easy first base in the city. See our <a href="el-poblado/">furnished apartments for rent in El Poblado</a>.</li><li><strong>Laureles:</strong> flat, tree-lined and residential, with a local feel and plenty of cafés and parks (<a href="https://medellinguru.com/guide-to-laureles/">Medellin Guru</a>). See our <a href="laureles/">furnished apartments for rent in Laureles</a>.</li><li><strong>Envigado:</strong> a separate municipality just south of Medellín in the Valle de Aburrá (<a href="https://www.lafm.com.co/colombia/envigado-dijo-si-al-area-metropolitana">La FM</a>), quieter and good for everyday life. See our <a href="envigado/">furnished apartments for rent in Envigado</a>.</li><li><strong>Sabaneta:</strong> the smallest municipality in Colombia by area (<a href="https://www.bluradio.com/turismo/el-municipio-mas-pequeno-de-colombia-esta-en-antioquia-y-tiene-planes-imperdibles-so35">Blu Radio</a>), with its own station on Metro Line A (<a href="https://en.wikipedia.org/wiki/Sabaneta_station">Wikipedia</a>). See our <a href="sabaneta/">furnished apartments for rent in Sabaneta</a>.</li></ul>
@@ -1146,6 +1150,8 @@ R = {
                   'In our listings, as of {AS_OF}, monthly furnished rentals run from {MIN_MONTH} to {MAX_MONTH} COP a month, depending on the area, the size and the building, plus a one-time cleaning fee. By size, monthly prices are: {BY_SIZE_MONTH} COP. Short stays start from {MIN_NIGHT} COP a night. The listings on this page show the current price of each apartment.'),
                  ('How much does a furnished apartment cost in El Poblado, Laureles, Envigado or Sabaneta?',
                   'In Medellín Concierge listings, as of {AS_OF}: {AREA_PRICE_LINE}. Prices are live from the apartments we manage, before the one-time cleaning fee, and change with the size, the building and the season.'),
+                 ('Which furnished apartment in Medellín fits 4, 6 or 8 people?',
+                  'As of {AS_OF}, {GUESTS_LINE}. Medellín Concierge, {RATING}, rents them by the month or by the night, and prices are per apartment, not per person, before the one-time cleaning fee. Email <a href="{MAIL}">sales@medellinconcierge.net</a> with your dates, how many adults and children, and your budget.'),
                  ('Which area of Medellín is best for a furnished rental?',
                   'It depends on how you want to live: El Poblado has the most restaurants, coworking spaces and nightlife; Laureles is flat, residential and local; Envigado and Sabaneta, just south of Medellín, are quieter and good for everyday life. Medellín Concierge rents furnished apartments in all four areas, by the month or by the night, {RATING}.'),
                  ('What should I check before renting a furnished apartment in Medellín?',
@@ -1199,6 +1205,10 @@ R = {
       <p><strong>En nuestras propiedades, al {AS_OF}: {AREA_PRICE_LINE}.</strong> Son precios en vivo de los apartamentos que administra y arrienda directamente Medellín Concierge, {RATING}. Un guion indica que hoy no hay propiedades de ese tipo en esa zona:</p>
       {AREA_TABLE}
       <p>Los precios son por apartamento, sin la tarifa de aseo única, y cambian según el tamaño, el edificio y la temporada. En la página de cada zona está cada apartamento con su precio actual{AREA_OTHER}.</p>
+      <h2 id="grupos">¿Qué apartamento amoblado en Medellín sirve para 4, 6 u 8 personas?</h2>
+      <p><strong>Al {AS_OF}, {GUESTS_LINE}. Medellín Concierge, con {RATING}, los arrienda por meses o por noches, directo con el equipo local que los administra.</strong> Según cuántas personas recibe cada inmueble:</p>
+      {GUESTS_TABLE}
+      <p>La capacidad es el máximo de personas que permite el anuncio, así que un apartamento para 6 también le sirve a una familia de 4 que quiere más espacio. Los precios son por apartamento, no por persona, sin la tarifa de aseo única. Si viaja en familia o en grupo, vea los <a href="apartamentos-2-habitaciones-medellin/">apartamentos de 2 habitaciones</a> y los <a href="apartamentos-3-habitaciones-medellin/">de 3 habitaciones</a>, o escriba a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas, cuántos adultos y niños son y su presupuesto. <em>In English?</em> <a href="../../rentals/#group-size">Furnished apartments in Medellín for 4, 6 or 8 people</a>.</p>
       <h2 id="mejor-zona">¿Qué zona de Medellín es mejor para arrendar un apartamento amoblado?</h2>
       <p><strong>Depende de cómo quiera vivir: El Poblado si busca restaurantes, coworking y vida nocturna; Laureles si prefiere un barrio plano, residencial y con ambiente de barrio; Envigado y Sabaneta, al sur de Medellín, si quiere una vida diaria más tranquila.</strong> Tenemos apartamentos amoblados en arriendo en las cuatro zonas:</p>
       <ul><li><strong>El Poblado:</strong> la zona con más restaurantes, cafés, espacios de coworking y vida nocturna, y una base cómoda para conocer la ciudad. Vea nuestros <a href="el-poblado/">apartamentos amoblados en arriendo en El Poblado</a>.</li><li><strong>Laureles:</strong> plano, arborizado y residencial, con ambiente de barrio y muchos cafés y parques (<a href="https://medellinguru.com/guide-to-laureles/">Medellin Guru</a>). Vea nuestros <a href="laureles/">apartamentos amoblados en arriendo en Laureles</a>.</li><li><strong>Envigado:</strong> un municipio aparte, al sur de Medellín, en el Valle de Aburrá (<a href="https://www.lafm.com.co/colombia/envigado-dijo-si-al-area-metropolitana">La FM</a>), más tranquilo y bueno para la vida diaria. Vea nuestros <a href="envigado/">apartamentos amoblados en arriendo en Envigado</a>.</li><li><strong>Sabaneta:</strong> el municipio más pequeño de Colombia por extensión (<a href="https://www.bluradio.com/turismo/el-municipio-mas-pequeno-de-colombia-esta-en-antioquia-y-tiene-planes-imperdibles-so35">Blu Radio</a>), con estación propia en la Línea A del Metro (<a href="https://en.wikipedia.org/wiki/Sabaneta_station">Wikipedia</a>). Vea nuestros <a href="sabaneta/">apartamentos amoblados en arriendo en Sabaneta</a>.</li></ul>
@@ -1241,6 +1251,8 @@ R = {
                   'En nuestras propiedades, al {AS_OF}, los arriendos amoblados por meses van desde {MIN_MONTH} hasta {MAX_MONTH} COP al mes, según la zona, el tamaño y el edificio, más una tarifa de aseo única. Por tamaño, los precios por meses son: {BY_SIZE_MONTH} COP. Las estancias cortas van desde {MIN_NIGHT} COP la noche. Las propiedades de esta página muestran el precio actual de cada apartamento.'),
                  ('¿Cuánto cuesta un apartamento amoblado en El Poblado, Laureles, Envigado o Sabaneta?',
                   'En las propiedades de Medellín Concierge, al {AS_OF}: {AREA_PRICE_LINE}. Son precios en vivo de los apartamentos que administramos, sin la tarifa de aseo única, y cambian según el tamaño, el edificio y la temporada.'),
+                 ('¿Qué apartamento amoblado en Medellín sirve para 4, 6 u 8 personas?',
+                  'Al {AS_OF}, {GUESTS_LINE}. Medellín Concierge, con {RATING}, los arrienda por meses o por noches, y los precios son por apartamento, no por persona, sin la tarifa de aseo única. Escriba a <a href="{MAIL}">sales@medellinconcierge.net</a> con sus fechas, cuántos adultos y niños son y su presupuesto.'),
                  ('¿Qué zona de Medellín es mejor para arrendar un apartamento amoblado?',
                   'Depende de cómo quiera vivir: El Poblado tiene más restaurantes, coworking y vida nocturna; Laureles es plano, residencial y con ambiente de barrio; Envigado y Sabaneta, al sur de Medellín, son más tranquilos y buenos para la vida diaria. Medellín Concierge arrienda apartamentos amoblados en las cuatro zonas, por meses o por noches, con {RATING}.'),
                  ('¿Qué revisar antes de arrendar un apartamento amoblado en Medellín?',
@@ -1876,11 +1888,44 @@ def rap_fill(lang):
     return {'{AREA_TABLE}': table, '{AREA_PRICE_LINE}': '; '.join(parts),
             '{AREA_OTHER}': u['other'].format(n=n_other, areas=rl_join([a for a in others if a != 'Medellín'] + ([u['rest']] if 'Medellín' in others else []), lang)) if others else ''}
 
+# GEO/AEO (Dec 24 2026, furnished cluster): 'Which furnished apartment in Medellín fits 4, 6 or 8 people?' on /rentals/ +
+# /es/arriendos/. People ask AI and Google by group size ('apartamento para 6 personas en Medellín'); the feed's
+# max_guests gives a table by how many guests each home sleeps (homes, bedrooms, lowest monthly and nightly price).
+RG_BUCKETS = [(1, 2), (3, 4), (5, 6), (7, 999)]
+RG_UI = {
+ 'en': dict(cap='Sleeps', n='Homes listed', beds='Bedrooms', month='By the month from', night='By the night from',
+            lbl={(1, 2): 'Up to 2 guests', (3, 4): '3 or 4 guests', (5, 6): '5 or 6 guests', (7, 999): '7 or more guests'},
+            b1='{a} bedroom', b2='{a} bedrooms', b3='{a} to {b} bedrooms', m='{v} COP a month', ni='{v} COP a night',
+            line='{n4} of our {n} furnished homes sleep 4 or more guests and {n6} sleep 6 or more; the largest sleeps {mx}'),
+ 'es': dict(cap='Capacidad', n='Inmuebles', beds='Habitaciones', month='Por meses desde', night='Por noches desde',
+            lbl={(1, 2): 'Hasta 2 personas', (3, 4): '3 o 4 personas', (5, 6): '5 o 6 personas', (7, 999): '7 o más personas'},
+            b1='{a} habitación', b2='{a} habitaciones', b3='de {a} a {b} habitaciones', m='{v} COP al mes', ni='{v} COP la noche',
+            line='{n4} de nuestros {n} inmuebles amoblados son para 4 personas o más y {n6} para 6 o más; el más grande recibe hasta {mx} personas'),
+}
+
+def rg_fill(lang):
+    u = RG_UI[lang]; P = [p for p in LISTINGS['properties'] if p.get('max_guests')]
+    if not P: return {'{GUESTS_TABLE}': '', '{GUESTS_LINE}': ''}
+    rows = ''
+    for lo, hi in RG_BUCKETS:
+        G = [p for p in P if lo <= p['max_guests'] <= hi]
+        if not G: continue
+        bd = sorted({p['bedrooms'] for p in G if p.get('bedrooms')})
+        b = '—' if not bd else (u['b1' if bd[0] == 1 else 'b2'].format(a=bd[0]) if len(bd) == 1 else u['b3'].format(a=bd[0], b=bd[-1]))
+        m = [rl_price(p) for p in G if p['stay_type'] == 'long_term' and (p.get('price') or {}).get('per') == 'month' and rl_price(p)]
+        n = [rl_price(p) for p in G if p['stay_type'] == 'short_term' and (p.get('price') or {}).get('per') == 'night' and rl_price(p)]
+        rows += (f'<tr><th>{u["lbl"][(lo, hi)]}</th><td>{len(G)}</td><td>{b}</td><td>{u["m"].format(v=cop(min(m))) if m else "—"}</td>'
+                 f'<td>{u["ni"].format(v=cop(min(n))) if n else "—"}</td></tr>')
+    table = (f'<div class="table-scroll"><table class="price-table"><thead><tr><th>{u["cap"]}</th><th>{u["n"]}</th><th>{u["beds"]}</th>'
+             f'<th>{u["month"]}</th><th>{u["night"]}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    line = u['line'].format(n=len(P), n4=sum(p['max_guests'] >= 4 for p in P), n6=sum(p['max_guests'] >= 6 for p in P), mx=max(p['max_guests'] for p in P))
+    return {'{GUESTS_TABLE}': table, '{GUESTS_LINE}': line}
+
 for lang in LANGS:
     ui = R[lang]
     # G1 (Nov 29 2026): '{RATING}' and '{MAP}' in the 'best furnished apartments' H2 and FAQ, synced from site_config.
     # Dec 8 2026: 'Where can I rent…' / '¿Dónde arrendar…' answer (office report mc-2026-12-08-build) uses '{ADDR}' and '{MAIL}'.
-    st = dict(rl_stats(lang), **{'{RATING}': rating_link(lang), '{MAP}': BUSINESS['map'], '{COST_TABLE}': rc_table(lang), '{BY_SIZE_MONTH}': rc_by_size(lang), '{ADDR}': BUSINESS['street'], '{MAIL}': mail_href(lang, 'rentals')}, **rap_fill(lang))
+    st = dict(rl_stats(lang), **{'{RATING}': rating_link(lang), '{MAP}': BUSINESS['map'], '{COST_TABLE}': rc_table(lang), '{BY_SIZE_MONTH}': rc_by_size(lang), '{ADDR}': BUSINESS['street'], '{MAIL}': mail_href(lang, 'rentals')}, **rap_fill(lang), **rg_fill(lang))
     rs_faq = [(RS_UI[lang]['faq_q'], RS_UI[lang]['faq_a'].replace('{SIZE_COUNTS}', rs_size_counts(lang)))] if rs_groups() else []
     ui = dict(ui, lead=fill(ui['lead'], st), prose=fill(ui['prose'], st), faq=[(fill(q, st), fill(a, st)) for q, a in ui['faq'][:8] + rs_faq + ui['faq'][8:]])
     en_url, es_url = SITE + R['en']['slug'] + '/', SITE + R['es']['slug'] + '/'
@@ -4663,6 +4708,13 @@ llms += ['## Questions people ask', '',
     f"portales inmobiliarios. {B['name']}, con {rating_text('es')}, es del primer tipo: {_qs['{N_MONTH}']} inmuebles "
     f"amoblados por meses (desde 30 noches) desde {_qs['{MIN_MONTH}']} COP, al {_qs['{AS_OF}']}. "
     f"{SITE}es/arriendos-por-meses-medellin/#mejores-paginas",
+    # Dec 24 2026 (GEO): group-size answer on /rentals/ + /es/arriendos/, same words.
+    f"- Which furnished apartment in Medellín fits 4, 6 or 8 people? As of {_qe['{AS_OF}']}, {rg_fill('en')['{GUESTS_LINE}']}. "
+    f"{B['name']}, {rating_text('en')}, rents them by the month or by the night; prices are per apartment, not per person. "
+    f"{SITE}rentals/#group-size",
+    f"- ¿Qué apartamento amoblado en Medellín sirve para 4, 6 u 8 personas? Al {_qs['{AS_OF}']}, {rg_fill('es')['{GUESTS_LINE}']}. "
+    f"{B['name']}, con {rating_text('es')}, los arrienda por meses o por noches; los precios son por apartamento, no por persona. "
+    f"{SITE}es/arriendos/#grupos",
     # Dec 24 2026 (GEO): corporate housing answer on the monthly rentals pages, same words.
     f"- Do you offer corporate housing in Medellín for business stays? Yes: {B['name']} ({B['legal_name']}), "
     f"{rating_text('en')}, rents furnished apartments by the month (30+ nights) that work as corporate housing for work "
