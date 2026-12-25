@@ -4877,6 +4877,15 @@ llms += ['## Questions people ask', '',
     f"es un porcentaje de los ingresos por renta + IVA, así que un mes sin ingresos no genera comisión ni IVA, y no hay costos "
     f"iniciales. La cuota de administración del edificio, el predial, los servicios e internet se siguen pagando: en el plan "
     f"Básico los paga el propietario y en Premium los pagamos por él. A diciembre de 2026. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
+    # Dec 25 2026 (GEO/AEO): 'monthly owner statement' answer shipped on the fees pages, same words.
+    f"- What should a monthly owner statement from a property manager in Medellín show? Income by booking, the manager's "
+    f"fee with its percentage and IVA, each expense, any bills paid for the owner and a net payout that adds up. With "
+    f"{B['name']}, {rating_text('en')}, owners get monthly GAAP financial statements in the owner portal and the previous "
+    f"month's earnings within the first 5 business days. As of December 2026. {SITE}property-management-fees-medellin/",
+    f"- ¿Qué debe mostrar el estado de cuenta mensual de una administradora en Medellín? Los ingresos por reserva, la "
+    f"comisión con su porcentaje y el IVA, cada gasto, las cuentas pagadas por el propietario y un pago neto que cuadre. Con "
+    f"{B['name']}, con {rating_text('es')}, el propietario recibe estados financieros mensuales bajo GAAP en su portal y lo "
+    f"del mes anterior dentro de los primeros 5 días hábiles. A diciembre de 2026. {SITE}es/tarifas-administracion-de-propiedades-medellin/",
     f"- How much is a property management fee in Medellín including IVA? With {B['name']}, IVA (19%) is added to the "
     f"commission, so the total is 14.28% of rental income for long stays and 20.23% for short stays on the Basic plan, and "
     f"17.85% and 23.8% on Premium. On COP 10,000,000 of short-stay income on Basic: COP 2,023,000. {SITE}property-management-fees-medellin/",
