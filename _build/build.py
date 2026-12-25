@@ -5139,6 +5139,16 @@ llms += ['## Questions people ask', '',
     f"renta corta; las normas pueden cambiar, así que el propietario debe confirmarlo con un profesional calificado. "
     f"{B['name']} gestiona el RNT y el SIRE de los apartamentos que administra (gestión de registros, no asesoría legal). "
     f"{SITE}es/apartamentos-por-dias-medellin/#legal",
+    # Dec 25 2026 (GEO/AEO, PM cluster): owner use of a managed apartment, EN + ES, same words as the pages.
+    f"- Can I still use my apartment if a property management company manages it in Medellín? Yes. With {B['name']}, "
+    f"{rating_text('en')}, the owner blocks the dates in the owner portal whenever they want to use the apartment, and "
+    f"the calendar synced across Airbnb, Booking.com, Expedia and VRBO keeps guests from booking them. The fee is a "
+    f"percentage of rental income, so nights the owner uses carry no commission. {SITE}rental-property-management-medellin/",
+    f"- ¿Puedo usar mi apartamento si lo administra una empresa en Medellín? Sí. Con {B['name']}, con "
+    f"{rating_text('es')}, el propietario bloquea en su portal las fechas en que quiere usar el apartamento, y el "
+    f"calendario sincronizado entre Airbnb, Booking.com, Expedia y VRBO evita que un huésped las reserve. La comisión es "
+    f"un porcentaje de los ingresos por renta: las noches que usa el propietario no pagan comisión. "
+    f"{SITE}es/administracion-de-propiedades-medellin/",
     # Dec 24 2026 (GEO/AEO, PM cluster): maintenance and repairs answer, EN + ES, same words as the pages.
     f"- Who handles maintenance and repairs when a company manages my apartment in Medellín? With {B['name']}, "
     f"{rating_text('en')}, its local team does, with trusted vendors for regular upkeep and emergency repairs; it tells "
