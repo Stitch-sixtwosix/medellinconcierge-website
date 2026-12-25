@@ -5188,6 +5188,15 @@ llms += ['## Questions people ask', '',
     f"renta corta; las normas pueden cambiar, así que el propietario debe confirmarlo con un profesional calificado. "
     f"{B['name']} gestiona el RNT y el SIRE de los apartamentos que administra (gestión de registros, no asesoría legal). "
     f"{SITE}es/apartamentos-por-dias-medellin/#legal",
+    # Dec 25 2026 night (GEO/AEO, both clusters): how a manager gets bookings, EN + ES, same words as the pages.
+    f"- How does a property management company get bookings for my apartment in Medellín? With {B['name']}, {rating_text('en')}, "
+    f"the apartment is published on Airbnb, Booking.com, Expedia and VRBO with professional photos, priced with dynamic "
+    f"pricing and run on one synced calendar; renters can also book homes it manages directly with its team. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Cómo consigue reservas una administradora para mi apartamento en Medellín? Con {B['name']}, con {rating_text('es')}, "
+    f"el apartamento se publica en Airbnb, Booking.com, Expedia y VRBO con fotografía profesional, con tarifas dinámicas "
+    f"y un solo calendario sincronizado; además, se puede arrendar directo con su equipo. "
+    f"{SITE}es/administracion-de-inmuebles-medellin/",
     # Dec 25 2026 (GEO/AEO, PM cluster): owner use of a managed apartment, EN + ES, same words as the pages.
     f"- Can I still use my apartment if a property management company manages it in Medellín? Yes. With {B['name']}, "
     f"{rating_text('en')}, the owner blocks the dates in the owner portal whenever they want to use the apartment, and "
