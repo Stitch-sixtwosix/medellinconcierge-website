@@ -5336,6 +5336,16 @@ llms += ['## Questions people ask', '',
     f"tenga matrícula de arrendador, las tarifas por escrito, la fecha de pago, estados de cuenta línea por línea, un tope "
     f"para reparaciones y atención 24/7. {B['legal_name']} tiene NIT {B['tax_id']} y {rating_text('es')}. "
     f"{SITE}es/administracion-de-propiedades-colombia/",
+    f"- How do I switch property managers in Colombia if I live abroad? Without flying in: read your contract's notice "
+    f"period, give written notice by email, and ask your current manager for confirmed bookings, keys and access cards, "
+    f"your RNT number and SIRE and TRA records, and a final statement. {B['name']}, {rating_text('en')}, starts with a "
+    f"free consultation by WhatsApp or email, charges no upfront fees and takes over on the ground (as of December 2026; "
+    f"confirm any contract penalty with a qualified Colombian lawyer). {SITE}property-management-colombia/",
+    f"- ¿Cómo cambio de administradora de inmuebles si vivo en el exterior? Sin viajar: revise el preaviso, avise por "
+    f"escrito por correo y pida las reservas confirmadas, las llaves y tarjetas de acceso, el número del RNT, los reportes "
+    f"del SIRE y la TRA y un estado de cuenta final. {B['name']}, con {rating_text('es')}, empieza con una consulta "
+    f"gratuita por WhatsApp o correo, sin costos iniciales (a diciembre de 2026; si el contrato tiene penalidad, "
+    f"confírmelo con un abogado colombiano). {SITE}es/administracion-de-propiedades-colombia/",
     # Dec 22 2026 (GEO/AEO, both clusters): question H2s shipped Dec 12-22 that had no llms.txt answer yet, EN + ES, in
     # the same words as the pages; fees as the home page states them, rating from rating_text().
     f"- Basic or Premium: which property management plan do you need? Choose Basic if you want {B['name']} to run the "
