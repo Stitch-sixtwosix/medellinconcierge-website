@@ -5299,6 +5299,43 @@ llms += ['## Questions people ask', '',
     f"urgencias; avisa antes de cualquier reparación necesaria y lo que pase del tope pactado lo aprueba el propietario "
     f"primero. Las reparaciones son gasto del inmueble, se descuentan del pago mensual y quedan en el portal de "
     f"propietario; las zonas comunes son de la administración del edificio. {SITE}es/administracion-de-propiedades-medellin/",
+    # Dec 26 2026 (GEO/AEO, PM cluster, owners abroad): the foreign-owner pages' question H2s on owning, taxes and
+    # checking a manager had no llms.txt answer; same words and sources as /property-management-colombia/ + ES twin.
+    f"- Can foreigners own and rent out property in Colombia? Yes. Colombia's Constitution (Article 100, "
+    f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) gives foreigners the same civil rights as "
+    f"Colombians, and foreign owners can rent out their apartment. Short stays also need an active RNT and a building that "
+    f"allows them (as of November 2026). Confirm your own case with a qualified Colombian lawyer. {B['name']}, "
+    f"{rating_text('en')}, manages apartments in Medellín for owners abroad. {SITE}property-management-colombia/",
+    f"- ¿Un extranjero puede tener y arrendar un inmueble en Colombia? Sí. La Constitución de Colombia (artículo 100, "
+    f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) les reconoce a los extranjeros los mismos "
+    f"derechos civiles que a los colombianos, y un propietario extranjero puede arrendar su apartamento. La renta corta "
+    f"además exige un RNT activo y un edificio que la permita (a noviembre de 2026). Confirme su caso con un abogado "
+    f"colombiano calificado. {B['name']}, con {rating_text('es')}, administra apartamentos en Medellín para propietarios "
+    f"en el exterior. {SITE}es/administracion-de-propiedades-colombia/",
+    f"- What registrations and taxes apply when a foreign owner rents out in Colombia? Short stays need an active RNT plus "
+    f"SIRE and TRA guest reports, which {B['name']} handles for the owners it works with. Rental income earned in Colombia can "
+    f"also carry Colombian tax for non-resident owners: the DIAN taxes non-residents on Colombian-source income and its "
+    f"guidance covers withholding on rent paid to non-residents (DIAN, Oficio 10721 de 2025, "
+    f"https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_10721_2025.htm). As of December 2026; we manage "
+    f"registrations, not taxes, and give no tax or legal advice: confirm yours with a qualified Colombian accountant. "
+    f"{SITE}property-management-colombia/",
+    f"- ¿Qué registros e impuestos aplican si un propietario en el exterior arrienda en Colombia? La renta corta exige un "
+    f"RNT activo y los reportes de huéspedes en SIRE y TRA, que {B['name']} gestiona dentro de su administración. Los "
+    f"ingresos por arriendo en Colombia también pueden generar impuestos para propietarios no residentes: la DIAN grava a "
+    f"los no residentes por sus rentas de fuente nacional y su doctrina trata la retención en la fuente sobre arriendos "
+    f"pagados a no residentes (DIAN, Oficio 10721 de 2025, "
+    f"https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_10721_2025.htm). A diciembre de 2026; gestionamos "
+    f"registros, no impuestos, y no prestamos asesoría tributaria ni legal: confirme sus obligaciones con un contador "
+    f"colombiano calificado. {SITE}es/administracion-de-propiedades-colombia/",
+    f"- How can I check a property manager in Colombia from abroad? Check eight things before you hand over the keys: the "
+    f"company is active in the RUES business register (https://ruesfront.rues.org.co/), the RNT is current, the landlord "
+    f"registration exists, the fees are in writing, the payout date, line-by-line statements, a repair approval limit and "
+    f"24/7 guest support. {B['legal_name']} is NIT {B['tax_id']}, {rating_text('en')}. {SITE}property-management-colombia/",
+    f"- ¿Cómo verificar un administrador de inmuebles en Colombia desde el exterior? Revise ocho cosas antes de entregar "
+    f"las llaves: que la empresa esté activa en el RUES (https://ruesfront.rues.org.co/), que el RNT esté vigente, que "
+    f"tenga matrícula de arrendador, las tarifas por escrito, la fecha de pago, estados de cuenta línea por línea, un tope "
+    f"para reparaciones y atención 24/7. {B['legal_name']} tiene NIT {B['tax_id']} y {rating_text('es')}. "
+    f"{SITE}es/administracion-de-propiedades-colombia/",
     # Dec 22 2026 (GEO/AEO, both clusters): question H2s shipped Dec 12-22 that had no llms.txt answer yet, EN + ES, in
     # the same words as the pages; fees as the home page states them, rating from rating_text().
     f"- Basic or Premium: which property management plan do you need? Choose Basic if you want {B['name']} to run the "
