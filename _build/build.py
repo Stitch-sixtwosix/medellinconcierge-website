@@ -285,6 +285,68 @@ def provider_ref():
                         'addressRegion': b['region'], 'addressCountry': b['country']},
             'areaServed': area_served(), 'sameAs': SAME_AS}
 
+# Dec 26 2026 (GEO/AEO entity data, both clusters): each service in the home business node names the page that
+# answers it (EN on /, ES on /es/) and says what it is in one sentence of site facts, fees exactly as the home page.
+# A service with no page of its own (channel management) keeps only its name. No rating/review markup.
+_PM_EN = ('listings on Airbnb, Booking.com, Expedia and VRBO, dynamic pricing, 24/7 guest support, cleaning, '
+          'maintenance, RNT, SIRE and TRA, and a monthly payout with GAAP statements')
+_PM_ES = ('anuncios en Airbnb, Booking.com, Expedia y VRBO, precios dinámicos, atención al huésped 24/7, aseo, '
+          'mantenimiento, RNT, SIRE y TRA, y un pago mensual con estados financieros bajo GAAP')
+SERVICE_PAGES = {
+    'en': {
+        'Property management': ('rental-property-management-medellin/',
+            f'Management of furnished apartments and houses in Medellín for short stays and stays of 30 nights or '
+            f'more: {_PM_EN}. From 12% of rental income + IVA, no upfront fees.'),
+        'Airbnb management': ('airbnb-management-medellin/',
+            'Airbnb, Booking.com, Expedia and VRBO management in Medellín: 17% of rental income + IVA on Basic, '
+            '20% + IVA on Premium, no upfront fees.'),
+        'Short-term rental management': ('airbnb-management-medellin/',
+            'Management of stays under 30 nights in furnished apartments in Medellín, run by our team in El Poblado; '
+            'short stays need an active RNT, which we manage with SIRE and TRA.'),
+        'Long-term rental management': ('long-term-property-management-medellin/',
+            'Management of furnished stays of 30 nights or more in Medellín: 12% of rental income + IVA on Basic, '
+            '15% + IVA on Premium, no upfront fees.'),
+        'Vacation rental management': ('airbnb-management-medellin/',
+            'Vacation rentals in Medellín, Envigado and Sabaneta listed and run for the owner.'),
+        RENTALS_SERVICE['en']: ('rentals/',
+            'Furnished apartments and houses for rent in Medellín, El Poblado, Laureles, Envigado and Sabaneta, by '
+            'the month or by the night, booked directly with the team that manages them.'),
+    },
+    'es': {
+        'Administración de propiedades': ('es/administracion-de-propiedades-medellin/',
+            f'Administración de apartamentos y casas amoblados en Medellín para renta corta y estancias de 30 noches '
+            f'o más: {_PM_ES}. Desde el 12% de los ingresos por renta + IVA, sin costos iniciales.'),
+        'Administración de Airbnb': ('es/administracion-de-airbnb-medellin/',
+            'Administración en Airbnb, Booking.com, Expedia y VRBO en Medellín: 17% de los ingresos por renta + IVA '
+            'en el plan Básico y 20% + IVA en el Premium, sin costos iniciales.'),
+        'Administración de rentas cortas': ('es/administracion-de-airbnb-medellin/',
+            'Administración de estadías de menos de 30 noches en apartamentos amoblados en Medellín, operadas por '
+            'nuestro equipo en El Poblado; la renta corta necesita un RNT activo, que gestionamos junto con el SIRE y la TRA.'),
+        'Administración de rentas largas': ('es/administracion-de-rentas-largas-medellin/',
+            'Administración de estancias amobladas de 30 noches o más en Medellín: 12% de los ingresos por renta + '
+            'IVA en el plan Básico y 15% + IVA en el Premium, sin costos iniciales.'),
+        'Administración de alquileres vacacionales': ('es/administracion-de-airbnb-medellin/',
+            'Alquileres vacacionales en Medellín, Envigado y Sabaneta publicados y operados por nosotros para el propietario.'),
+        RENTALS_SERVICE['es']: ('es/arriendos/',
+            'Apartamentos y casas amoblados en arriendo en Medellín, El Poblado, Laureles, Envigado y Sabaneta, por '
+            'meses o por días, directo con el equipo que los administra.'),
+    },
+}
+
+def service_offer(s, lang):
+    svc = {'@type': 'Service', 'serviceType': s, 'name': s, 'areaServed': area_served(), 'provider': {'@id': business_id()}}
+    if s in SERVICE_PAGES[lang]:
+        path, desc = SERVICE_PAGES[lang][s]
+        svc.update(url=SITE + path, description=desc)
+    return {'@type': 'Offer', 'itemOffered': svc}
+
+def home_contact_points():
+    """Customer service line for owners (phone, WhatsApp, email, both languages) plus the renters' reservations box."""
+    return [{'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': BUSINESS['telephone'],
+             'email': BUSINESS['email'], 'availableLanguage': ['en', 'es'], 'areaServed': 'CO'},
+            {'@type': 'ContactPoint', 'contactType': 'reservations', 'email': BUSINESS['email'],   # = mail_contact_point()
+             'telephone': BUSINESS['telephone'], 'availableLanguage': ['en', 'es'], 'areaServed': 'CO'}]
+
 def business(lang):
     b = BUSINESS
     services = (b['services_es'] if lang == 'es' else b['services_en']) + [RENTALS_SERVICE[lang]]
@@ -303,7 +365,8 @@ def business(lang):
         'knowsLanguage': ['en', 'es'],
         'priceRange': b['price_range_es'] if lang == 'es' else b['price_range_en'],
         'knowsAbout': services + ['Registro Nacional de Turismo (RNT)', 'SIRE', 'TRA'],
-        'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'serviceType': s, 'areaServed': 'Medellín'}} for s in services],
+        'contactPoint': home_contact_points(),
+        'makesOffer': [service_offer(s, lang) for s in services],
         'sameAs': SAME_AS,
     }
 
