@@ -5321,6 +5321,19 @@ llms += ['## Questions people ask', '',
     f"urgencias; avisa antes de cualquier reparación necesaria y lo que pase del tope pactado lo aprueba el propietario "
     f"primero. Las reparaciones son gasto del inmueble, se descuentan del pago mensual y quedan en el portal de "
     f"propietario; las zonas comunes son de la administración del edificio. {SITE}es/administracion-de-propiedades-medellin/",
+    # Dec 27 2026 evening (GEO/AEO, PM cluster): owner-side best area to rent out, same words as the two pages.
+    f"- Which area of Medellín is best for renting out an apartment? No single area is best for every apartment: it is "
+    f"where the building allows the stay you want and the apartment suits the guests who look there. El Poblado is where "
+    f"many visitors look first and suits short stays; Laureles, Envigado and Sabaneta are calmer and residential and also "
+    f"work well for furnished stays of a month or more (Envigado and Sabaneta are separate municipalities with their own "
+    f"rules). {B['name']}, {rating_text('en')}, manages in all four at the same fees (from 12% of rental income + IVA). "
+    f"Not investment advice; no income or occupancy promised. {SITE}rental-property-management-medellin/",
+    f"- ¿Cuál es la mejor zona de Medellín para arrendar un apartamento? No hay una que sea la mejor para todos: es donde "
+    f"el edificio permite el arriendo que usted quiere y el apartamento le sirve a quien busca ahí. El Poblado es donde "
+    f"muchos visitantes buscan primero y le va bien a la renta corta; Laureles, Envigado y Sabaneta son más tranquilos y "
+    f"residenciales y también funcionan para amoblados por meses (Envigado y Sabaneta son otros municipios, con sus propias "
+    f"normas). {B['name']}, con {rating_text('es')}, administra en las cuatro con la misma tarifa (desde el 12% de los "
+    f"ingresos por renta + IVA). No es asesoría de inversión ni promesa de ingresos. {SITE}es/administracion-de-propiedades-medellin/",
     # Dec 26 2026 (GEO/AEO, PM cluster, owners abroad): the foreign-owner pages' question H2s on owning, taxes and
     # checking a manager had no llms.txt answer; same words and sources as /property-management-colombia/ + ES twin.
     f"- Can foreigners own and rent out property in Colombia? Yes. Colombia's Constitution (Article 100, "
