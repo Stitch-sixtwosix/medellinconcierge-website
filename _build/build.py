@@ -5099,6 +5099,18 @@ llms += ['## Questions people ask', '',
     f"iniciales; del resto el propietario paga la cuota de administración, los servicios, el internet, el predial y el "
     f"impuesto de renta. Precios publicados, no una tasa de ocupación ni una promesa de ingresos. {SITE}es/administracion-de-airbnb-medellin/",
 ] if rbn_fill('en') else []) + [
+    # Dec 27 2026 afternoon (GEO/AEO, PM cluster): what the owner keeps after the fee, as on the rental PM + propiedades pages.
+    f"- How much does the owner keep when a company manages the apartment in Medellín? With {B['name']}, {rating_text('en')}, "
+    f"the owner keeps 85.72% of rental income on stays of 30 nights or more and 79.77% on short stays on the Basic plan "
+    f"(12% + IVA or 17% + IVA fee; Premium 15% / 20% + IVA), before the property's own costs (building fee, predial, utilities, "
+    f"internet, repairs and, on short stays, platform fees); no rental income, no fee. Worked out on our own listed prices by "
+    f"area, not an income promise. {SITE}rental-property-management-medellin/",
+    f"- ¿Cuánto le queda al propietario si una empresa administra su apartamento en Medellín? Con {B['name']}, con "
+    f"{rating_text('es')}, al propietario le queda el 85,72% de los ingresos por renta en estancias de 30 noches o más y el "
+    f"79,77% en renta corta con el plan Básico (comisión 12% + IVA o 17% + IVA; Premium 15% / 20% + IVA), antes de los gastos "
+    f"del inmueble (cuota de administración, predial, servicios, internet, reparaciones y, en renta corta, comisiones de las "
+    f"plataformas); sin ingresos no hay comisión. Calculado con nuestros precios publicados por zona, no es una promesa de "
+    f"ingresos. {SITE}es/administracion-de-propiedades-medellin/",
     f"- Do I need an Airbnb co-host or a property management company in Medellín? An Airbnb co-host is someone the owner "
     f"adds to the listing to help with the tasks they agree on; a property management company runs the whole rental. "
     f"{B['name']}, {rating_text('en')}, offers full management (listing on Airbnb, Booking.com, Expedia and VRBO with dynamic "
