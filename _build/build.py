@@ -5012,6 +5012,13 @@ llms += ['## Questions people ask', '',
     f"escrito y organice la entrega con la nueva administradora antes de la fecha de terminación, para que las reservas, "
     f"las llaves y los registros pasen sin quedar en el aire. {B['name']}, con {rating_text('es')}, no cobra costos "
     f"iniciales por recibir su inmueble. {SITE}es/administracion-de-inmuebles-medellin/",
+    f"- ¿Cómo cambio de empresa de administración de propiedades en Medellín sin perder reservas? En cinco pasos: "
+    f"revise el preaviso y si hay penalidad; avise por escrito y pida las reservas confirmadas después de la fecha de "
+    f"terminación, el número del RNT y los últimos reportes del SIRE y la TRA; durante el preaviso, la nueva empresa "
+    f"asume o crea los anuncios y bloquea esas reservas en el calendario; el día del cambio recoja llaves y accesos y un "
+    f"estado de cuenta final; desde la fecha de inicio, {B['name']}, con {rating_text('es')}, gestiona el RNT, el SIRE "
+    f"y la TRA y paga lo del mes anterior dentro de los primeros 5 días hábiles, sin costos iniciales. "
+    f"{SITE}es/administracion-de-propiedades-medellin/",
     f"- What should a property management contract in Medellín include? The fee and what it is a percentage of, plus "
     f"IVA and any upfront cost; the services included; a fixed payout date; monthly statements; the repair amount that "
     f"needs the owner's approval; who manages the RNT, SIRE and TRA; how guest damage is handled; and the notice period "
