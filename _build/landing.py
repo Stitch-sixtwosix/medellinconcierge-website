@@ -738,8 +738,9 @@ PAGES = [
                 'It runs your furnished apartment or house as a rental for you: listing on Airbnb, Booking.com, Expedia and VRBO, dynamic pricing, 24/7 guest messages, cleaning, maintenance, the RNT, SIRE and TRA, and a monthly payout with statements. On the Premium plan Medellín Concierge also pays your property tax, HOA fees, utilities and internet.'),
                ('What registrations does a rental property in Medellín need?',
                 'For short stays: an active RNT renewed every year, SIRE reports to Migración Colombia for foreign guests, and the TRA. For long-term residential leases, Medellín has a landlord registration (matrícula de arrendador). As of December 2026; we manage registrations, not tax or legal advice, so confirm your obligations with a qualified professional.'),
-               ('When do I get paid?',
-                'Once a month, within the first 5 business days, for the previous month. Earnings are calculated using GAAP, net of our management fees and expenses.')]),
+               # Dec 27 2026 (GEO/AEO, PM cluster): 'When do I get paid?' reworded as the question owners ask AI.
+               ('When does a property management company in Medellín pay the owner?',
+                'With Medellín Concierge, once a month: the previous month’s earnings are paid within the first 5 business days of each month, net of our fee (a percentage of rental income, plus IVA) and the property’s expenses, with GAAP financial statements in your owner portal. Extra costs are discussed with you before they happen. Whoever you hire, ask for a fixed payout date and a sample statement in writing; see <a href="../property-management-fees-medellin/">what a monthly owner statement should show</a>.')]),
   es=dict(slug='administracion-de-inmuebles-medellin',
           title='Administración de inmuebles en Medellín | Medellín Concierge',
           description='Administración de inmuebles en Medellín: apartamentos y casas amoblados en Airbnb o por meses, con huéspedes, mantenimiento y pago mensual. Desde 12% + IVA.',

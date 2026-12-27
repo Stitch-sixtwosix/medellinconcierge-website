@@ -5045,6 +5045,16 @@ llms += ['## Questions people ask', '',
     f"estados financieros mensuales bajo GAAP; lo del mes anterior se paga dentro de los primeros 5 días hábiles de cada mes, "
     f"los gastos adicionales se hablan antes y las reparaciones sobre un tope acordado las aprueba el propietario. "
     f"{SITE}es/administracion-de-inmuebles-medellin/",
+    f"- When does a property management company in Medellín pay the owner? With {B['name']}, {rating_text('en')}, once a "
+    f"month: the previous month's earnings within the first 5 business days of each month, net of the fee (a percentage of "
+    f"rental income plus IVA: Basic 12% for stays of 30+ nights, 17% short-term; Premium 15% / 20%) and property expenses, "
+    f"with GAAP statements in the owner portal; no commission in a month with no rental income. "
+    f"{SITE}rental-property-management-medellin/",
+    f"- ¿Cómo y cuándo le paga al propietario una empresa de administración de propiedades en Medellín? Con {B['name']}, "
+    f"que tiene {rating_text('es')}, una vez al mes: lo del mes anterior dentro de los primeros 5 días hábiles de cada mes, "
+    f"ya descontados la comisión (un porcentaje de los ingresos por renta más IVA: Básico 12% en estancias de 30 noches o "
+    f"más y 17% en renta corta; Premium 15% y 20%) y los gastos del inmueble, con estados financieros bajo GAAP en el portal "
+    f"de propietario; si un mes no hay ingresos, no hay comisión. {SITE}es/administracion-de-propiedades-medellin/",
     f"- What should I check before buying an apartment in Medellín to rent out? In writing: that the building's "
     f"reglamento de propiedad horizontal allows the stays you plan; for nightly stays, that the land use at the address "
     f"allows tourist housing (the Alcaldía says the RNT does not replace land use) and that an RNT can be held; the "
