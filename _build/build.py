@@ -5033,6 +5033,12 @@ llms += ['## Questions people ask', '',
     f"desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles "
     f"de cada mes. A diciembre de 2026; es una lista de chequeo, no asesoría legal. "
     f"{SITE}es/administracion-de-propiedades-medellin/",
+    f"- ¿Qué es un contrato de administración de inmuebles y en qué se diferencia del contrato de arriendo? El de "
+    f"administración lo firman el propietario y la administradora: fija la comisión, el día de pago, los informes, el "
+    f"tope de reparaciones, el RNT, el SIRE y la TRA y el preaviso. El de arriendo o la reserva lo firma el inquilino o "
+    f"el huésped y fija fechas, precio, lo que incluye y las normas. {B['name']}, con {rating_text('es')}, cobra desde "
+    f"el 12% de los ingresos por renta + IVA, sin costos iniciales. A diciembre de 2026; no es asesoría legal. "
+    f"{SITE}es/administracion-de-inmuebles-medellin/",
     f"- What rules apply if I rent my apartment by the month in Medellín? The building's reglamento de propiedad horizontal "
     f"must allow the stays, the apartment needs an active RNT if it also takes stays under 30 nights, and long-term leases "
     f"in Medellín have a landlord registration (matrícula de arrendador). {B['name']}, {rating_text('en')}, runs monthly "
