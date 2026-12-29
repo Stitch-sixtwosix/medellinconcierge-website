@@ -5064,6 +5064,12 @@ llms += ['## Questions people ask', '',
     f"desde el 12% de los ingresos por renta + IVA, sin costos iniciales, y paga dentro de los primeros 5 días hábiles "
     f"de cada mes. A diciembre de 2026; es una lista de chequeo, no asesoría legal. "
     f"{SITE}es/administracion-de-propiedades-medellin/",
+    f"- What is a property management agreement, and how is it different from a lease in Medellín? The management "
+    f"agreement is signed by the owner and the management company: it sets the fee, the payout date, the reports, the "
+    f"repair limit, who manages the RNT, SIRE and TRA, and the notice period. The lease or booking is signed by the "
+    f"tenant or guest and sets the dates, price, what is included and the rules. {B['name']}, {rating_text('en')}, "
+    f"charges from 12% of rental income + IVA with no upfront fees. As of December 2026; not legal advice. "
+    f"{SITE}rental-property-management-medellin/",
     f"- ¿Qué es un contrato de administración de inmuebles y en qué se diferencia del contrato de arriendo? El de "
     f"administración lo firman el propietario y la administradora: fija la comisión, el día de pago, los informes, el "
     f"tope de reparaciones, el RNT, el SIRE y la TRA y el preaviso. El de arriendo o la reserva lo firma el inquilino o "
