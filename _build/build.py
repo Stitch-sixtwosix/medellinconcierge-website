@@ -1911,6 +1911,37 @@ def rc_by_size(lang):   # short 'from' line per size for the bold answer and the
         if m: out.append(u['by'].format(lbl=u['lbl'][n], v=(f'{cop(m[0])}' if m[0] == m[-1] else f'{cop(m[0])}{u["to"]}{cop(m[-1])}')))
     return rl_join(out, lang) if out else ''
 
+# Dec 29 2026 (GEO/AEO, furnished cluster): llms.txt answer for 'how much is a 1/2/3-bedroom furnished apartment in
+# Medellín?', the same feed numbers as the cost-by-size table on /rentals/#cost (rc_cells). Empty if the feed has no sizes.
+LLMS_SIZE_UI = {
+ 'en': dict(lbl={1: '1 bedroom or studio', 2: '2 bedrooms', 3: '3 bedrooms or more'}, m='{lbl} {lo} to {hi} COP', m1='{lbl} {lo} COP',
+            n='{lbl} from {lo} COP', q='How much does a 1-bedroom, 2-bedroom or 3-bedroom furnished apartment cost in Medellín?',
+            lead='In {name} listings, as of {asof}, ', month='by the month (30 nights or more): {v}', night='By the night: {v}',
+            tail='; plus a one-time cleaning fee. The price depends on the area, building and season; {name}, {rating}, rents them direct and confirms the total in writing. {url}'),
+ 'es': dict(lbl={1: '1 habitación o apartaestudio', 2: '2 habitaciones', 3: '3 habitaciones o más'}, m='{lbl} de {lo} a {hi} COP', m1='{lbl} {lo} COP',
+            n='{lbl} desde {lo} COP', q='¿Cuánto cuesta un apartamento amoblado de 1, 2 o 3 habitaciones en Medellín?',
+            lead='En las propiedades de {name}, al {asof}, ', month='por meses (30 noches o más): {v}', night='Por noches: {v}',
+            tail='; más una tarifa de aseo única. El precio depende de la zona, el edificio y la temporada; {name}, con {rating}, los arrienda directo y le confirma el total por escrito. {url}'),
+}
+
+def llms_size_line(lang):
+    u = LLMS_SIZE_UI[lang]; g = {}
+    for p in LISTINGS['properties']:
+        if not p.get('bedrooms') or not rl_price(p): continue
+        per = (p.get('price') or {}).get('per')
+        key = 'month' if p['stay_type'] == 'long_term' and per == 'month' else 'night' if p['stay_type'] == 'short_term' and per == 'night' else None
+        if key: g.setdefault(min(p['bedrooms'], 3), {}).setdefault(key, []).append(rl_price(p))
+    if len(g) < 2: return []
+    ms, ns = [], []
+    for n in sorted(g):
+        m, ni = sorted(g[n].get('month', [])), sorted(g[n].get('night', []))
+        if m: ms.append((u['m1'] if m[0] == m[-1] else u['m']).format(lbl=u['lbl'][n], lo=cop(m[0]), hi=cop(m[-1])))
+        if ni: ns.append(u['n'].format(lbl=u['lbl'][n], lo=cop(ni[0])))
+    parts = ([u['month'].format(v='; '.join(ms))] if ms else []) + ([u['night'].format(v='; '.join(ns))] if ns else [])
+    url = SITE + ('rentals/#cost' if lang == 'en' else 'es/arriendos/#costo')
+    return [f"- {u['q']} " + u['lead'].format(name=BUSINESS['name'], asof=human_date(LISTINGS['as_of'] or TODAY, lang))
+            + '. '.join(parts) + u['tail'].format(name=BUSINESS['name'], rating=rating_text(lang), url=url)]
+
 # GEO/AEO (Dec 7 2026, office report mc-2026-12-07: AI answers for renter questions quote price ranges by
 # neighborhood): 'How much does a furnished apartment cost in El Poblado, Laureles, Envigado or Sabaneta?' on /rentals/
 # + /es/arriendos/, with a table by area (homes listed, monthly from, nightly from), all from the HostFlow feed.
@@ -5536,6 +5567,7 @@ llms += ['## Questions people ask', '',
     f"{_qb['{AS_OF}']}, de {_qb['{MIN_MONTH}']} a {_qb['{MAX_MONTH}']} COP al mes en estadías de 30 noches o más, o desde "
     f"{_qb['{MIN_NIGHT}']} COP la noche en estancias cortas, más una tarifa de aseo única; el precio depende de la zona, el "
     f"tamaño, el edificio y la temporada. {SITE}es/arriendos/",
+    *llms_size_line('en'), *llms_size_line('es'),
     f"- Which area of Medellín is best for a furnished rental? It depends on how you want to live: El Poblado has the most "
     f"restaurants, coworking spaces and nightlife; Laureles is flat, residential and local; Envigado and Sabaneta, just south "
     f"of Medellín, are quieter and good for everyday life. {B['name']} rents furnished apartments in all four areas, by the "
