@@ -3185,12 +3185,13 @@ S = {
       <ol><li><strong>Choose an apartment</strong> from the list above, or tell us what you need: area, bedrooms, number of guests and dates.</li><li><strong>Email us or ask on WhatsApp.</strong> Write to <a href="mailto:sales@medellinconcierge.net?subject=Furnished%20rental%20inquiry%20%E2%80%93%20short%20stay">sales@medellinconcierge.net</a> or tap “Ask about” on a listing. We answer in English or Spanish.</li><li><strong>Get your quote in writing.</strong> We confirm availability, the total price for your dates including the cleaning fee, and the house rules.</li><li><strong>Arrive.</strong> Our local team, based in El Poblado, coordinates your check-in, and guests can reach us 24/7 during the stay.</li></ol>
       <h2 id="legal">Is it legal to rent an apartment by the night in Medellín?</h2>
       <p><strong>Yes, as a tourist rental: as of December 2026, an apartment rented by the night in Colombia needs a Registro Nacional de Turismo (RNT), foreign guests are reported to Migración Colombia through SIRE, and the building’s reglamento de propiedad horizontal has to allow short stays.</strong> As the property manager, we handle RNT and SIRE for the apartments we manage, and we check the building’s rules before an apartment is rented by the night. Before you book any short-term rental in Medellín, ask for the listing’s RNT number and look it up on the <a href="https://rnt.confecamaras.co/">public RNT system</a>. Rules for tourist rentals can change; this reflects how things stand as of December 2026.</p>
-      <h2 id="short-or-monthly">Should I book a short stay or a monthly rental in Medellín?</h2>
-      <p><strong>Book by the night for stays of less than 30 nights, and by the month for 30 nights or more.</strong> If you are staying 30 nights or more, our <a href="../monthly-rentals-medellin/">monthly rentals in Medellín</a> are priced by the month instead of by the night. Not sure where to stay? El Poblado has the most restaurants, cafés and nightlife; Envigado and Sabaneta, just south of Medellín, are quieter and good for everyday life. Read <a href="../blog/where-to-stay-in-medellin-for-a-month.html">El Poblado vs Laureles vs Envigado</a> to compare.</p>
+{SA_SECTION}      <h2 id="short-or-monthly">Should I book a short stay or a monthly rental in Medellín?</h2>
+      <p><strong>Book by the night for stays of less than 30 nights, and by the month for 30 nights or more.</strong> If you are staying 30 nights or more, our <a href="../monthly-rentals-medellin/">monthly rentals in Medellín</a> are priced by the month instead of by the night. Not sure where to stay? See <a href="#best-area">which area is best for a short stay</a>, or read <a href="../blog/where-to-stay-in-medellin-for-a-month.html">El Poblado vs Laureles vs Envigado</a> to compare.</p>
       <h2>What should I check before booking a short-term rental in Medellín?</h2>
       <p><strong>Check four things before you pay: the listing’s RNT, the total price with the cleaning fee, the dates and rules in writing, and who answers 24/7 during your stay.</strong></p>
       <ul><li><strong>Check the RNT</strong> on the public RNT system, and ask whether the building allows stays by the night.</li><li><strong>Know the total price,</strong> including the cleaning fee and anything charged on top.</li><li><strong>Get the dates and rules in writing,</strong> including check-in and check-out times and the building’s rules.</li><li><strong>Know who to call.</strong> Make sure someone answers 24/7 if something goes wrong during your stay.</li></ul>""",
-            faq=[('How much does a short-term rental in Medellín cost?',
+            faq=[('Which area of Medellín is best for a short stay?', '{SA_ANSWER}'),
+                 ('How much does a short-term rental in Medellín cost?',
                   'In our listings, as of {AS_OF}, furnished apartments by the night run from {MIN_NIGHT} to {MAX_NIGHT} COP a night, depending on the area, the size and the building, plus a one-time cleaning fee of {MIN_CLEAN_S} to {MAX_CLEAN_S} COP per stay. By size: {SC_SIZES}. Your total is the nightly price times the number of nights plus the cleaning fee; we confirm the total for your dates in writing.'),
                  ('Are these vacation rentals?',
                   'Yes. In Colombia, renting a furnished apartment by the night to tourists is a tourist rental (vivienda turística), the same thing many sites call a vacation rental. Every apartment on this page is one we manage, rented by the night from {MIN_NIGHT} COP as of {AS_OF}, and booked directly with our team by email or WhatsApp.'),
@@ -3241,12 +3242,13 @@ S = {
       <ol><li><strong>Escoja un apartamento</strong> de la lista de arriba, o díganos qué necesita: zona, habitaciones, cuántas personas son y las fechas.</li><li><strong>Escríbanos por correo o por WhatsApp.</strong> Escriba a <a href="mailto:sales@medellinconcierge.net?subject=Consulta%20arriendo%20amoblado%20%E2%80%93%20por%20d%C3%ADas">sales@medellinconcierge.net</a> o toque «Preguntar por» en una propiedad. Respondemos en español o en inglés.</li><li><strong>Reciba la cotización por escrito.</strong> Le confirmamos la disponibilidad, el precio total de sus fechas con el aseo incluido y las normas de la casa.</li><li><strong>Llegue.</strong> Nuestro equipo local, con oficina en El Poblado, coordina su llegada, y durante la estadía nos encuentra 24/7.</li></ol>
       <h2 id="legal">¿Es legal arrendar un apartamento por días en Medellín?</h2>
       <p><strong>Sí, como vivienda turística: a diciembre de 2026, un apartamento que se arrienda por noches en Colombia necesita el Registro Nacional de Turismo (RNT), los huéspedes extranjeros se reportan a Migración Colombia por SIRE y el reglamento de propiedad horizontal del edificio tiene que permitir la renta corta.</strong> Como administradores, gestionamos el RNT y el SIRE de los apartamentos que administramos y revisamos el reglamento del edificio antes de arrendar un apartamento por noches. Antes de reservar cualquier apartamento por días en Medellín, pida el número de RNT del anuncio y consúltelo en el <a href="https://rnt.confecamaras.co/">sistema público del RNT</a>. Las normas de la vivienda turística pueden cambiar; esto refleja cómo están las cosas a diciembre de 2026.</p>
-      <h2 id="dias-o-meses">¿Me conviene un apartamento por días o un arriendo por meses en Medellín?</h2>
-      <p><strong>Por días si se queda menos de 30 noches; por meses si se queda 30 noches o más.</strong> Si se queda 30 noches o más, nuestros <a href="../arriendos-por-meses-medellin/">arriendos por meses en Medellín</a> tienen precio mensual en vez de por noche. ¿No sabe dónde quedarse? El Poblado tiene la mayor oferta de restaurantes, cafés y vida nocturna; Envigado y Sabaneta, al sur de Medellín, son más tranquilos y buenos para la vida diaria. Lea <a href="../blog/where-to-stay-in-medellin-for-a-month.html">El Poblado, Laureles o Envigado</a> para compararlos.</p>
+{SA_SECTION}      <h2 id="dias-o-meses">¿Me conviene un apartamento por días o un arriendo por meses en Medellín?</h2>
+      <p><strong>Por días si se queda menos de 30 noches; por meses si se queda 30 noches o más.</strong> Si se queda 30 noches o más, nuestros <a href="../arriendos-por-meses-medellin/">arriendos por meses en Medellín</a> tienen precio mensual en vez de por noche. ¿No sabe dónde quedarse? Vea <a href="#mejor-zona">qué zona conviene para unos días</a>, o lea <a href="../blog/where-to-stay-in-medellin-for-a-month.html">El Poblado, Laureles o Envigado</a> para compararlos.</p>
       <h2>¿Qué revisar antes de reservar un apartamento por días en Medellín?</h2>
       <p><strong>Revise cuatro cosas antes de pagar: el RNT del anuncio, el precio total con el aseo, las fechas y reglas por escrito, y quién responde 24/7 durante la estadía.</strong></p>
       <ul><li><strong>Verifique el RNT</strong> en el sistema público del RNT, y pregunte si el edificio permite estadías por noches.</li><li><strong>Tenga claro el precio total,</strong> con el aseo y cualquier cobro adicional.</li><li><strong>Deje por escrito fechas y reglas,</strong> incluidos los horarios de llegada y salida y las normas del edificio.</li><li><strong>Sepa a quién llamar.</strong> Asegúrese de que alguien responda 24/7 si algo pasa durante su estadía.</li></ul>""",
-            faq=[('¿Cuánto cuesta un apartamento por días en Medellín?',
+            faq=[('¿Qué zona de Medellín es mejor para quedarse unos días?', '{SA_ANSWER}'),
+                 ('¿Cuánto cuesta un apartamento por días en Medellín?',
                   'En nuestras propiedades, al {AS_OF}, los apartamentos amoblados por noches van desde {MIN_NIGHT} hasta {MAX_NIGHT} COP la noche, según la zona, el tamaño y el edificio, más una tarifa de aseo única de {MIN_CLEAN_S} a {MAX_CLEAN_S} COP por estadía. Por tamaño: {SC_SIZES}. El total es el precio por noche multiplicado por las noches, más el aseo; el total de sus fechas se lo confirmamos por escrito.'),
                  ('¿Son apartamentos de alquiler vacacional?',
                   'Sí. En Colombia, arrendar un apartamento amoblado por noches a turistas es vivienda turística, lo que muchas páginas llaman alquiler vacacional. Todos los apartamentos de esta página los administramos nosotros, se arriendan por noches desde {MIN_NIGHT} COP al {AS_OF} y se reservan directo con nuestro equipo por correo o por WhatsApp.'),
@@ -3332,6 +3334,89 @@ def sc_fill(lang, P):
 '''
     return {'{SC_SECTION}': sec, '{SC_SIZES}': sizes}
 
+# Dec 31 2026 (GEO/AEO, furnished cluster): 'Which area of Medellín is best for a short stay?' /
+# '¿Qué zona de Medellín es mejor para quedarse unos días?'. The monthly pages answer the neighborhood question, the
+# nightly pages only had one sentence; the pages that rank for it (travel blogs, Dec 31 search) describe areas but
+# never say what is actually free by the night there or from what price. H2 (#best-area / #mejor-zona) with a bold
+# answer, a table by area built from the feed's short_term listings (count, lowest nightly price), the area facts
+# already printed on the area pages (_BEST_RA), and a FAQPage entry + llms.txt Q&A from the same text.
+SA = {
+ 'en': dict(h='Which area of Medellín is best for a short stay?', id='best-area',
+            cols=('Area', 'Our apartments by the night', 'From (COP a night)', 'What it is like', 'Ask before you book'),
+            other='Other places', other_like='Outside the four areas above; each listing shows where it is.', other_ask='How far it is from where you need to be, and how you will get there.',
+            month_only='No listings by the night; {n} by the month (<a href="../monthly-rentals-medellin/">monthly rentals</a>)',
+            area=dict(**{
+              'El Poblado': ('The most restaurants, cafés and nightlife, around Parque Lleras and Provenza; Metro Line A at Poblado and Aguacatala stations.',
+                             'Much of it is steep and the nightlife streets are loud on weekends: ask how far the apartment is from them and from the Metro.'),
+              'Laureles': ('Flat and residential, with Metro Line B nearby.', 'How far the apartment is from the Metro.'),
+              'Envigado': ('A separate municipality just south of Medellín, quieter and good for everyday life; Metro Line A to El Poblado without changing lines.',
+                           'Whether it is in a flat part or up the hill, and how far it is from the Metro.'),
+              'Sabaneta': ('A separate municipality south of Medellín, quieter, with a direct Metro Line A ride into Medellín.',
+                           'How far it is from Sabaneta station and the main park, and the total with the cleaning fee.')}),
+            ans='For a few nights, choose El Poblado for the most restaurants, cafés and nightlife close by, or Envigado or Sabaneta, just south of Medellín on Metro Line A, for quieter nights. As of {AS_OF}, Medellín Concierge, {RATING}, rents {N_SHORT} furnished apartments by the night: {SHORT_AREA_COUNTS}, from {MIN_NIGHT} COP a night.',
+            after='The table uses only our own nightly listings on {AS_OF} and the area facts on our area pages: {AREA_LINKS}. Staying a month or more? See <a href="../monthly-rentals-medellin/#best-area">which neighborhood is best for a one-month stay</a>. ¿En español? <a href="../es/apartamentos-por-dias-medellin/#mejor-zona">¿Qué zona de Medellín es mejor para quedarse unos días?</a>',
+            link='<a href="../rentals/{slug}/">{A}</a>'),
+ 'es': dict(h='¿Qué zona de Medellín es mejor para quedarse unos días?', id='mejor-zona',
+            cols=('Zona', 'Nuestros apartamentos por noches', 'Desde (COP la noche)', 'Cómo es', 'Pregunte antes de reservar'),
+            other='Otros lugares', other_like='Fuera de las cuatro zonas anteriores; cada anuncio muestra dónde queda.', other_ask='Qué tan lejos queda de donde necesita estar y cómo va a llegar.',
+            month_only='Ninguno por noches; {n} por meses (<a href="../arriendos-por-meses-medellin/">arriendos por meses</a>)',
+            area=dict(**{
+              'El Poblado': ('La mayor oferta de restaurantes, cafés y vida nocturna, alrededor del Parque Lleras y Provenza; Línea A del Metro en las estaciones Poblado y Aguacatala.',
+                             'Buena parte es empinada y las calles de rumba son ruidosas los fines de semana: pregunte qué tan lejos queda el apartamento de ellas y del Metro.'),
+              'Laureles': ('Plano y residencial, con la Línea B del Metro cerca.', 'Qué tan lejos queda el apartamento del Metro.'),
+              'Envigado': ('Municipio aparte, justo al sur de Medellín, más tranquilo y bueno para la vida diaria; Línea A del Metro hasta El Poblado sin transbordo.',
+                           'Si queda en una parte plana o loma arriba, y qué tan lejos está del Metro.'),
+              'Sabaneta': ('Municipio aparte al sur de Medellín, más tranquilo, con viaje directo en la Línea A del Metro hasta Medellín.',
+                           'Qué tan lejos queda de la estación Sabaneta y del parque principal, y el total con el aseo.')}),
+            ans='Para pocas noches, escoja El Poblado si quiere la mayor oferta de restaurantes, cafés y vida nocturna cerca, o Envigado o Sabaneta, justo al sur de Medellín sobre la Línea A del Metro, si prefiere noches tranquilas. Al {AS_OF}, Medellín Concierge, con {RATING}, arrienda {N_SHORT} apartamentos amoblados por noches: {SHORT_AREA_COUNTS}, desde {MIN_NIGHT} COP la noche.',
+            after='La tabla usa solo nuestras propias propiedades por noches el {AS_OF} y los datos de cada zona de nuestras páginas por zona: {AREA_LINKS}. ¿Se queda un mes o más? Vea <a href="../arriendos-por-meses-medellin/#mejor-barrio">qué barrio de Medellín es mejor para quedarse un mes</a>. In English: <a href="../../short-term-rentals-medellin/#best-area">Which area of Medellín is best for a short stay?</a>',
+            link='<a href="../arriendos/{slug}/">{A}</a>'),
+}
+SA_CORE = ('El Poblado', 'Laureles', 'Envigado', 'Sabaneta')
+
+def sa_fill(lang, P):
+    """'{SA_SECTION}' and '{SA_ANSWER}' for the nightly pages, from the feed; empty if fewer than 2 core areas have nightly listings."""
+    u = SA[lang]; ui = S[lang]
+    priced = [p for p in P if rl_price(p)]
+    by = {}
+    for p in priced: by.setdefault(rl_area(p), []).append(rl_price(p))
+    if sum(1 for a in SA_CORE if a in by) < 2: return {'{SA_SECTION}': '', '{SA_ANSWER}': ''}
+    month = {}
+    for p in LISTINGS['properties']:
+        if p['stay_type'] == 'long_term': month[rl_area(p)] = month.get(rl_area(p), 0) + 1
+    rows = ''
+    for a in SA_CORE:
+        like, ask = u['area'][a]
+        if a in by:
+            t = cop(min(by[a]))
+            if lang == 'en' and TRM: t += f' (~{usd(min(by[a]), TRM)})'
+            rows += f'          <tr><th>{a}</th><td>{len(by[a])}</td><td>{t}</td><td>{like}</td><td>{ask}</td></tr>\n'
+        elif month.get(a):
+            rows += f'          <tr><th>{a}</th><td colspan="2">{u["month_only"].format(n=month[a])}</td><td>{like}</td><td>{ask}</td></tr>\n'
+    rest = {a: v for a, v in by.items() if a not in SA_CORE}
+    if rest:
+        lab = lambda a: ui['label'].get(a, a)
+        allr = [x for v in rest.values() for x in v]
+        t = cop(min(allr))
+        if lang == 'en' and TRM: t += f' (~{usd(min(allr), TRM)})'
+        names = rl_join([f'{lab(a)} ({len(v)})' for a, v in sorted(rest.items(), key=lambda x: (-len(x[1]), x[0]))], lang)
+        rows += f'          <tr><th>{u["other"]}</th><td>{names}</td><td>{t}</td><td>{u["other_like"]}</td><td>{u["other_ask"]}</td></tr>\n'
+    slugs = dict(RA_LIVE)
+    links = rl_join([u['link'].format(slug=slugs[a], A=a) for a in SA_CORE if a in slugs], lang) if slugs else ''
+    head = ''.join(f'<th>{c}</th>' for c in u['cols'])
+    after = u['after'].replace('{AREA_LINKS}', links or '—')
+    sec = f"""      <h2 id="{u['id']}">{u['h']}</h2>
+      <p><strong>{u['ans']}</strong> By area:</p>
+      <div class="table-scroll"><table class="price-table">
+        <thead><tr>{head}</tr></thead>
+        <tbody>
+{rows}        </tbody>
+      </table></div>
+      <p><small>{after}</small></p>
+"""
+    if lang == 'es': sec = sec.replace('</strong> By area:', '</strong> Por zona:')
+    return {'{SA_SECTION}': sec, '{SA_ANSWER}': u['ans']}
+
 def short_stats(lang):
     ui = S[lang]; P = [p for p in LISTINGS['properties'] if p['stay_type'] == 'short_term']
     night = [rl_price(p) for p in P if rl_price(p)]
@@ -3349,6 +3434,7 @@ def short_stats(lang):
                '{MAIL_VAC}': mail_href(lang, 'vacation'), '{RATING}': rating_link(lang),
                '@@LEGAL@@': BUSINESS['legal_name'], '@@NIT@@': BUSINESS['tax_id']})
     sc = sc_fill(lang, P)
+    sc.update(sa_fill(lang, P))
     st = dict(sc, **st)   # section first, so its own {AS_OF}/{RATING}/... placeholders are filled after it is inserted
     return st, P, n, areas
 
@@ -3379,7 +3465,7 @@ if sum(p['stay_type'] == 'short_term' and bool(rl_price(p)) for p in LISTINGS['p
         url = es_url if lang == 'es' else en_url
         home_url = SITE + ('es/' if lang == 'es' else '')
         pre = '../' if lang == 'en' else '../../'
-        faq = [(fill(q, st), fill(a, st)) for q, a in ui['faq']]
+        faq = [(fill(q, st), fill(a, st)) for q, a in ui['faq'] if fill(a, st)]
         faq_html = ''.join(f'        <details><summary>{html.escape(q, quote=False)}{PLUS}</summary><p>{a}</p></details>\n' for q, a in faq)
         wa = 'https://wa.me/573042773864?text=' + urllib.parse.quote(ui['wa_text'])
         desc = fill(ui['desc'], st)
@@ -4776,7 +4862,11 @@ llms = [f"# {B['name']}", '',
 # renters ask ChatGPT / Perplexity / AI Overviews, each answered in its first sentence with the same rating
 # (rating_text) and HostFlow feed values the pages print, EN + ES.
 _qe, _qs = rl_stats('en'), rl_stats('es')
-_sce, _scs = short_stats('en')[0], short_stats('es')[0]   # Dec 20 2026: nightly cost Q&A in llms.txt
+_sce, _scs = short_stats('en')[0], short_stats('es')[0]
+def _sa_llm(lang, st):   # Dec 31 2026: the 'best area for a short stay' answer as plain text, rating from rating_text()
+    t = st['{SA_ANSWER}'].replace('{RATING}', rating_text(lang))
+    for k, v in st.items(): t = t.replace(k, v)
+    return strip_tags(t)   # Dec 20 2026: nightly cost Q&A in llms.txt
 _qa, _qb = rl_stats('en'), rl_stats('es')  # feed figures for the Dec 28 llms.txt renter answers
 llms += ['## Questions people ask', '',
     f"- Who is a top-rated property management company in Medellín? {B['name']} ({B['legal_name']}) manages furnished "
@@ -5261,7 +5351,10 @@ llms += ['## Questions people ask', '',
     f"apartamentos amoblados por noches cuestan desde {_scs['{MIN_NIGHT}']} hasta {_scs['{MAX_NIGHT}']} COP la noche, más una tarifa de aseo "
     f"única de {_scs['{MIN_CLEAN_S}']} a {_scs['{MAX_CLEAN_S}']} COP por estadía; por tamaño, {_scs['{SC_SIZES}']}. Total = precio por noche × "
     f"noches + aseo, confirmado por escrito. {B['name']} tiene {rating_text('es')}. {SITE}es/apartamentos-por-dias-medellin/#precio",
-] if _sce['{SC_SECTION}'] else []) + [
+] if _sce['{SC_SECTION}'] else []) + ([
+    "- " + SA['en']['h'] + " " + _sa_llm('en', _sce) + f" {SITE}short-term-rentals-medellin/#best-area",
+    "- " + SA['es']['h'] + " " + _sa_llm('es', _scs) + f" {SITE}es/apartamentos-por-dias-medellin/#mejor-zona",
+] if _sce['{SA_SECTION}'] else []) + [
     f"- Can foreigners rent an apartment in Medellín? Yes: Colombia's Constitution (Article 100, "
     f"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125) gives foreigners the same civil rights as "
     f"Colombians. The usual obstacle is paperwork: traditional unfurnished leases often ask for a fiador (Colombian "
