@@ -11,15 +11,17 @@ LEY_675_SOURCE = 'https://www.cancilleria.gov.co/sites/default/files/Normograma/
 TRAD_SRC_1 = 'https://www.ciencuadras.com/blog/guia-para-arrendar-inmuebles/como-arrendar-un-apartamento-por-inmobiliaria'  # 4 Feb 2021: 'El promedio es del 8% + IVA sobre el valor del canon de arrendamiento'
 TRAD_SRC_2 = 'https://www.metrocuadrado.com/noticias/guia-de-compra-y-venta/cual-es-el-valor-de-la-comision-por-venta-o-arriendo-de-inmueble-303'  # updated 15 Dec 2026: '10%+IVA se cobra por el mandato de administración de inmuebles en arriendo'
 
+# Jan 1 2027 (Lupa, GEO/AEO freshness): title/H1 year to 2027 and our own fee statements dated January 2027
+# (fees as on the home page). IVA, regulation and market-reference dates left at Dec 2026 until rechecked.
 FEES = {
  'en': dict(
   slug='property-management-fees-medellin', home='Home', crumb='Fees',
-  title='Property Management Fees in Medellín (2026)',
+  title='Property Management Fees in Medellín (2027)',
   desc='What property management costs in Medellín: 12% + IVA for long stays and 17% + IVA for short stays on Basic, 15% and 20% on Premium. No upfront fees.',
-  h1='Property management fees in Medellín (2026): what owners pay',
+  h1='Property management fees in Medellín (2027): what owners pay',
   lead='<p>How much does property management cost in Medellín? At Medellín Concierge, {RATING}, it is a commission on rental income plus IVA, with no upfront fees: <strong>12% for long stays</strong> (30+ nights) and <strong>17% for short stays</strong> (Airbnb) on the <strong>Basic</strong> plan, or <strong>15% and 20%</strong> on <strong>Premium</strong>, which also pays your property bills.</p>',
   sections=[
-   ('How much does property management cost in Medellín?', '''<p><strong>With Medellín Concierge, property management in Medellín costs 12% to 20% of rental income plus IVA, depending on the plan and the length of stay, with nothing to pay up front (as of December 2026).</strong></p>
+   ('How much does property management cost in Medellín?', '''<p><strong>With Medellín Concierge, property management in Medellín costs 12% to 20% of rental income plus IVA, depending on the plan and the length of stay, with nothing to pay up front (as of January 2027).</strong></p>
       <table>
         <thead><tr><th></th><th>Long stays (30+ nights)</th><th>Short stays</th></tr></thead>
         <tbody>
@@ -169,7 +171,7 @@ FEES = {
    ('How much does long-term property management cost?',
     'For stays of 30 nights or more, our commission is 12% of rental income plus IVA on the Basic plan, or 15% plus IVA on Premium.'),
    ('How much does a property management company charge in Medellín?',
-    'Most charge a percentage of rental income, a fixed monthly fee, or a mix of both. Medellín Concierge, {RATING}, charges a percentage only, plus IVA, with no upfront fees: 12% for long stays and 17% for short stays on the Basic plan, 15% and 20% on Premium (as of December 2026).'),
+    'Most charge a percentage of rental income, a fixed monthly fee, or a mix of both. Medellín Concierge, {RATING}, charges a percentage only, plus IVA, with no upfront fees: 12% for long stays and 17% for short stays on the Basic plan, 15% and 20% on Premium (as of January 2027).'),
    ('How much does a traditional inmobiliaria charge to administer a lease?',
     'As of December 2026, published references put it at about 8% to 10% of the monthly rent plus IVA for a traditional residential lease in Colombia; each agency sets its own fee. Medellín Concierge charges 12% + IVA on Basic for long stays (30+ nights), which also covers guest support, check-ins, cleaning, maintenance and RNT, SIRE and TRA.'),
    ('Is the management fee the same as the cuota de administración?',
@@ -209,12 +211,12 @@ FEES = {
  ),
  'es': dict(
   slug='tarifas-administracion-de-propiedades-medellin', home='Inicio', crumb='Tarifas',
-  title='Cuánto cobra una administradora en Medellín (2026)',
+  title='Cuánto cobra una administradora en Medellín (2027)',
   desc='Cuánto cuesta la administración de propiedades en Medellín: 12% + IVA en rentas largas y 17% + IVA en Airbnb con el plan Básico. Sin costos iniciales.',
-  h1='Cuánto cobra una administradora de propiedades en Medellín (2026)',
+  h1='Cuánto cobra una administradora de propiedades en Medellín (2027)',
   lead='<p>¿Cuánto cuesta la administración de propiedades en Medellín? En Medellín Concierge, con {RATING}, cobramos una comisión sobre la renta más IVA, sin costos iniciales: el <strong>12% en estancias largas</strong> (30 noches o más) y el <strong>17% en estancias cortas</strong> (Airbnb) con el plan <strong>Básico</strong>, o el <strong>15% y el 20%</strong> con el <strong>Premium</strong>, que además paga las cuentas del inmueble.</p>',
   sections=[
-   ('¿Cuánto cuesta la administración de propiedades en Medellín?', '''<p><strong>Con Medellín Concierge, la administración de su inmueble en Medellín cuesta entre el 12% y el 20% de los ingresos por renta más IVA, según el plan y el tipo de estancia, sin pagar nada por adelantado (a diciembre de 2026).</strong></p>
+   ('¿Cuánto cuesta la administración de propiedades en Medellín?', '''<p><strong>Con Medellín Concierge, la administración de su inmueble en Medellín cuesta entre el 12% y el 20% de los ingresos por renta más IVA, según el plan y el tipo de estancia, sin pagar nada por adelantado (a enero de 2027).</strong></p>
       <table>
         <thead><tr><th></th><th>Estancias largas (30+ noches)</th><th>Estancias cortas</th></tr></thead>
         <tbody>
@@ -360,7 +362,7 @@ FEES = {
    ('¿Cuánto cuesta la administración de un arriendo a largo plazo?',
     'Para estancias de 30 noches o más, nuestra comisión es el 12% de los ingresos por renta más IVA en el plan Básico, o el 15% más IVA en Premium.'),
    ('¿Cuánto cobra una empresa de administración de propiedades en Medellín?',
-    'La mayoría cobra un porcentaje de los ingresos por renta, una cuota fija mensual o una mezcla de las dos. Medellín Concierge, con {RATING}, cobra solo un porcentaje más IVA, sin costos iniciales: el 12% en estancias largas y el 17% en estancias cortas con el plan Básico, y el 15% y el 20% con el Premium (a diciembre de 2026).'),
+    'La mayoría cobra un porcentaje de los ingresos por renta, una cuota fija mensual o una mezcla de las dos. Medellín Concierge, con {RATING}, cobra solo un porcentaje más IVA, sin costos iniciales: el 12% en estancias largas y el 17% en estancias cortas con el plan Básico, y el 15% y el 20% con el Premium (a enero de 2027).'),
    ('¿Cuánto cobra una inmobiliaria por administrar un arriendo?',
     'A diciembre de 2026, las referencias publicadas la ubican entre el 8 % y el 10 % del canon mensual más IVA para un arriendo tradicional de vivienda en Colombia; cada inmobiliaria fija la suya. Medellín Concierge cobra el 12 % + IVA en el plan Básico para estancias largas (30 noches o más), que además cubre atención al huésped, llegadas, aseo, mantenimiento y RNT, SIRE y TRA.'),
    ('¿La comisión de la administradora es lo mismo que la cuota de administración del edificio?',
