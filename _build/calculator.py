@@ -8,12 +8,14 @@
 
 from fees import IVA_SOURCE
 
+# Jan 1 2027 (Lupa, G7 part): title/H1 year to 2027 and our own fee answers dated January 2027. IVA (art. 468) and
+# RNT/SIRE lines stay 'as of November 2026' until the enacted Ley 2646 de 2026 text or DIAN can be opened.
 CALC = {
  'en': dict(
   slug='airbnb-revenue-calculator', home='Home', crumb='Revenue calculator',
-  title='Airbnb Revenue Calculator for Medellín (2026)',
+  title='Airbnb Revenue Calculator for Medellín (2027)',
   desc='Estimate what your Medellín apartment could earn on Airbnb by area, bedrooms, nightly rate and occupancy, and see how fees and IVA change what you keep.',
-  h1='Airbnb revenue calculator for Medellín',
+  h1='Airbnb revenue calculator for Medellín (2027)',
   lead='<p><strong>How much can an Airbnb apartment in Medellín earn? Gross revenue is your average nightly rate × the nights booked in an average month (30.4 days × occupancy): at USD 110 a night and 70% occupancy, about USD 2,340 a month.</strong> This calculator from Medellín Concierge, the property management company in El Poblado {RATING}, does that maths for your area and bedrooms. It is a ballpark before platform fees, management (ours is 17% + IVA for short stays on the Basic plan), cleaning, utilities and taxes; for an estimate of your own property, <a href="../#contact">request a free consultation</a>.</p>',
   after_calc='<p class="fine">Prefer the long-stay route? The same nightly maths does not apply to stays of 30 nights or more, which are priced by the month: see <a href="../long-term-property-management-medellin/">long-term property management in Medellín</a>.</p>',
   sections=[
@@ -24,7 +26,7 @@ CALC = {
         <li><strong>Gross monthly revenue</strong> = nightly rate × nights booked. The yearly figure is simply that month × 12.</li>
       </ul>
       <p>The <strong>neighborhood</strong> and <strong>bedrooms</strong> buttons only set a starting nightly rate for the slider: USD 95 for a one-bedroom in El Poblado, 80 in Laureles, 70 in Envigado, 65 in Sabaneta and 60 elsewhere, plus USD 35 for each extra bedroom. They are a convenient starting point, not market data for your building. Move the rate and occupancy sliders to what comparable listings near you actually achieve, and the result updates instantly.</p>'''),
-   ('How much of my Airbnb income do I keep after management fees?', f'''<p><strong>With Medellín Concierge, about 80% of short-stay rental income is left after our commission and its IVA on the Basic plan (17% + IVA) and about 76% on Premium (20% + IVA), before the apartment’s other costs; Premium also pays your property tax, HOA fees, utilities and internet.</strong> The big number in the calculator is <strong>gross</strong> revenue. To see what reaches you, take off the costs of running the apartment. For illustration, if the USD 2,340 from the example were the month’s rental income:</p>
+   ('How much of my Airbnb income do I keep after management fees?', f'''<p><strong>With Medellín Concierge, about 80% of short-stay rental income is left after our commission and its IVA on the Basic plan (17% + IVA) and about 76% on Premium (20% + IVA), before the apartment’s other costs; Premium also pays your property tax, HOA fees, utilities and internet (our fees as of January 2027).</strong> The big number in the calculator is <strong>gross</strong> revenue. To see what reaches you, take off the costs of running the apartment. For illustration, if the USD 2,340 from the example were the month’s rental income:</p>
       <table>
         <thead><tr><th></th><th>Basic plan (short stays)</th><th>Premium plan (short stays)</th></tr></thead>
         <tbody>
@@ -65,7 +67,7 @@ CALC = {
    ('Can you give me an estimate for my specific property?',
     'Yes. In a free consultation we look at your property, estimate its income and recommend a plan, for short stays, long stays of 30 nights or more, or both.'),
    ('How much does Airbnb management cost in Medellín?',
-    'With Medellín Concierge, short-stay management costs 17% of rental income plus IVA on the Basic plan, or 20% plus IVA on Premium. Long stays of 30+ nights are 12% or 15% plus IVA. There are no upfront fees.'),
+    'With Medellín Concierge, short-stay management costs 17% of rental income plus IVA on the Basic plan, or 20% plus IVA on Premium. Long stays of 30+ nights are 12% or 15% plus IVA. There are no upfront fees (as of January 2027).'),
   ],
   cta_h='Get an estimate for your property', cta_p='Free consultation: we look at your property, estimate its income and recommend a plan.',
   more_h='More for owners',
@@ -76,9 +78,9 @@ CALC = {
  ),
  'es': dict(
   slug='calculadora-ingresos-airbnb-medellin', home='Inicio', crumb='Calculadora de ingresos',
-  title='Calculadora de ingresos Airbnb en Medellín (2026)',
+  title='Calculadora de ingresos Airbnb en Medellín (2027)',
   desc='Calcule cuánto podría generar su apartamento en Airbnb en Medellín según sector, habitaciones, tarifa y ocupación, y cuánto le queda tras comisión e IVA.',
-  h1='Calculadora de ingresos de Airbnb en Medellín',
+  h1='Calculadora de ingresos de Airbnb en Medellín (2027)',
   lead='<p><strong>¿Cuánto puede ganar un apartamento en Airbnb en Medellín? El ingreso bruto es la tarifa promedio por noche × las noches reservadas en un mes promedio (30,4 días × ocupación): con USD 110 la noche y 70% de ocupación, unos USD 2.340 al mes.</strong> Esta calculadora de Medellín Concierge, la empresa de administración de propiedades de El Poblado con {RATING}, hace esa cuenta según su sector y sus habitaciones. Es una cifra aproximada antes de comisiones de plataforma, administración (la nuestra es 17% + IVA en renta corta con el plan Básico), aseo, servicios e impuestos; para una estimación de su propio inmueble, <a href="../#contact">solicite una consulta gratuita</a>.</p>',
   after_calc='<p class="fine">¿Prefiere la renta larga? Las estancias de 30 noches o más se cobran por mes, no por noche, así que esta cuenta no aplica igual: vea la <a href="../administracion-de-rentas-largas-medellin/">administración de rentas largas en Medellín</a>.</p>',
   sections=[
@@ -89,7 +91,7 @@ CALC = {
         <li><strong>Ingreso bruto mensual</strong> = tarifa por noche × noches reservadas. La cifra anual es ese mes × 12.</li>
       </ul>
       <p>Los botones de <strong>barrio</strong> y <strong>habitaciones</strong> solo ponen una tarifa inicial en el control: USD 95 para un apartamento de una habitación en El Poblado, 80 en Laureles, 70 en Envigado, 65 en Sabaneta y 60 en otros sectores, más USD 35 por cada habitación adicional. Son un punto de partida práctico, no datos de mercado de su edificio. Mueva la tarifa y la ocupación a lo que logran anuncios parecidos cerca de usted y el resultado se actualiza al instante.</p>'''),
-   ('¿Cuánto me queda de lo que gana mi Airbnb después de la comisión de administración?', f'''<p><strong>Con Medellín Concierge le queda cerca del 80% del ingreso por renta corta después de nuestra comisión y su IVA en el plan Básico (17% + IVA) y cerca del 76% en el Premium (20% + IVA), antes de los demás costos del apartamento; el Premium además paga su predial, la cuota de administración, los servicios públicos e internet.</strong> La cifra grande de la calculadora es el ingreso <strong>bruto</strong>. Para ver lo que le llega, hay que descontar lo que cuesta operar el apartamento. A modo de ejemplo, si los USD 2.340 fueran los ingresos por renta del mes:</p>
+   ('¿Cuánto me queda de lo que gana mi Airbnb después de la comisión de administración?', f'''<p><strong>Con Medellín Concierge le queda cerca del 80% del ingreso por renta corta después de nuestra comisión y su IVA en el plan Básico (17% + IVA) y cerca del 76% en el Premium (20% + IVA), antes de los demás costos del apartamento; el Premium además paga su predial, la cuota de administración, los servicios públicos e internet (nuestras tarifas a enero de 2027).</strong> La cifra grande de la calculadora es el ingreso <strong>bruto</strong>. Para ver lo que le llega, hay que descontar lo que cuesta operar el apartamento. A modo de ejemplo, si los USD 2.340 fueran los ingresos por renta del mes:</p>
       <table>
         <thead><tr><th></th><th>Plan Básico (renta corta)</th><th>Plan Premium (renta corta)</th></tr></thead>
         <tbody>
@@ -130,7 +132,7 @@ CALC = {
    ('¿Me pueden dar una estimación para mi inmueble?',
     'Sí. En una consulta gratuita revisamos su inmueble, estimamos sus ingresos y le recomendamos un plan, para renta corta, renta larga de 30 noches o más, o ambas.'),
    ('¿Cuánto cobra una administradora de Airbnb en Medellín?',
-    'En Medellín Concierge, la renta corta cuesta el 17% de los ingresos por renta más IVA en el plan Básico, o el 20% más IVA en Premium. Las estancias de 30 noches o más cuestan el 12% o el 15% más IVA. No hay costos iniciales.'),
+    'En Medellín Concierge, la renta corta cuesta el 17% de los ingresos por renta más IVA en el plan Básico, o el 20% más IVA en Premium. Las estancias de 30 noches o más cuestan el 12% o el 15% más IVA. No hay costos iniciales (a enero de 2027).'),
   ],
   cta_h='Reciba una estimación para su inmueble', cta_p='Consulta gratuita: revisamos su inmueble, estimamos sus ingresos y le recomendamos un plan.',
   more_h='Más para propietarios',
