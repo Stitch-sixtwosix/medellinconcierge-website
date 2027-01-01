@@ -42,16 +42,21 @@ SITEMAP_ES = []   # (es_url, lastmod) for Spanish pages without an English twin 
 def owner_links(lang, root='../'):
     """One line in the renters' 'Own a property?' box linking the owner cluster (Lupa, Dec 22 2026: the rentals
     pages did not link the fees pages, and no page linked the main Spanish owner page from the other language).
-    root is the relative path to the page's language home (../ or ../../)."""
+    root is the relative path to the page's language home (../ or ../../). Jan 1 2027: also links the foreign-owner
+    page of the same language and prints the Google rating (renter pages did not link it; GEO/AEO cross-cluster)."""
     if lang == 'en':
         return (f'<p>See how our <a href="{root}rental-property-management-medellin/">rental property management in Medellín</a> '
                 f'works and our <a href="{root}property-management-fees-medellin/">property management fees in Medellín</a>, '
                 f'from 12% + IVA of rental income with no upfront fees. <em>En español:</em> '
-                f'<a href="{root}es/administracion-de-propiedades-medellin/" hreflang="es" lang="es">administración de propiedades en Medellín</a>.</p>')
+                f'<a href="{root}es/administracion-de-propiedades-medellin/" hreflang="es" lang="es">administración de propiedades en Medellín</a>. '
+                f'Living outside Colombia? See <a href="{root}property-management-colombia/">property management in Colombia for foreign owners</a>; '
+                f'Medellín Concierge is {rating_link(lang)}.</p>')
     return (f'<p>Vea cómo funciona nuestra <a href="{root}administracion-de-propiedades-medellin/">administración de propiedades en Medellín</a> '
             f'y <a href="{root}tarifas-administracion-de-propiedades-medellin/">cuánto cobra una administradora de propiedades en Medellín</a>: '
             f'desde el 12% de los ingresos por renta + IVA, sin costos iniciales. <em>In English:</em> '
-            f'<a href="{root}../rental-property-management-medellin/" hreflang="en" lang="en">rental property management in Medellín</a>.</p>')
+            f'<a href="{root}../rental-property-management-medellin/" hreflang="en" lang="en">rental property management in Medellín</a>. '
+            f'¿Vive fuera de Colombia? Vea cómo <a href="{root}administracion-de-propiedades-colombia/">administrar su apartamento en Colombia desde el exterior</a>; '
+            f'Medellín Concierge tiene {rating_link(lang)}.</p>')
 
 
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
